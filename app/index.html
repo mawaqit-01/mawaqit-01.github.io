@@ -7125,7 +7125,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 548;
+var BUILD_N = 550;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -12112,7 +12112,7 @@ function openSt0() {
   if (!s.classList.contains("on")) window.STP = null;
   const y0 = s.scrollTop;
   s.classList.add("on");
-  stSet(s, "<button id=close>✕ إغلاق</button><button type=button id=langSw onclick=\"setLang(LANG=='en'?'ar':'en')\">🌐 ".concat(LANG == "en" ? "العربية" : "English", '</button><h2>الخيارات <span id=modeSw><button type=button data-mode=mosque class="').concat(isPh() ? "" : "on", '">🕌 المسجد</button><button type=button data-mode=phone class="').concat(isPh() ? "on" : "", '">📱 الهاتف</button></span></h2>\n').concat(rcUI()).concat(rcTop(), "<h3>اختيار الموقع</h3><label><input type=radio name=md value=auto ").concat(S.mode == "auto" ? "checked" : "", "> تحديد تلقائي</label><p class=lgo>أو اختر المدينة</p>\n<label class=lsel><span class=lst>الدولة</span><select id=cty>").concat(CTY.map(([k, n]) => "<option value=".concat(k).concat(ctyOf() === k ? " selected" : "", ">").concat(n, "</option>")).join(""), '</select></label><label class=lsel><span class=lst>المدينة</span><select id=city><option value="">—</option>').concat(cityGroups(ctyOf()).map(([g, L]) => '<optgroup label="'.concat(g, '">') + L.map(([c, i]) => "<option value=".concat(i).concat(S.city === i ? " selected" : "", ">").concat(c[0], "</option>")).join("") + "</optgroup>").join("")).concat(myOpts(ctyOf()), "</select></label>").concat(myCUI(), '<p id=mth style="color:var(--sb);font-size:.9em;margin:.2em 0 .6em">').concat(mthTxt(), '</p><p class=lgo>أو أدخل الإحداثيات يدوياً</p><label>خط الطول <input type=number step=any data-k=lon value="').concat(S.lon, '"></label><label>خط العرض <input type=number step=any data-k=lat value="').concat(S.lat, '"></label><div id=gm style="color:var(--sb)"></div><p class=lgo>أو استخدم جدولاً مستورداً</p><label><input type=radio name=md value=tt ').concat(S.mode == "tt" ? "checked" : "", " ").concat(S.tt && S.tt.d ? "" : "disabled", "> المواقيت من الجدول المستورد").concat(S.tt && S.tt.d ? "" : ' <span style="color:var(--sb);font-weight:400">(استورد جدولاً أولاً)</span>', "</label><h4>استيراد جدول مواقيت من الجهاز</h4>").concat(ttUI(), '\n<h3>خيارات عامة</h3><label>اسم المسجد <input data-k=name value="').concat(S.name, '" style="flex:1"></label><label>شكل عداد الإقامة <select id=iqSt style="flex:1">').concat([["big", "عداد كبير"], ["one", "عداد برقم واحد"], ["ms", "عداد دقائق وثواني"]].map(([v, n]) => "<option value=".concat(v, " ").concat((S.iqBig === true || S.iqBig === "big" ? "big" : S.cdSec ? "ms" : "one") == v ? "selected" : "", ">").concat(n, "</option>")).join(""), "</select></label>\n").concat(chk("h24", "نمط 24 ساعة")).concat(chk("zero", "إضافة 0 للأرقام المنفردة (04:55)")).concat(chk("hideIq", "إخفاء عمود الإقامة")).concat(chk("mqB", "نقل اسم المسجد إلى الأسفل")).concat(isPh() ? "" : chk("cdBot", "نقل مربع المتبقي للصلاة والإقامة إلى أسفل الجدول (العرض العمودي)")).concat(chk("iqBar", "شريط متناقص أسفل العد التنازلي للإقامة")).concat(chk("bigCd", "تكبير العد التنازلي للإقامة على شاشة سوداء في آخر دقيقة")).concat(chk("arab", "تفعيل الأرقام العربية")).concat(chk("temp", "عرض درجة الحرارة")).concat(S.frOn ? chk("cityTmp", "اسم المدينة أسفل درجة الحرارة") : '<label><input type=checkbox checked disabled> اسم المدينة أسفل درجة الحرارة <small style="color:var(--sb)">(مفعّل تلقائياً عند إلغاء الإطار والقوس)</small></label>').concat(chk("ann", "إظهار عبارة أذان/إقامة الصلاة بخط كبير نصف دقيقة")).concat(chk("ramOn", "العدّ التنازلي لشهر رمضان في شريط الأدعية (قبل 100 يوم)")).concat(chk("nmC", "أسماء الصلوات في منتصف الجدول")).concat(!window.RCP && window.MwqStore && MwqStore.setRot ? (() => {
+  stSet(s, "<button id=close>✕ إغلاق</button><button type=button id=langSw onclick=\"setLang(LANG=='en'?'ar':'en')\">🌐 ".concat(LANG == "en" ? "العربية" : "English", '</button><h2>الخيارات <span id=modeSw><button type=button data-mode=mosque class="').concat(isPh() ? "" : "on", '">🕌 المسجد</button><button type=button data-mode=phone class="').concat(isPh() ? "on" : "", '">📱 الهاتف</button></span></h2>\n').concat(rcUI()).concat(rcTop(), "<h3>اختيار الموقع</h3><label><input type=radio name=md value=auto ").concat(S.mode == "auto" ? "checked" : "", "> تحديد تلقائي</label><p class=lgo>أو اختر المدينة</p>\n<label class=lsel><span class=lst>الدولة</span><select id=cty>").concat(CTY.map(([k, n]) => "<option value=".concat(k).concat(ctyOf() === k ? " selected" : "", ">").concat(n, "</option>")).join(""), '</select></label><label class=lsel><span class=lst>المدينة</span><select id=city><option value="">—</option>').concat(cityGroups(ctyOf()).map(([g, L]) => '<optgroup label="'.concat(g, '">') + L.map(([c, i]) => "<option value=".concat(i).concat(S.city === i ? " selected" : "", ">").concat(c[0], "</option>")).join("") + "</optgroup>").join("")).concat(myOpts(ctyOf()), "</select></label>").concat(myCUI(), '<p id=mth style="color:var(--sb);font-size:.9em;margin:.2em 0 .6em">').concat(mthTxt(), '</p><p class=lgo>أو أدخل الإحداثيات يدوياً</p><label>خط الطول <input type=number step=any data-k=lon value="').concat(S.lon, '"></label><label>خط العرض <input type=number step=any data-k=lat value="').concat(S.lat, '"></label><div id=gm style="color:var(--sb)"></div><p class=lgo>أو استخدم جدولاً مستورداً</p><label><input type=radio name=md value=tt ').concat(S.mode == "tt" ? "checked" : "", " ").concat(S.tt && S.tt.d ? "" : "disabled", "> المواقيت من الجدول المستورد").concat(S.tt && S.tt.d ? "" : ' <span style="color:var(--sb);font-weight:400">(استورد جدولاً أولاً)</span>', "</label><h4>استيراد جدول مواقيت من الجهاز</h4>").concat(ttUI(), '\n<h3>خيارات عامة</h3><label>اسم المسجد <input data-k=name value="').concat(S.name, '" style="flex:1"></label><label>شكل عداد الإقامة <select id=iqSt style="flex:1">').concat([["big", "عداد كبير"], ["one", "عداد برقم واحد"], ["ms", "عداد دقائق وثواني"]].map(([v, n]) => "<option value=".concat(v, " ").concat((S.iqBig === true || S.iqBig === "big" ? "big" : S.cdSec ? "ms" : "one") == v ? "selected" : "", ">").concat(n, "</option>")).join(""), "</select></label>\n").concat((S.appMode || "mosque") === "phone" ? "<label><input type=checkbox data-k=phRet ".concat(phRetOn() ? "checked" : "", "> إرجاع لوضع الهاتف تلقائياً (للهاتف)</label>") : "").concat(chk("h24", "نمط 24 ساعة")).concat(chk("zero", "إضافة 0 للأرقام المنفردة (04:55)")).concat(chk("hideIq", "إخفاء عمود الإقامة")).concat(chk("mqB", "نقل اسم المسجد إلى الأسفل")).concat(isPh() ? "" : chk("cdBot", "نقل مربع المتبقي للصلاة والإقامة إلى أسفل الجدول (العرض العمودي)")).concat(chk("iqBar", "شريط متناقص أسفل العد التنازلي للإقامة")).concat(chk("bigCd", "تكبير العد التنازلي للإقامة على شاشة سوداء في آخر دقيقة")).concat(chk("arab", "تفعيل الأرقام العربية")).concat(chk("temp", "عرض درجة الحرارة")).concat(S.frOn ? chk("cityTmp", "اسم المدينة أسفل درجة الحرارة") : '<label><input type=checkbox checked disabled> اسم المدينة أسفل درجة الحرارة <small style="color:var(--sb)">(مفعّل تلقائياً عند إلغاء الإطار والقوس)</small></label>').concat(chk("ann", "إظهار عبارة أذان/إقامة الصلاة بخط كبير نصف دقيقة")).concat(chk("ramOn", "العدّ التنازلي لشهر رمضان في شريط الأدعية (قبل 100 يوم)")).concat(chk("nmC", "أسماء الصلوات في منتصف الجدول")).concat(!window.RCP && window.MwqStore && MwqStore.setRot ? (() => {
     let c = 0;
     try {
       c = +MwqStore.getRot() || 0;
@@ -13102,8 +13102,14 @@ function phName() {
   phName.v = v;
   return v;
 }
+function phRetOn() {
+  if (S.phRet != null) return !!S.phRet;
+  if ((S.appMode || "mosque") === "phone") return true;
+  return !!(S._alt && S._alt.appMode === "phone" && S._alt.phRet !== false);
+}
 function switchMode(m) {
   if ((S.appMode || "mosque") === m) return;
+  const prt = phRetOn(), prx = S.phRet;
   const cur = JSON.parse(JSON.stringify(S));
   delete cur._alt;
   let nx = S._alt ? JSON.parse(JSON.stringify(S._alt)) : null;
@@ -13117,6 +13123,8 @@ function switchMode(m) {
     if (cur[k] !== void 0) nx[k] = JSON.parse(JSON.stringify(cur[k]));
     else delete nx[k];
   });
+  if (m === "mosque") nx.phRet = prt;
+  else if (prx != null) nx.phRet = prx;
   nx._alt = cur;
   nx.svn = Math.max(+S.svn || 0, Math.floor(Date.now() / 1e3));
   nx.devChk = 1;
@@ -14433,7 +14441,7 @@ function openContact() {
     }
     const away = hid ? Date.now() - hid : 0;
     hid = 0;
-    if (away > 12e3 && !window.RCP && S.appMode === "mosque" && window.name !== "mwqchild" && isPhoneDev()) {
+    if (away > 12e3 && !window.RCP && S.appMode === "mosque" && phRetOn() && window.name !== "mwqchild" && isPhoneDev()) {
       try {
         switchMode("phone");
       } catch (e) {
@@ -14456,7 +14464,7 @@ function devAuto() {
     setInterval(hb, 3e3);
   } catch (e) {
   }
-  if (first && !window.RCP && S.appMode === "mosque" && window.name !== "mwqchild") {
+  if (first && !window.RCP && S.appMode === "mosque" && phRetOn() && window.name !== "mwqchild") {
     let t2 = "";
     try {
       if (window.MwqStore && MwqStore.deviceType) t2 = MwqStore.deviceType();
