@@ -7192,7 +7192,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 560;
+var BUILD_N = 561;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -14520,7 +14520,7 @@ function openContact() {
   o.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => openUrl(b.dataset.u));
 }
 (function() {
-  let hid = 0;
+  let hid = 0, bgT = 0;
   const isPhoneDev = () => {
     try {
       return S.devType === "phone" || !!(window.MwqStore && MwqStore.deviceType && MwqStore.deviceType() === "phone");
@@ -14528,6 +14528,16 @@ function openContact() {
       return false;
     }
   };
+  const okRet = () => !window.RCP && S.appMode === "mosque" && phRetOn() && window.name !== "mwqchild" && isPhoneDev();
+  document.addEventListener("visibilitychange", () => {
+    clearTimeout(bgT);
+    if (document.hidden && okRet()) bgT = setTimeout(() => {
+      try {
+        if (document.hidden && okRet()) switchMode("phone");
+      } catch (e) {
+      }
+    }, 10 * 6e4);
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       hid = Date.now();
