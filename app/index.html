@@ -7687,17 +7687,57 @@ function shPub(force) {
   }
   const sj = JSON.stringify(s), key = [S.rcShA, S.rcShV, S.rcId, sj, o, day, lm, ll].join("|");
   if (!force && key === shPub.k) return;
+  /* عند فتح التطبيق من جديد: إن لم يتغير شيء منذ آخر نشر فلا حاجة لإعادة النشر */
+  const kh = shSha(key).slice(0, 16);
+  if (!shPub.k) {
+    try {
+      const pk = localStorage.getItem("mwq_shpk") || "", pt = +localStorage.getItem("mwq_shpt") || 0;
+      if (!force && pk === kh && pt) {
+        shPub.k = key;
+        shPub.ok = pt;
+        shPub.err = 0;
+        try {
+          const e = $("shst");
+          if (e) e.textContent = shStTxt();
+        } catch (e) {
+        }
+        return;
+      }
+    } catch (e) {
+    }
+  }
   if (shPub.busy) return;
   shPub.busy = 1;
   const t = Date.now(), kA = shKA(S.rcShA), kV = shKV(S.rcShV);
+  /* الخلفيات والصور كبيرة: تُرفع فقط إذا تغيرت (ويُحفظ ذلك بعد إغلاق التطبيق) */
+  if (shPub.bhK === void 0) {
+    try {
+      shPub.bhK = localStorage.getItem("mwq_shbh") || "";
+    } catch (e) {
+      shPub.bhK = "";
+    }
+  }
+  const bhK = kV + "|" + bh;
   const jobs = [shPut(kA, { rc: S.rcId, n: S.name || "", t, m: lm, l: ll, v: kV }), shPut(kV, { n: S.name || "", t, o, s: sj, tt: shTab(), v: 1 })];
-  if (shPub.bh !== bh || force) jobs.push(shPut(kV + "b", { h: bh, d: bgJ, t }).then(() => shPub.bh = bh));
+  if (shPub.bhK !== bhK) jobs.push(shPut(kV + "b", { h: bh, d: bgJ, t }).then(() => {
+    shPub.bh = bh;
+    shPub.bhK = bhK;
+    try {
+      localStorage.setItem("mwq_shbh", bhK);
+    } catch (e) {
+    }
+  }));
   if (lm == "net" && S.rcOn !== false && S.rcId) fetch(RCFB + "/m/" + S.rcId + ".json", { method: "PATCH", body: JSON.stringify({ vh: kV }) }).catch(() => {
   });
   Promise.all(jobs).then(() => {
     shPub.k = key;
     shPub.ok = t;
     shPub.err = 0;
+    try {
+      localStorage.setItem("mwq_shpk", kh);
+      localStorage.setItem("mwq_shpt", String(t));
+    } catch (e) {
+    }
   }).catch(() => {
     shPub.err = Date.now();
   }).then(() => {
@@ -7710,6 +7750,13 @@ function shPub(force) {
   });
 }
 function shStTxt() {
+  /* نُشرت سابقاً (قبل إعادة فتح التطبيق): تظهر كمنشورة أثناء تحديثها في الخلفية */
+  if (!shPub.ok && !shPub.err) {
+    try {
+      if (+localStorage.getItem("mwq_shpt")) return "✔ تم نشر بيانات المسجد، ويمكن الإضافة من الهاتف في أي وقت";
+    } catch (e) {
+    }
+  }
   if (shPub.ok) return "✔ تم نشر بيانات المسجد، ويمكن الإضافة من الهاتف في أي وقت";
   if (shPub.err) return "⚠ لم تُنشر بيانات المسجد بعد: الشاشة تحتاج اتصالاً بالإنترنت مرة واحدة";
   return "… جارٍ نشر بيانات المسجد";
@@ -7761,6 +7808,7 @@ document.addEventListener("click", (e) => {
     }
     save();
     shPub.bh = "";
+    shPub.bhK = "";
     shPub(true);
     try {
       openSt();
@@ -9576,7 +9624,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 629;
+var BUILD_N = 630;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
