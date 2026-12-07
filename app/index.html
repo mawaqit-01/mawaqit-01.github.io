@@ -9937,7 +9937,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 646;
+var BUILD_N = 647;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -15093,22 +15093,97 @@ function uqY(id, i, y, t, n) {
     return a;
   }
   const X = uqXL().Y[y], xd = X && X.d && X.d[id];
+  if (y === window.__uqHide) return uqPred(id, i, y, t, n);
   if (xd != null) {
     const a = uqY(id, i, +X.b || 2026, t, (n || 0) + 1), m = uqDec(xd, id + "|x" + y)[i];
     if (m) for (let j = 0; j < 5; j++) a[j] += m[j];
     return a;
   }
   const D = UQD[id] && UQD[id][y];
-  if (D && y <= 2029) {
+  if (D && y <= 2029 && y !== window.__uqHide) {
     const a = uqY(id, i, 2026, t), m = uqDec(D, id + "|" + y)[i];
     if (m) for (let j = 0; j < 5; j++) a[j] += m[j];
     return a;
   }
-  /* لا بيانات لهذه السنة: أقرب سنة معروفة في نفس موضع دورة السنوات الأربع */
+  return uqPred(id, i, y, t, n);
+}
+/* لا بيانات رسمية لهذه السنة: نأخذ السنة الرسمية المقابلة في دورة السنوات الأربع،
+   ونصحّحها بفرق الحساب الفلكي بين السنتين حتى لا تتراكم الفروق مع مرور السنين */
+function uqPred(id, i, y, t, n) {
   const mx = uqMax();
   let yy = y - 4;
   while (yy > mx) yy -= 4;
-  return uqY(id, i, yy, t, (n || 0) + 1);
+  if (window.__uqAnc) yy = window.__uqAnc;
+  const ob = uqY(id, i, yy, t, (n || 0) + 1);
+  try {
+    const W = uqFit(id, t);
+    if (W) {
+      const eb = uqE(id, yy, i), ey = uqE(id, y, i), F = uqF(i);
+      return ob.map((o, j) => {
+        if (isNaN(eb[j]) || isNaN(ey[j])) return o;
+        let m = eb[j];
+        for (let k = 0; k < F.length; k++) m += W[j][k] * F[k];
+        const u = Math.min(Math.max(m, o - 0.5), o + 0.5);
+        return Math.round(u + ey[j] - eb[j]);
+      });
+    }
+  } catch (e) {
+  }
+  return ob;
+}
+/* الوقت الفلكي (بالدقائق، بتوقيت السعودية) لليوم i من السنة y */
+function uqE(id, y, i) {
+  const p = UQP[id];
+  if (!p) return null;
+  const d = new Date(y, 0, 1, 12);
+  d.setDate(1 + i - (i > 58 && y % 4 ? 1 : 0));
+  const P2 = GC.SA, r = rawP(d, p[0], p[1], P2.fa, P2.ia, 0, P2.fx, P2.k, P2.hl), tz = -d.getTimezoneOffset() / 60 + __getZ() / 36e5;
+  return ["f", "s", "n", "a", "g"].map((k) => (r[k] - tz + 3) * 60);
+}
+function uqF(i) {
+  const a = 2 * Math.PI * i / 366, f = [1];
+  for (let h = 1; h <= 4; h++) f.push(Math.cos(h * a), Math.sin(h * a));
+  return f;
+}
+/* فرق جدول أم القرى عن الحساب الفلكي خلال السنة، يُستخرج من الجداول الرسمية الموجودة */
+function uqFit(id, t) {
+  const C = uqFit.c || (uqFit.c = {});
+  if (id in C) return C[id];
+  C[id] = null;
+  if (!UQP[id]) return null;
+  const ys = [2026, 2027, 2028, 2029];
+  for (const y in uqXL().Y) {
+    const X = uqXL().Y[y];
+    if (X && X.d && X.d[id] != null && !ys.includes(+y)) ys.push(+y);
+  }
+  const K = 9, A = [0, 1, 2, 3, 4].map(() => Array.from({ length: K }, () => new Array(K + 1).fill(0)));
+  for (const y of ys) for (let i = 0; i < 366; i += 2) {
+    if (y === window.__uqHide) continue;
+    if (i == 59 && y % 4) continue;
+    const o = uqY(id, i, y, t, 0), e = uqE(id, y, i), F = uqF(i);
+    for (let j = 0; j < 5; j++) {
+      const r = o[j] - e[j];
+      if (isNaN(r)) continue;
+      for (let a = 0; a < K; a++) {
+        for (let b = 0; b < K; b++) A[j][a][b] += F[a] * F[b];
+        A[j][a][K] += F[a] * r;
+      }
+    }
+  }
+  const W = A.map((M) => {
+    for (let c = 0; c < K; c++) {
+      let p = c;
+      for (let r = c + 1; r < K; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      [M[c], M[p]] = [M[p], M[c]];
+      if (Math.abs(M[c][c]) < 1e-9) return null;
+      for (let r = 0; r < K; r++) if (r != c) {
+        const f = M[r][c] / M[c][c];
+        for (let k = c; k <= K; k++) M[r][k] -= f * M[c][k];
+      }
+    }
+    return M.map((row, c) => row[K] / row[c]);
+  });
+  return C[id] = W.every((w) => w && w.every(isFinite)) ? W : null;
 }
 function uqtab(id, d) {
   const t = UQB[id];
