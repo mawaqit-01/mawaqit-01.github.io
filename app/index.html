@@ -625,7 +625,13 @@ html #fxc.o-l.v-g .cd.iq{top:592px!important;height:340px!important;background:v
 html.fxiq #fxc.o-l.v-g .pgc{top:118px!important}html.fxiq #fxc.o-l.v-g .pgd1{top:276px!important}html.fxiq #fxc.o-l.v-g .pgd2{top:356px!important}
 
 /* العمودي: عدّاد الإقامة أكبر */
-html #fxc.o-p.v-e .cd.iq{height:232px!important;padding-bottom:34px!important}#fxc.o-p.v-e .cd.iq b{font-size:206px!important}
+html #fxc.o-p.v-e .cd.iq{height:232px!important;padding-bottom:34px!important}#fxc.o-p.v-e .cd.iq b{font-size:176px!important}
+/* الجدول مع ساعة كبيرة: مربع الإقامة يبدأ من الحافة (بلا قوس من جهتها) */
+html.fxiqL #fxc.o-l.v-e .cd.iq{left:26px!important;width:804px!important;padding-left:60px!important}
+html.fxiqL #fxc.o-p.v-e .cd.iq{left:26px!important;right:90px!important;padding-left:60px!important}
+html.fxiqL #fxc.v-e .cd.iq .fbar{left:44px!important}
+html[dir=ltr].fxiqL.fxiq #fxc.o-l.v-e .cd.iq{left:1090px!important;right:26px!important;width:auto!important;padding-left:40px!important;padding-right:60px!important}
+html[dir=ltr].fxiqL.fxiq #fxc.o-p.v-e .cd.iq{left:90px!important;right:26px!important;padding-left:40px!important;padding-right:60px!important}
 #fxc.o-p.v-f .pfl.iq .pfn{font-size:226px!important}
 html #fxc.o-p.v-g .cd.iq{top:1536px!important;height:236px!important}#fxc.o-p.v-g .cd.iq b{font-size:196px!important}#fxc.o-p.v-g .cd.iq span{font-size:70px!important}
 
@@ -9505,8 +9511,9 @@ function fxcEl() {
       const k = fw.dataset.fw;
       e.stopPropagation();
       if (k[0] === "r") {
-        const rr = [...document.querySelectorAll("#tb .r:not(.h)")][+k.slice(1)];
-        if (rr) rr.click();
+        /* صفوف التخطيطات الخاصة (الشريط العلوي، المحراب): الخلايا بترتيب الأذان ثم الاسم ثم الإقامة */
+        const sp = t.closest("[data-fw] > *"), ci = sp && sp.parentNode === fw ? [...fw.children].indexOf(sp) : -1;
+        mainSc(+k.slice(1), ci);
         return;
       }
       o = $(k);
@@ -9921,7 +9928,7 @@ setInterval(() => {
       });
       c.querySelectorAll(".fr").forEach((e) => fxcShape(e, 34));
       const cd = c.querySelector(".cd");
-      if (cd) fxcShape(cd, 46, cd.classList.contains("iq") && S.iqL !== false && !c.classList.contains("v-e") && !c.classList.contains("v-g"));
+      if (cd) fxcShape(cd, 46, cd.classList.contains("iq") && S.iqL !== false && !c.classList.contains("v-g"));
     }
   } catch (e) {
   }
@@ -10151,7 +10158,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 683;
+var BUILD_N = 684;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
