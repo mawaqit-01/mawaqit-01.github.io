@@ -152,6 +152,34 @@ nav a.active{background:rgba(224,182,74,.15);color:var(--gold)}
 @keyframes galm{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 11px))}}
 @media (max-width:860px){.gal figure{height:230px;padding:6px}.galt{gap:14px;animation-duration:60s}@keyframes galm{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}}
 @media (prefers-reduced-motion:reduce){.galt{animation-duration:240s}}
+/* الواجهة مضغوطة حتى يظهر شريط الصور دون تمرير */
+#home{padding:calc(var(--nav) + 22px) 0 44px!important}
+.hero{gap:22px!important}
+.hero h1{font-size:clamp(2rem,4.2vw,3rem)!important;margin-bottom:4px!important}
+.hero h1 small{font-size:.48em!important;margin-top:2px!important}
+.hero .tag{font-size:clamp(1rem,1.6vw,1.18rem)!important;margin-bottom:12px!important;line-height:1.7}
+.hero .modes{display:grid!important;grid-template-columns:1fr 1fr;gap:.6rem!important;margin:.4rem auto .9rem!important;max-width:860px!important}
+.hero .mode{padding:.5rem .8rem!important;line-height:1.55!important}
+.hero .mode b{font-size:1rem!important}.hero .mode span{font-size:.9rem!important}
+.hero .actions{flex-wrap:nowrap!important;gap:10px!important;margin-bottom:12px!important}
+.hero .actions .btn{padding:10px 20px;white-space:nowrap}
+.hero .chips li{padding:2px 12px;font-size:.82rem}
+.gal figure{height:300px;height:clamp(200px,calc(100vh - 505px),360px)}
+@media (max-width:860px){
+#home{padding:calc(var(--nav) + 10px) 0 30px!important}
+.hero{gap:14px!important}
+.hero h1{font-size:2rem!important}
+.hero .tag{font-size:.95rem!important;line-height:1.6;margin-bottom:8px!important}
+.hero .modes{gap:.45rem!important;margin:.2rem auto .7rem!important}
+.hero .mode{padding:.4rem .5rem!important;line-height:1.45!important;border-radius:11px!important}
+.hero .mode b{font-size:.9rem!important}.hero .mode span{font-size:.76rem!important}
+.hero .actions{gap:6px!important;margin-bottom:4px!important}
+.hero .actions .btn{padding:8px 11px;font-size:.82rem;gap:5px;border-width:1.5px}
+.hero .actions .btn svg{width:15px;height:15px}
+.hero .chips{display:none!important}
+.gal figure{height:200px}
+}
+@media (max-width:370px){.hero .actions .btn{padding:7px 8px;font-size:.76rem}.hero .actions .btn svg{display:none}}
 .tv{background:#0a0f0e;border-radius:16px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(224,182,74,.25)}
 .tv img{border-radius:6px;aspect-ratio:3/2;object-fit:cover;width:100%}
 .tv::after{content:"";display:block;width:26%;height:16px;margin:12px auto -2px;background:linear-gradient(#1a1f1e,#0a0f0e);border-radius:0 0 10px 10px}
