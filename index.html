@@ -300,7 +300,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 }
 @media (max-width:860px){
   :root{--nav:120px}
-  #home{padding:calc(var(--nav) + 4px) 0 60px}
+  #home{padding:calc(var(--nav) + 14px) 0 60px}
   header{height:auto}
   header .wrap{height:auto;flex-direction:column;gap:2px;padding:8px 0 6px}
   .brand{font-size:1.1rem}.brand img{width:32px;height:32px}.brand .mn{height:34px}
@@ -852,6 +852,15 @@ document.addEventListener("click",function(e){
     setTimeout(function(){URL.revokeObjectURL(u);x.remove()},60000);
   }).catch(function(){location.href=a.href});
 });
+</script>
+<script>(function(){var h=document.querySelector('header');if(!h)return;var r=document.documentElement,f=function(){var v=Math.ceil(h.getBoundingClientRect().height);if(v>40&&v<600)r.style.setProperty('--nav',v+'px')};f();addEventListener('load',f);addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)});try{document.fonts&&document.fonts.ready.then(f)}catch(e){}try{new ResizeObserver(f).observe(h)}catch(e){setInterval(f,1500)}})();</script>
+<script>
+/* ارتفاع الشريط العلوي يختلف حسب عرض الشاشة وحجم الخط: قياسه فعلياً حتى لا يغطي عنوان الصفحة */
+(function(){function f(){try{var h=document.querySelector('header');if(!h)return;var v=Math.ceil(h.getBoundingClientRect().height);if(v>40)document.documentElement.style.setProperty('--nav',v+'px')}catch(e){}}
+f();addEventListener('load',f);addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)});
+try{document.fonts&&document.fonts.ready.then(f)}catch(e){}
+try{new ResizeObserver(f).observe(document.querySelector('header'))}catch(e){}
+[300,1000,2500].forEach(function(t){setTimeout(f,t)})})();
 </script>
 </body>
 </html>
