@@ -8455,7 +8455,7 @@ setTimeout(function mvAppBar() {
     /* زر واحد: إن كان التطبيق مثبتاً يفتح فيه مباشرة لإكمال الربط، وإلا ينتقل إلى صفحته في متجر Google Play */
     const en = LANG == "en", fb = location.origin + location.pathname + "?mv=" + m[1] + "&nb=1", it = "intent://" + location.host + location.pathname + "?mv=" + m[1] + "#Intent;scheme=https;package=app.mawaqit.mosque;S.browser_fallback_url=" + encodeURIComponent(PLAY_URL) + ";end", d = document.createElement("div");
     d.id = "rcab";
-    d.innerHTML = "<div><b>" + (en ? "📱 Save this mosque on your phone" : "📱 احفظ ربط المسجد في هاتفك") + "</b><p>" + (en ? "If the Manara app is installed, the mosque opens in it right away. Otherwise you will be taken to Google Play to install it, then scan the code again." : "إن كان تطبيق منارة مثبتاً سيفتح المسجد فيه مباشرة، وإلا ستنتقل إلى متجر Google Play لتثبيته، ثم امسح الباركود مرة أخرى.") + '</p><div class=rcabb><a class=ok href="' + it + '">' + (en ? "Install the app to save the mosque link" : "تثبيت التطبيق لحفظ ربط المسجد") + "</a><button type=button class=no>" + (en ? "Open in the browser" : "فتح بالمتصفح") + "</button></div></div>";
+    d.innerHTML = "<div><b>" + (en ? "📱 Save this mosque on your phone" : "📱 احفظ ربط المسجد في هاتفك") + "</b><p>" + (en ? "Opens the mosque in the Manara app. If the app is not installed, you will be taken to Google Play to install it, then scan the code again." : "يفتح المسجد في تطبيق منارة. وإن لم يكن التطبيق مثبتاً ستنتقل إلى متجر Google Play لتثبيته، ثم امسح الباركود مرة أخرى.") + '</p><div class=rcabb><a class=ok href="' + it + '">' + (en ? "Open in the Manara app" : "فتح في تطبيق منارة") + "</a><button type=button class=no>" + (en ? "Open in the browser" : "فتح بالمتصفح") + "</button></div></div>";
     document.body.appendChild(d);
     d.querySelector(".no").onclick = () => {
       d.remove();
@@ -10162,7 +10162,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 678;
+var BUILD_N = 679;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -10294,7 +10294,9 @@ function sanS() {
 function featInit() {
   try {
     if (S.rcOn == null) S.rcOn = true;
-    if (S.rcQb == null) S.rcQb = false;
+    /* باركود المشاهدين مفعّل افتراضياً (ترحيل لمرة واحدة للأجهزة التي كان فيها معطلاً تلقائياً) */
+    if (S.rcQb == null || !S.migQb) S.rcQb = true;
+    S.migQb = 1;
     if (S.tt && S.tt.d && !S.ttMg) {
       S.ttMg = 1;
       S.mode = "tt";
