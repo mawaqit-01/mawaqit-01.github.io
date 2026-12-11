@@ -8394,6 +8394,7 @@ document.addEventListener("visibilitychange", () => {
   } catch (e) {
   }
 });
+const PLAY_URL = "https://play.google.com/store/apps/details?id=app.mawaqit.mosque";
 function mvBarOn() {
   return /[?&]mv=\d{8}/.test(location.search) && !window.MwqStore && /Android/i.test(navigator.userAgent) && location.protocol == "https:" && !/[?&]nb=1/.test(location.search);
 }
@@ -8451,9 +8452,10 @@ setTimeout(function mvAppBar() {
   try {
     const m = /[?&]mv=(\d{8})/.exec(location.search);
     if (!m || !mvBarOn() || $("rcab")) return;
-    const en = LANG == "en", fb = location.origin + location.pathname + "?mv=" + m[1] + "&nb=1", it = "intent://" + location.host + location.pathname + "?mv=" + m[1] + "#Intent;scheme=https;package=app.mawaqit.mosque;S.browser_fallback_url=" + encodeURIComponent(fb) + ";end", d = document.createElement("div");
+    /* زر واحد: إن كان التطبيق مثبتاً يفتح فيه مباشرة لإكمال الربط، وإلا ينتقل إلى صفحته في متجر Google Play */
+    const en = LANG == "en", fb = location.origin + location.pathname + "?mv=" + m[1] + "&nb=1", it = "intent://" + location.host + location.pathname + "?mv=" + m[1] + "#Intent;scheme=https;package=app.mawaqit.mosque;S.browser_fallback_url=" + encodeURIComponent(PLAY_URL) + ";end", d = document.createElement("div");
     d.id = "rcab";
-    d.innerHTML = "<div><b>" + (en ? "📱 Is the Manara app installed on this phone?" : "📱 هل تطبيق منارة مثبت على هذا الهاتف؟") + "</b><p>" + (en ? "Open the mosque in the app for a better experience." : "افتح المسجد في التطبيق لتجربة أفضل.") + '</p><div class=rcabb><a class=ok href="' + it + '">' + (en ? "Open in the app" : "فتح في التطبيق") + "</a><button type=button class=no>" + (en ? "Continue in the browser" : "متابعة في المتصفح") + "</button></div></div>";
+    d.innerHTML = "<div><b>" + (en ? "📱 Save this mosque on your phone" : "📱 احفظ ربط المسجد في هاتفك") + "</b><p>" + (en ? "If the Manara app is installed, the mosque opens in it right away. Otherwise you will be taken to Google Play to install it, then scan the code again." : "إن كان تطبيق منارة مثبتاً سيفتح المسجد فيه مباشرة، وإلا ستنتقل إلى متجر Google Play لتثبيته، ثم امسح الباركود مرة أخرى.") + '</p><div class=rcabb><a class=ok href="' + it + '">' + (en ? "Install the app to save the mosque link" : "تثبيت التطبيق لحفظ ربط المسجد") + "</a><button type=button class=no>" + (en ? "Open in the browser" : "فتح بالمتصفح") + "</button></div></div>";
     document.body.appendChild(d);
     d.querySelector(".no").onclick = () => {
       d.remove();
@@ -10160,7 +10162,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 673;
+var BUILD_N = 674;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -13119,7 +13121,7 @@ setInterval(() => {
 function rcAppBar() {
   try {
     if (!window.RCP || window.MwqStore || !/Android/i.test(navigator.userAgent) || location.protocol != "https:" || /[?&]nb=1/.test(location.search) || $("rcab")) return;
-    const en = LANG == "en", fb = location.href + (location.search ? "&" : "?") + "nb=1", it = "intent://" + location.host + location.pathname + "?rc=" + window.RCP + "#Intent;scheme=https;package=app.mawaqit.mosque;S.browser_fallback_url=" + encodeURIComponent(fb) + ";end", d = document.createElement("div");
+    const en = LANG == "en", fb = location.href + (location.search ? "&" : "?") + "nb=1", it = "intent://" + location.host + location.pathname + "?rc=" + window.RCP + "#Intent;scheme=https;package=app.mawaqit.mosque;S.browser_fallback_url=" + encodeURIComponent(PLAY_URL) + ";end", d = document.createElement("div");
     d.id = "rcab";
     d.innerHTML = "<div><b>" + (en ? "📱 Is the Manara app installed on this phone?" : "📱 هل تطبيق منارة مثبت على هذا الهاتف؟") + "</b><p>" + (en ? "Open the control in the app for a better experience." : "افتح التحكم في التطبيق لتجربة أفضل.") + '</p><div class=rcabb><a class=ok href="' + it + '">' + (en ? "Open in the app" : "فتح في التطبيق") + "</a><button type=button class=no>" + (en ? "Continue in the browser" : "المتابعة في المتصفح") + "</button></div></div>";
     document.body.appendChild(d);
@@ -16924,7 +16926,8 @@ document.addEventListener("click", (e) => {
     dayK = "";
     openSt();
     try {
-      toast(ttL("✔ تمت إضافة " + n, "✔ Added " + n));
+      const cn = (CTY.find((x) => x[0] == cc) || [0, cc])[1];
+      toast(ttL("✔ تم حفظ المدينة «" + n + "» وإضافتها إلى قائمة مدن «" + cn + "»", "✔ The city «" + n + "» was saved and added to the list of «" + (window.EN && EN[cn] || cn) + "» cities"), 4500);
     } catch (x) {
     }
     return;
