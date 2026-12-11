@@ -9515,28 +9515,17 @@ function fxcEl() {
         return;
       }
     }
-    if (t.closest(".dy")) o = $("dy");
-    else if (t.closest(".ck") || t.closest(".ak")) o = $("clk");
+    if (t.closest(".ck") || t.closest(".ak")) o = $("clk");
     else if (t.closest(".cd")) o = $("cd");
     else if (t.closest(".mqn")) o = $("mq");
     else if (t.closest(".hj")) o = $("hj");
     else if (t.closest(".gr")) o = $("gr");
     else {
-      const r = t.closest(".fr");
-      if (r && /شروق|sunrise|shuruq/i.test(r.textContent)) {
-        e.stopPropagation();
-        const k = FXSH.findIndex((x) => x[0] === (S.fxSh || "oc")), n = FXSH[(k + 1) % FXSH.length];
-        S.fxSh = n[0];
-        save();
-        try {
-          toast("شكل المربعات: " + n[1]);
-        } catch (x) {
-        }
-        return;
-      }
+      const r = t.closest(".rows>.fr");
       if (r) {
-        const i = [...r.parentNode.children].indexOf(r), rs = document.querySelectorAll("#tb .r:not(.h)");
-        o = rs[i] || null;
+        const cl = t.closest(".rows>.fr>div"), ci = cl ? [...r.children].filter((x) => x.tagName === "DIV").indexOf(cl) : -1;
+        if (mainSc([...r.parentNode.children].indexOf(r), ci)) e.stopPropagation();
+        return;
       }
     }
     if (o) {
@@ -10162,7 +10151,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 679;
+var BUILD_N = 681;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -16462,62 +16451,74 @@ $("tb").addEventListener("click", (e) => {
   if ($("st").classList.contains("on")) return;
   const r = e.target.closest && e.target.closest(".r");
   if (!r || r.classList.contains("h")) return;
-  const rs = [...$("tb").querySelectorAll(".r:not(.h)")];
-  if (rs.indexOf(r) !== 0 && /شروق|sunrise|shuruq/i.test(r.textContent)) {
-    e.stopPropagation();
-    const k = FXSH.findIndex((x) => x[0] === (S.fxSh || "oc")), nx = FXSH[(k + 1) % FXSH.length];
-    S.fxSh = nx[0];
-    save();
-    try {
-      arRows();
-    } catch (x) {
-    }
-    try {
-      cdArc();
-    } catch (x) {
-    }
-    try {
-      toast("شكل المربعات: " + nx[1]);
-    } catch (x) {
-    }
-    return;
+  const rs = [...$("tb").querySelectorAll(".r:not(.h)")], c = e.target.closest("#tb .r>div");
+  const ci = c ? [...r.children].filter((x) => x.tagName === "DIV").indexOf(c) : -1;
+  if (mainSc(rs.indexOf(r), ci)) e.stopPropagation();
+});
+/* اختصارات الشاشة الرئيسية في جدول الصلوات: اسم الصلاة للأمام، ووقت الأذان للخلف
+   الفجر: لون الثيم، الشروق: الشكل (التخطيط)، الظهر/الجمعة: الخلفية، العصر: تصميم المربعات */
+function mainSc(i, ci) {
+  if (ci !== 0 && ci !== 1 || i < 0 || i > 3) return false;
+  const d = ci === 1 ? 1 : -1;
+  try {
+    if (i === 0) thStep(d);
+    else if (i === 1) layStep(d);
+    else if (i === 2) bgStep(d);
+    else shStep(d);
+  } catch (x) {
   }
-  if (rs.indexOf(r) !== 0) return;
-  e.stopPropagation();
-  const n = PORD.length, ps = PORD.indexOf(+S.pat || 1);
+  return true;
+}
+function thStep(d) {
+  const n = TH.length;
+  S.th = (((+S.th || 0) + d) % n + n) % n;
+  thMark();
+  save();
+  themeQuick();
+  try {
+    toast(ttL("لون الثيم: ", "Theme colour: ") + (S.th + 1) + " / " + n, 1200);
+  } catch (x) {
+  }
+}
+function shStep(d) {
+  const n = FXSH.length, k = FXSH.findIndex((x) => x[0] === (S.fxSh || "oc")), nx = FXSH[((k + d) % n + n) % n];
+  S.fxSh = nx[0];
+  save();
+  try {
+    arRows();
+  } catch (x) {
+  }
+  try {
+    cdArc();
+  } catch (x) {
+  }
+  try {
+    toast(ttL("تصميم المربعات: ", "Box design: ") + nx[1], 1200);
+  } catch (x) {
+  }
+}
+function bgStep(d) {
   bgMig();
-  const L = S.bgL.length;
-  if (S.patOn && S.bgU >= 0) {
-    if (S.bgU < L - 1) S.bgU++;
-    else {
-      S.bgU = -1;
-      S.patOn = false;
-    }
-  } else if (!S.patOn) {
-    S.patOn = true;
-    S.bgU = -1;
-    S.pat = PORD[0];
-  } else if (ps >= n - 1) {
-    if (L) S.bgU = 0;
-    else S.patOn = false;
-  } else S.pat = PORD[ps + 1];
+  const L = S.bgL.length, st = [[0, -1, 0]].concat(PORD.map((p) => [1, -1, p]), S.bgL.map((x, j) => [1, j, 0]));
+  let k = 0;
+  if (S.patOn && S.bgU >= 0 && S.bgU < L) k = 1 + PORD.length + +S.bgU;
+  else if (S.patOn) k = Math.max(0, PORD.indexOf(+S.pat || PORD[0])) + 1;
+  const n = st.length, x = st[((k + d) % n + n) % n];
+  S.patOn = !!x[0];
+  S.bgU = x[1];
+  if (x[2]) S.pat = x[2];
   save();
   theme();
   try {
     drawPat();
-  } catch (x) {
+  } catch (e2) {
   }
-});
+}
 $("clk").style.cursor = "pointer";
 $("clk").addEventListener("click", (e) => {
   if ($("st").classList.contains("on")) return;
   if (+S.lay >= 4) {
     e.stopPropagation();
-    if (!document.documentElement.classList.contains("fxcv")) try {
-      const r = $("dy").getBoundingClientRect();
-      if (e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4) $("dy").click();
-    } catch (x) {
-    }
     return;
   }
   e.stopPropagation();
@@ -16538,10 +16539,7 @@ $("clk").addEventListener("click", (e) => {
     }
   }, 30);
 });
-$("dy").style.cursor = "pointer";
-$("dy").addEventListener("click", (e) => {
-  if ($("st").classList.contains("on")) return;
-  e.stopPropagation();
+function layStep(d) {
   if (document.documentElement.classList.contains("mhv") && !document.documentElement.classList.contains("fxcv")) {
     if (!window.__lyGo) {
       if (document.body.classList.contains("lyfx")) return;
@@ -16549,7 +16547,7 @@ $("dy").addEventListener("click", (e) => {
       setTimeout(() => {
         window.__lyGo = 1;
         try {
-          $("dy").click();
+          layStep(d);
         } finally {
           window.__lyGo = 0;
         }
@@ -16597,8 +16595,11 @@ $("dy").addEventListener("click", (e) => {
       }
     }, 110);
   }
-  S.lay = ((+S.lay || 0) + 1) % (fxcBig() ? LAYN.length : 5);
-  if (S.lay === 1) S.lay = 2;
+  {
+    const n = fxcBig() ? LAYN.length : 5;
+    S.lay = (((+S.lay || 0) + d) % n + n) % n;
+    if (S.lay === 1) S.lay = d > 0 ? 2 : 0;
+  }
   save();
   try {
     toast("التخطيط: " + LAYN[S.lay]);
@@ -16609,20 +16610,14 @@ $("dy").addEventListener("click", (e) => {
     fit.k = "";
     fit();
   }, 30);
-});
-$("cd").style.cursor = "pointer";
+}
 $("cd").addEventListener("click", (e) => {
   if ($("st").classList.contains("on")) return;
-  e.stopPropagation();
   if (dOff) {
+    e.stopPropagation();
     dOff = 0;
     tick();
-    return;
   }
-  S.th = ((+S.th || 0) + 1) % TH.length;
-  thMark();
-  save();
-  themeQuick();
 });
 const isPh = () => S.appMode === "phone";
 const PH_DEF = { ntOn: true, ntAdh: true, ntAk: "full", lay: 2, clkA: 2, blank: false, jOn: false, auto: false, autostart: false, adh: false, morn: false, eve: false, mode: "auto", orient: "" };
