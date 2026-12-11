@@ -10160,7 +10160,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 672;
+var BUILD_N = 673;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -19548,7 +19548,7 @@ function pwzStart() {
   };
   let locOk = false;
   const ST = [];
-  if (S.mode == "auto" && navigator.geolocation) ST.push({ ic: "📍", t: "الموقع", d: "لتحديد مدينتك وحساب مواقيت الصلاة واتجاه القبلة بدقة.", b: "السماح بالموقع", ok: () => {
+  if (navigator.geolocation && S.mode != "tt") ST.push({ ic: "📍", t: "الموقع", d: "لتحديد مدينتك وحساب مواقيت الصلاة واتجاه القبلة بدقة.", b: "السماح بالموقع", ok: () => {
     if (locOk) return true;
     try {
       return !!(MwqStore.locPerm && MwqStore.locPerm());
@@ -19559,6 +19559,10 @@ function pwzStart() {
     navigator.geolocation.getCurrentPosition(() => {
       locOk = true;
       try {
+        if (S.mode != "auto") {
+          S.mode = "auto";
+          save();
+        }
         phLocate(true);
       } catch (e) {
       }
