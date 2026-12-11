@@ -10162,7 +10162,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 677;
+var BUILD_N = 678;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -12610,22 +12610,6 @@ setInterval(() => {
       u.dataset.t = t;
       u.textContent = t;
     }
-    /* سجل التحديث يظهر تحت الرسالة عند التثبيت أو الخطأ للمساعدة في معرفة سبب التوقف */
-    let lg = "";
-    try {
-      if (["inst", "noui", "err"].includes(us.st) && MwqStore.updLog) lg = String(MwqStore.updLog() || "").split("\n").slice(-8).join("\n");
-    } catch (e) {
-    }
-    let pe = document.getElementById("uplg");
-    if (lg) {
-      if (!pe) {
-        pe = document.createElement("pre");
-        pe.id = "uplg";
-        pe.style.cssText = "direction:ltr;text-align:left;font-size:.7em;white-space:pre-wrap;opacity:.75;margin:.4em 0;font-family:monospace";
-        u.after(pe);
-      }
-      if (pe.textContent !== lg) pe.textContent = lg;
-    } else if (pe) pe.remove();
     upPrompt(us);
   } catch (e) {
   }
