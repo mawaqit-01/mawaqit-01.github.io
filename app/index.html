@@ -10162,7 +10162,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 674;
+var BUILD_N = 675;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -12003,8 +12003,17 @@ function rcVi() {
   return { v: +MwqStore.verCode() || 0, nv: +MwqStore.latestCode() || 0, vn, nvn, us, uk, uqv: uqV() };
 }
 function upTxt(us, v, nv) {
+  if (v == null && !window.RCP) {
+    try {
+      v = +MwqStore.verCode() || 0;
+      nv = +MwqStore.latestCode() || 0;
+    } catch (e) {
+    }
+  }
   if (!us || !us.st || us.st == "idle" || us.at && Date.now() - us.at > 3 * 36e5 && us.st != "latest") return "";
   const en = LANG == "en", x = us.x || "";
+  /* تم التثبيت فعلاً (بعض الأجهزة تثبّت مباشرة وتعرض زر «فتح»): لا تبقى رسالة نافذة التثبيت معلّقة */
+  if (+v > 0 && +nv > 0 && +v >= +nv && ["check", "down", "inst", "noui"].includes(us.st)) return en ? "✔ The update is installed, the app is on the latest version" : "✔ تم التحديث، التطبيق على آخر إصدار";
   switch (us.st) {
     case "check":
       return en ? "… Checking for an update" : "… جارٍ التحقق من وجود تحديث";
@@ -12015,8 +12024,8 @@ function upTxt(us, v, nv) {
     case "perm":
       return window.RCP ? en ? "⚠ The app must be allowed to install updates (once). The permission page has opened on the mosque screen: enable “Allow from this source” with the remote and go back; the update then continues automatically." : "⚠ يجب السماح لتطبيق منارة بتثبيت التحديثات مرة واحدة: فُتحت في شاشة المسجد صفحة الإذن، فعّل «السماح من هذا المصدر» بالريموت ثم ارجع، وسيكمل التحديث تلقائياً." : en ? "⚠ Allow the app to install updates (once): enable “Allow from this source” on the page that opened, then go back. The update continues automatically." : "⚠ اسمح للتطبيق بتثبيت التحديثات (مرة واحدة): فعّل «السماح من هذا المصدر» في الصفحة التي فُتحت ثم ارجع، وسيكمل التحديث تلقائياً.";
     case "inst":
-      if (upLoc()) return en ? "📥 The install window is open: press “Install”. The app restarts after the update." : "📥 ظهرت نافذة التثبيت، اضغط «تثبيت». سيُعاد تشغيل التطبيق بعد التحديث.";
-      return en ? "📥 The install window is shown on the mosque screen: press “Install” with the remote. The app restarts after the update." : "📥 ظهرت في شاشة المسجد نافذة التثبيت، اضغط «تثبيت» بالريموت. سيُعاد تشغيل التطبيق بعد التحديث.";
+      if (upLoc()) return en ? "📥 The install window is open: press “Install”. The app restarts after the update. If it shows “Open” instead, the update is already installed: press “Open”." : "📥 ظهرت نافذة التثبيت، اضغط «تثبيت». سيُعاد تشغيل التطبيق بعد التحديث. وإن ظهر زر «فتح» بدل «تثبيت» فالتحديث تمّ، اضغط «فتح».";
+      return en ? "📥 The install window is shown on the mosque screen: press “Install” with the remote. The app restarts after the update. If it shows “Open” instead, the update is already installed: press “Open”." : "📥 ظهرت في شاشة المسجد نافذة التثبيت، اضغط «تثبيت» بالريموت. سيُعاد تشغيل التطبيق بعد التحديث. وإن ظهر زر «فتح» بدل «تثبيت» فالتحديث تمّ، اضغط «فتح».";
     case "noui":
       if (upLoc()) return en ? "⬆ The update is downloaded and ready: press “Install the update”." : "⬆ التحديث جاهز: اضغط «تثبيت التحديث».";
       return en ? "⚠ The install window did not open by itself. A message is now shown on the mosque screen: press “Install the update” with the remote." : "⚠ لم تظهر نافذة التثبيت تلقائياً، فظهرت في شاشة المسجد رسالة «تثبيت التحديث»: اضغطها بالريموت.";
