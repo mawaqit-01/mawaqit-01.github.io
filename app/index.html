@@ -10235,7 +10235,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 703;
+var BUILD_N = 704;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -20547,7 +20547,7 @@ setTimeout(() => {
     var n=Date.now();for(var d=0;d<j.days.length;d++){var t=j.days[d].t||[];for(var i=0;i<t.length;i++){if(i==1)continue;if(n>t[i]-21e5&&n<t[i]+27e5)return false;}}
     return true;}catch(e){return false}}
   var lastChk=0;
-  function check(){try{if(ok()&&online()&&Date.now()-lastChk>36e5){lastChk=Date.now();MwqStore.checkLatest();}}catch(e){}}
+  function check(gap){try{if(ok()&&online()&&Date.now()-lastChk>(gap||36e5)){lastChk=Date.now();MwqStore.checkLatest();}}catch(e){}}
   function newer(){var c=codes();return c[1]>c[0]?c:null}
   /* أندرويد 12 فأحدث: تثبيت تلقائي */
   setInterval(function(){try{
@@ -20573,7 +20573,9 @@ setTimeout(() => {
   addEventListener("online",function(){lastChk=0;check();setTimeout(banner,15e3);});
   /* عند فتح الإعدادات: سطر واضح في أعلاها */
   try{var S0=document.getElementById("st");if(S0&&window.MutationObserver)new MutationObserver(function(){try{
-    if(!S0.classList.contains("on")||!ok()||sdk()>=31)return;check();var c=newer();if(!c||document.getElementById("upAvS"))return;
+    if(!S0.classList.contains("on")||!ok()||sdk()>=31)return;
+    if(Date.now()-lastChk>12e4){check(12e4);setTimeout(function(){try{S0.classList.contains("on")&&S0.appendChild(document.createComment("u"))}catch(e){}},8e3);}
+    var c=newer();if(!c||document.getElementById("upAvS"))return;
     var h=S0.querySelector("h3");if(!h)return;
     var b=document.createElement("button");b.type="button";b.id="upAvS";b.className="uprow";b.textContent=txt(c);
     b.style.cssText="display:block;width:100%;margin:0 0 .8em;padding:.7em;border:2px solid var(--ac);border-radius:.6em;font-weight:800";
