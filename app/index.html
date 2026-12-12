@@ -1597,6 +1597,11 @@ const DEF = {
 };
 const SKEY = window.RCP ? "mwq_rc_" + window.RCP : "mwq";
 let S = JSON.parse(JSON.stringify(DEF));
+/* أول تثبيت على شاشة أفقية: الشكل الافتراضي «الشريط العلوي» (العمودي يبقى «الشعار») */
+try {
+  if (!localStorage.getItem(SKEY) && !(window.MwqStore && MwqStore.get && MwqStore.get()) && innerWidth > innerHeight) S.lay = 6;
+} catch (e) {
+}
 try {
   Object.assign(S, JSON.parse(localStorage.getItem(SKEY) || "{}"));
 } catch (e) {
@@ -10164,7 +10169,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 698;
+var BUILD_N = 699;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -20044,7 +20049,18 @@ setTimeout(() => {
   const isTxt = (e) => e && (e.tagName == "INPUT" && TX.test((e.getAttribute("type") || "").toLowerCase()) || e.tagName == "TEXTAREA");
   const isRng = (e) => e && e.tagName == "INPUT" && e.type == "range";
   function foc() {
-    return [...document.querySelectorAll('button,select,input,textarea,a[href],summary,[tabindex]:not([tabindex="-1"])')].filter((e) => !e.disabled && e.offsetParent !== null && e.getAttribute("tabindex") !== "-1");
+    /* يُستبعد ما داخل قائمة مطوية (details مغلقة): في المتصفحات الحديثة له موضع على الشاشة رغم أنه مخفي، فكان الريموت يتوقف عنده */
+    return [...document.querySelectorAll('button,select,input,textarea,a[href],summary,[tabindex]:not([tabindex="-1"])')].filter((e) => {
+      if (e.disabled || e.offsetParent === null || e.getAttribute("tabindex") === "-1") return false;
+      for (let d = e.parentElement && e.parentElement.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) {
+        if (!d.open && !(e.tagName == "SUMMARY" && e.parentElement === d) && !(e.closest("summary") && e.closest("summary").parentElement === d)) return false;
+      }
+      try {
+        if (e.checkVisibility && !e.checkVisibility({ visibilityProperty: true })) return false;
+      } catch (x) {
+      }
+      return true;
+    });
   }
   function step(cur, dir) {
     const r = cur.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
