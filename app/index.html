@@ -124,7 +124,30 @@ try {
   };
 })();
 </script><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/* نسخة آيفون: الجسر الأصلي يعرّف MwqStore.platform = "ios" قبل تحميل الصفحة */var IOS=!!(window.MwqStore&&MwqStore.platform==="ios");if(IOS)document.documentElement.classList.add("ios");</script><style>html.ios #modeSw,html.ios label:has(input[data-k=lnOn]),html.ios label:has(#paf),html.ios #pad{display:none!important}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/* نسخة آيفون: الجسر الأصلي يعرّف MwqStore.platform = "ios" قبل تحميل الصفحة */var IOS=!!(window.MwqStore&&MwqStore.platform==="ios");if(IOS)document.documentElement.classList.add("ios");</script><script>/* وضع التوفير التلقائي للأجهزة الضعيفة: يُفعَّل حسب الذاكرة والمعالج أو عند ملاحظة بطء متكرر، ويُتذكَّر 30 يوماً */(function(){var H=document.documentElement,K="mwq_lowp";function on(){if(window.LOWP)return;window.LOWP=1;H.className+=" lowp";try{localStorage.setItem(K,String(Date.now()))}catch(e){}}try{var t=+localStorage.getItem(K);if(t&&Date.now()-t<2592e6)on()}catch(e){}var n=navigator;if(n.deviceMemory&&n.deviceMemory<=1||n.hardwareConcurrency&&n.hardwareConcurrency<=2)on();try{var di=JSON.parse(window.MwqStore&&MwqStore.devInfo&&MwqStore.devInfo()||"{}"),r=+di.ram||0,c=+di.cores||0;if(r>1e6)r/=1048576;if(r&&r<=1100||c&&c<=2)on()}catch(e){}var ex=Date.now()+1e3,c=0,b=0;setInterval(function(){var w=Date.now(),l=w-ex;ex=w+1e3;if(document.hidden||l>5e3)return;c++;if(l>150)b++;if(c>=120){if(b>=30)on();c=0;b=0}},1e3)})();</script><style>html.lowp *{transition:none!important}</style><script>
+/* سجل الأخطاء: يُحفظ في الجهاز ويُرسل بلا بيانات شخصية إلى قاعدة البيانات (err/اليوم) لمتابعة الأعطال وإصلاحها */
+(function(){
+  var DB=window.__RCDB||"https://manara-b4292-default-rtdb.europe-west1.firebasedatabase.app", K="mwq_err", seen={}, sentToday=0, day="";
+  function today(){var d=new Date();return d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);}
+  function info(){var o={};try{o.v=window.BUILD_N||0;var X=typeof S!="undefined"?S:{};o.m=X.appMode||"";o.l=X.lay;o.lg=X.lang||"ar";o.w=innerWidth+"x"+innerHeight;o.ua=(navigator.userAgent.match(/(Chrome|Version)\/[\d.]+/)||[""])[0];o.an=(navigator.userAgent.match(/Android [\d.]+/)||[""])[0];o.lp=window.LOWP?1:0;o.ios=window.IOS?1:0;}catch(e){}return o;}
+  function rec(msg,where){try{
+    msg=String(msg||"").slice(0,300);if(!msg||/Script error\.?$/.test(msg)&&!where)return;
+    var key=msg+"|"+where;if(seen[key])return;seen[key]=1;
+    var L=[];try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+    L.push({t:Date.now(),e:msg,at:where});if(L.length>50)L=L.slice(-50);try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}
+    try{window.MwqStore&&MwqStore.diagLog&&MwqStore.diagLog("js: "+msg+" @"+where)}catch(e){}
+    var d=today();if(d!=day){day=d;sentToday=+(localStorage.getItem(K+"_n_"+d)||0);}
+    if(sentToday>=5||navigator.onLine===false)return;sentToday++;try{localStorage.setItem(K+"_n_"+d,String(sentToday))}catch(e){}
+    var o=info();o.e=msg;o.at=String(where||"").slice(0,120);o.t=Date.now();
+    var x=new XMLHttpRequest();x.open("POST",DB+"/err/"+d+".json");x.setRequestHeader("Content-Type","application/json");x.send(JSON.stringify(o));
+  }catch(e){}}
+  window.addEventListener("error",function(e){if(e&&e.message)rec(e.message,(e.filename?e.filename.split("/").pop():"")+":"+(e.lineno||0)+":"+(e.colno||0));});
+  window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;rec("promise: "+(r&&(r.message||r)||""),r&&r.stack?String(r.stack).split("\n")[1]:"");});
+  window.__mwqErr=rec;
+  /* مرة يومياً: إن سجّل الجزء الأصلي من التطبيق تعطّلاً أو تجمّداً يُرسل ملخصه */
+  setTimeout(function(){try{if(!window.MwqStore||!MwqStore.diag)return;var g=String(MwqStore.diag()||"").split("\n").filter(function(l){return /crash|frozen|app error|display stopped|memory/.test(l)});if(!g.length)return;var d=today(),k=K+"_dg_"+d;if(localStorage.getItem(k))return;localStorage.setItem(k,"1");rec("native: "+g.slice(-3).join(" || "),"diag");}catch(e){}},9e4);
+})();
+</script><style>html.ios #modeSw,html.ios label:has(input[data-k=lnOn]),html.ios label:has(#paf),html.ios #pad{display:none!important}</style>
 <title>منارة | مواقيت الصلاة</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
@@ -746,32 +769,32 @@ html[dir=ltr].fxiq.fxiq #fxc.v-g .cd.iq .fbar{left:40px!important;right:40px!imp
   }
 })();
 </script><style>/* إخفاء عمود الإقامة: عمود الصلاة في بداية السطر حسب اتجاه اللغة (يمين للعربية، يسار للإنجليزية) */html.hiq #fxc .fr>div:nth-of-type(2),html.hiq #fxc .th>div:nth-of-type(2),html.hiq #fxc .pgr:not(.hjr)>span.n,html.hiq #fxc .pgh>span:nth-of-type(2),html.hiq #fxc .pfh span:nth-child(2),html.hiq #fxc .pfr span:nth-child(2){order:-1}html.hiq #fxc:not(.v-e) .fr>i.fjn,html.hiq #fxc.v-e .fr>i.fjn{right:auto;left:26px;width:calc((100% - 52px)/2)}html[dir=ltr].hiq #fxc:not(.v-e) .fr>i.fjn,html[dir=ltr].hiq #fxc.v-e .fr>i.fjn{left:auto;right:26px}</style><style>#ov .ad.mu1 .it.mu .ml{display:inline}#ov .ad.mu1 .it.mu .ml+.ml{margin-top:0}#ov .ad.mu1 .it.mu .ml+.ml::before{content:" ✦ "}</style><style>#stbk #rcnet{font-size:.6em;font-weight:700;color:var(--nm);margin-inline-start:.6em;white-space:nowrap}#stbk #rcnet:empty{display:none}</style><style>
-#dzo{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--ac) 14%,var(--bg)) 0%,var(--bg) 60%);color:var(--fg,#222);font-size:4.4vw}
-#dzo .dzh{display:flex;align-items:center;gap:.6em;padding:calc(env(safe-area-inset-top,0px) + .7em) 1em .7em;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 65%,#000));color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);flex:none}
+#dzo{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,var(--cmb14) 0%,var(--bg) 60%);background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--ac) 14%,var(--bg)) 0%,var(--bg) 60%);color:var(--fg,#222);font-size:4.4vw}
+#dzo .dzh{display:flex;align-items:center;gap:.6em;padding:calc(env(safe-area-inset-top,0px) + .7em) 1em .7em;background:linear-gradient(135deg,var(--ac),var(--cmd65));background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 65%,#000));color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);flex:none}
 #dzo .dzh b{flex:1;font-size:1.2em;font-weight:900;letter-spacing:.02em}
 #dzo .dzh button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:50%;width:2.3em;height:2.3em;font-size:1em;padding:0;margin:0;line-height:1}
 #dzo .dzg{display:grid;grid-template-columns:1fr 1fr;gap:.8em;padding:1.1em;overflow:auto}
-#dzo .dzsb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;min-height:6.6em;margin:0;padding:.8em .4em;border-radius:1.1em;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.08),inset 0 0 0 4px color-mix(in srgb,var(--ac) 7%,transparent);font-weight:800;font-size:1em;color:inherit}
+#dzo .dzsb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;min-height:6.6em;margin:0;padding:.8em .4em;border-radius:1.1em;background:var(--bg);border:1.5px solid var(--cma45);border:1.5px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.08),inset 0 0 0 4px var(--cma7);box-shadow:0 4px 14px rgba(0,0,0,.08),inset 0 0 0 4px color-mix(in srgb,var(--ac) 7%,transparent);font-weight:800;font-size:1em;color:inherit}
 #dzo .dzsb:last-child:nth-child(odd){grid-column:1/-1}
 #dzo .dzi{font-size:1.7em}
 #dzo .dzw{flex:1;overflow-y:auto;padding:1em .9em 3em;scroll-padding-top:.8em;-webkit-overflow-scrolling:touch}
-#dzo .dzc{position:relative;margin:0 0 1.1em;padding:1.5em 1.1em 1em;border-radius:1em;background:var(--bg);border:2px solid color-mix(in srgb,var(--ac) 55%,transparent);outline:1px solid color-mix(in srgb,var(--ac) 25%,transparent);outline-offset:4px;box-shadow:0 6px 18px rgba(0,0,0,.07);transition:opacity .3s,transform .2s}
+#dzo .dzc{position:relative;margin:0 0 1.1em;padding:1.5em 1.1em 1em;border-radius:1em;background:var(--bg);border:2px solid var(--cma55);border:2px solid color-mix(in srgb,var(--ac) 55%,transparent);outline:1px solid var(--cma25);outline:1px solid color-mix(in srgb,var(--ac) 25%,transparent);outline-offset:4px;box-shadow:0 6px 18px rgba(0,0,0,.07);transition:opacity .3s,transform .2s}
 #dzo .dzc:active{transform:scale(.99)}
 #dzo .dzc.dn{opacity:.55}
 #dzo .dzno{position:absolute;top:-.85em;inset-inline-start:1em;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:.85em;background:var(--ac);color:#fff;font-size:.8em;font-weight:900;padding:0 .4em}
 #dzo .dzx p{margin:0 0 .4em;font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:1.22em;line-height:2;text-align:justify;text-align-last:center}
-#dzo .dzx p.dzq{color:color-mix(in srgb,var(--ac) 80%,#000)}
-#dzo .dzf{display:flex;align-items:center;justify-content:center;gap:.7em;flex-wrap:wrap;margin-top:.6em;padding-top:.7em;border-top:1px dashed color-mix(in srgb,var(--ac) 40%,transparent)}
+#dzo .dzx p.dzq{color:var(--cmd80);color:color-mix(in srgb,var(--ac) 80%,#000)}
+#dzo .dzf{display:flex;align-items:center;justify-content:center;gap:.7em;flex-wrap:wrap;margin-top:.6em;padding-top:.7em;border-top:1px dashed var(--cma40);border-top:1px dashed color-mix(in srgb,var(--ac) 40%,transparent)}
 #dzo .dzrep{font-size:.85em;font-weight:700;opacity:.75}
-#dzo .dzn{--p:0%;width:3.4em;height:3.4em;border-radius:50%;margin:0;padding:0;border:0;font-size:1.05em;font-weight:900;color:var(--ac);background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(var(--ac) var(--p),color-mix(in srgb,var(--ac) 18%,transparent) 0);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+#dzo .dzn{--p:0%;width:3.4em;height:3.4em;border-radius:50%;margin:0;padding:0;border:0;font-size:1.05em;font-weight:900;color:var(--ac);background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(var(--ac) var(--p),var(--cma18) 0);background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(var(--ac) var(--p),color-mix(in srgb,var(--ac) 18%,transparent) 0);box-shadow:0 3px 10px rgba(0,0,0,.12)}
 #dzo .dzc.dn .dzn{background:var(--ac);color:#fff}
 #dzo .dzsm{margin:0;padding:.35em .8em;font-size:.8em;border-radius:1em}
-#dzo .dzgo{display:block;width:100%;margin:0 0 1.1em;padding:.8em;border:0;border-radius:.9em;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 65%,#000));color:#fff;font-weight:900;font-size:1.05em;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+#dzo .dzgo{display:block;width:100%;margin:0 0 1.1em;padding:.8em;border:0;border-radius:.9em;background:linear-gradient(135deg,var(--ac),var(--cmd65));background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 65%,#000));color:#fff;font-weight:900;font-size:1.05em;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 #dzo .dzt{margin:0 0 .6em;text-align:center;font-size:1.25em;color:var(--ac)}
 #dzo .dzad p{margin:0 0 .7em;line-height:1.9}
 #dzo .dzad p b{color:var(--ac)}
 #dzo .dzng{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}
-#dzo .dzng span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:2.6em;padding:.3em;border-radius:.6em;background:color-mix(in srgb,var(--ac) 9%,transparent);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);font-family:"Amiri",serif;font-size:1.02em;font-weight:700}
+#dzo .dzng span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:2.6em;padding:.3em;border-radius:.6em;background:var(--cma9);background:color-mix(in srgb,var(--ac) 9%,transparent);border:1px solid var(--cma30);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);font-family:"Amiri",serif;font-size:1.02em;font-weight:700}
 #dzo .dzne{margin:1em 0 0;text-align:center;font-family:"Amiri",serif;font-size:1.2em;font-weight:700;color:var(--ac)}
 #dzo .dzend{text-align:center;opacity:.6;font-family:"Amiri",serif}
 #dzo .dzem{text-align:center;opacity:.7;line-height:1.8}
@@ -779,7 +802,7 @@ html[dir=ltr].fxiq.fxiq #fxc.v-g .cd.iq .fbar{left:40px!important;right:40px!imp
 #dzo .dzed label{display:flex;align-items:center;gap:.6em;margin-top:.7em}
 #dzo .dzed input{width:5em}
 @media (min-width:700px){#dzo{font-size:22px}}
-</style><style>/* الريموت: تمييز واضح للعنصر المحدد في الخيارات، ومنها خانات الكتابة */html:not(.phm) #st button:focus,html:not(.phm) #st select:focus,html:not(.phm) #st input:focus,html:not(.phm) #st textarea:focus,html:not(.phm) #st summary:focus,html:not(.phm) #st label[tabindex]:focus{outline:3px solid var(--ac)!important;outline-offset:2px!important;box-shadow:0 0 0 7px rgba(200,150,40,.35)!important}html:not(.phm) #st input[type=text]:focus,html:not(.phm) #st input[type=number]:focus,html:not(.phm) #st input[type=time]:focus,html:not(.phm) #st input:not([type]):focus,html:not(.phm) #st textarea:focus{background:rgba(200,150,40,.22)!important}</style><style>/* وقت فجر الغد داخل مربع الفجر، ملاصق للحافة السفلية، بحجم أكبر قليلاً */#fxc .fr>i.fjn{top:auto!important;bottom:-1px;translate:0 0!important;font-size:calc(var(--fjs,20px)*1.3)!important;line-height:1;opacity:.9}</style><style>#dzo .dzx p.dza1{color:color-mix(in srgb,var(--ac) 85%,#000)}#dzo .dzx p.dza0,#dzo .dzx p.dza1{padding:.35em 0;border-bottom:1px dashed color-mix(in srgb,var(--ac) 25%,transparent);margin:0}#dzo .dzx p.dza0:last-child,#dzo .dzx p.dza1:last-child{border:0}#dzo .dzad p{margin:0 0 .45em;line-height:1.7}#dzo .dzad{padding-top:1em}#askov{z-index:99998!important}</style><style>#st .scl{list-style:none;margin:.3em 0 .2em;padding:0}#st .scl li{display:flex;gap:.8em;align-items:baseline;padding:.32em .2em;border-bottom:1px solid rgba(128,128,128,.22)}#st .scl li:last-child{border-bottom:0}#st .scl b{min-width:8.5em;color:var(--ac)}#st .scl span{opacity:.92}</style></head><body>
+</style><style>/* الريموت: تمييز واضح للعنصر المحدد في الخيارات، ومنها خانات الكتابة */html:not(.phm) #st button:focus,html:not(.phm) #st select:focus,html:not(.phm) #st input:focus,html:not(.phm) #st textarea:focus,html:not(.phm) #st summary:focus,html:not(.phm) #st label[tabindex]:focus{outline:3px solid var(--ac)!important;outline-offset:2px!important;box-shadow:0 0 0 7px rgba(200,150,40,.35)!important}html:not(.phm) #st input[type=text]:focus,html:not(.phm) #st input[type=number]:focus,html:not(.phm) #st input[type=time]:focus,html:not(.phm) #st input:not([type]):focus,html:not(.phm) #st textarea:focus{background:rgba(200,150,40,.22)!important}</style><style>/* وقت فجر الغد داخل مربع الفجر، ملاصق للحافة السفلية، بحجم أكبر قليلاً */#fxc .fr>i.fjn{top:auto!important;bottom:-1px;translate:0 0!important;font-size:calc(var(--fjs,20px)*1.3)!important;line-height:1;opacity:.9}</style><style>#dzo .dzx p.dza1{color:var(--cmd85);color:color-mix(in srgb,var(--ac) 85%,#000)}#dzo .dzx p.dza0,#dzo .dzx p.dza1{padding:.35em 0;border-bottom:1px dashed var(--cma25);border-bottom:1px dashed color-mix(in srgb,var(--ac) 25%,transparent);margin:0}#dzo .dzx p.dza0:last-child,#dzo .dzx p.dza1:last-child{border:0}#dzo .dzad p{margin:0 0 .45em;line-height:1.7}#dzo .dzad{padding-top:1em}#askov{z-index:99998!important}</style><style>#st .scl{list-style:none;margin:.3em 0 .2em;padding:0}#st .scl li{display:flex;gap:.8em;align-items:baseline;padding:.32em .2em;border-bottom:1px solid rgba(128,128,128,.22)}#st .scl li:last-child{border-bottom:0}#st .scl b{min-width:8.5em;color:var(--ac)}#st .scl span{opacity:.92}</style></head><body>
 <script>(function() {
   try {
     if (window.MwqStore) {
@@ -2407,6 +2430,38 @@ document.fonts && document.fonts.ready.then(() => {
   buildTk();
   fitSoon(0);
 });
+/* سرعة الشريط: عدد صحيح من بكسلات الشاشة الفعلية في كل إطار (حسب التردد وكثافة البكسل) لتجنب التقطع */
+function tkSp(v) {
+  const hz = buildTk.hz || 60, d = window.devicePixelRatio || 1, k = Math.max(1, Math.round(v * d / hz));
+  return k * hz / d;
+}
+function tkHz() {
+  if (tkHz.on || !window.requestAnimationFrame) return;
+  tkHz.on = 1;
+  const T = [];
+  let p = 0;
+  const f2 = (t) => {
+    if (p) T.push(t - p);
+    p = t;
+    if (T.length < 90) return requestAnimationFrame(f2);
+    T.sort((a, b) => a - b);
+    const m = T[T.length >> 1], r = 1e3 / m, H2 = [24, 25, 30, 48, 50, 60, 72, 75, 90, 100, 120, 144].reduce((a, b) => Math.abs(b - r) < Math.abs(a - r) ? b : a, 60);
+    tkHz.on = 0;
+    if (Math.abs(H2 - r) > 4) return;
+    if (H2 !== buildTk.hz) {
+      buildTk.hz = H2;
+      try {
+        buildTk();
+      } catch (e) {
+      }
+    }
+  };
+  requestAnimationFrame(f2);
+}
+setTimeout(() => tkHz(), 4e3);
+setInterval(() => {
+  if (!document.hidden) tkHz();
+}, 6e5);
 function buildTk() {
   const el = $("tks"), tk = $("tk"), rt = LANG == "en" ? trS(ramTxt() || "") : ramTxt(), IT = S.tk.map((x) => LANG == "en" ? (LX ? trS(x) : EN[x] || x) : x);
   buildTk.rk = rt;
@@ -2447,8 +2502,11 @@ function buildTk() {
     f2.innerHTML = unit;
   }
   const W = Math.ceil(f2.offsetWidth || c), eff = Math.max(30, Math.round((+S.tkSpd || 50) / 30) * 30);
-  el.innerHTML = "<i>" + unit + "</i><i>" + unit + "</i>";
-  el.style.animationDuration = Math.max(8, W / eff) + "s";
+  /* حركة ناعمة: عدد صحيح من البكسلات في كل إطار حسب تردد الشاشة الفعلي (50 أو 60 هرتز...)، وعرض صحيح للنص، وإلا ظهر «تقطع» دوري */
+  const sp = tkSp(eff);
+  el.innerHTML = '<i style="display:inline-block;width:' + W + 'px">' + unit + '</i><i style="display:inline-block;width:' + W + 'px">' + unit + "</i>";
+  el.style.width = 2 * W + "px";
+  el.style.animationDuration = Math.max(8, W / sp) + "s";
 }
 function cdPos() {
   const tb = $("tb"), cd = $("cd");
@@ -7323,7 +7381,10 @@ function clkFit() {
   } catch (e) {
   }
 }
-setInterval(clkFit, 1e3);
+setInterval(() => {
+  if (window.LOWP && (clkFit.__n = (clkFit.__n || 0) + 1) % 2) return;
+  clkFit();
+}, 1e3);
 function cdWFit() {
   if (cdWFit.b) return;
   cdWFit.b = 1;
@@ -7365,7 +7426,10 @@ function cdWFit() {
     cdWFit.b = 0;
   }
 }
-setInterval(cdWFit, 1e3);
+setInterval(() => {
+  if (window.LOWP && (cdWFit.__n = (cdWFit.__n || 0) + 1) % 2) return;
+  cdWFit();
+}, 1e3);
 function fxcArch(cw, ch, fl) {
   const vm = cw / 100, thk = 1.3 * vm, thn = 0.32 * vm, gp = thk / 2 + thn / 2 + 0.55 * vm, ed = thk / 2, x0 = ed, x1 = cw - ed, cx = cw / 2, hw = (x1 - x0) / 2, hb = ch - ed, y0 = 112, H = 230, f2 = (v) => v.toFixed(1), P2 = mhPath(cx, y0, hw, H, f2), yb = y0 + 0.95 * H, rc = Math.min(3 * vm, (hb - yb) / 3);
   const ps = 9 * vm, star = "<pattern id=fxmp width=".concat(f2(ps), " height=").concat(f2(ps), " patternUnits=userSpaceOnUse viewBox='0 0 100 100'><g style='fill:none;stroke:var(--ac);stroke-width:2.2'><path d='M50 8L62 38L92 50L62 62L50 92L38 62L8 50L38 38Z'/><path d='M20 20L50 32L80 20L68 50L80 80L50 68L20 80L32 50Z'/><path d='M0 0L20 20M100 0L80 20M0 100L20 80M100 100L80 80'/></g></pattern>");
@@ -9892,9 +9956,11 @@ function fxcSync() {
         const w1 = tsp.firstElementChild.offsetWidth;
         if (w1 > 0) {
           const u = cyc.repeat(Math.min(41, Math.max(1, Math.ceil(tw / w1))));
-          tsp.innerHTML = "<i>" + u + "</i><i>" + u + "</i>";
-          const uw = tsp.firstElementChild.offsetWidth || w1;
-          tsp.style.animation = (document.documentElement.dir == "ltr" ? "mv2l " : "mv2 ") + Math.max(8, uw * k / lv).toFixed(2) + "s linear infinite";
+          tsp.innerHTML = "<i>" + u + "</i>";
+          const uw = Math.ceil(tsp.firstElementChild.offsetWidth || w1);
+          tsp.innerHTML = '<i style="display:inline-block;width:' + uw + 'px">' + u + '</i><i style="display:inline-block;width:' + uw + 'px">' + u + "</i>";
+          tsp.style.width = 2 * uw + "px";
+          tsp.style.animation = (document.documentElement.dir == "ltr" ? "mv2l " : "mv2 ") + Math.max(8, uw * k / tkSp(lv)).toFixed(3) + "s linear infinite";
           K.tkK = key;
         }
       }
@@ -9946,7 +10012,7 @@ setInterval(() => {
 }, 1e3);
 setInterval(() => {
   try {
-    if (Date.now() - (fxcSync.lt || 0) > 700) fxcSync();
+    if (Date.now() - (fxcSync.lt || 0) > (window.LOWP ? 2500 : 700)) fxcSync();
   } catch (e) {
   }
 }, 1e3);
@@ -10169,7 +10235,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 699;
+var BUILD_N = 702;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -20439,4 +20505,81 @@ setTimeout(() => {
   } catch (e) {
   }
 })();
-</script></body></html>
+</script><script>
+/* توافق محركات العرض القديمة (صناديق التلفاز): بدائل لـ color-mix ولمسافات flex gap، لا تعمل إلا حيث لا تُدعم */
+(function(){
+  var H=document.documentElement;
+  var cmOK=!!(window.CSS&&CSS.supports&&CSS.supports("color","color-mix(in srgb,red 50%,blue)"));
+  function rgb(c){c=(c||"").trim();if(c.charAt(0)=="#"){c=c.slice(1);if(c.length==3)c=c.replace(/./g,"$&$&");return [parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)];}var m=c.match(/[\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;}
+  var last="";
+  function cm(){try{var cs=getComputedStyle(H),a=rgb(cs.getPropertyValue("--ac")),b=rgb(cs.getPropertyValue("--bg"))||[255,255,255];if(!a)return;var k=a+"|"+b;if(k==last)return;last=k;var st=H.style;
+    [7,9,18,25,30,40,45,55].forEach(function(p){st.setProperty("--cma"+p,"rgba("+a.join(",")+","+p/100+")");});
+    [65,80,85].forEach(function(p){st.setProperty("--cmd"+p,"rgb("+a.map(function(x){return Math.round(x*p/100);}).join(",")+")");});
+    st.setProperty("--cmb14","rgb("+a.map(function(x,i){return Math.round(x*.14+b[i]*.86);}).join(",")+")");}catch(e){}}
+  if(!cmOK){cm();setInterval(cm,3000);}
+  function gapOK(){try{var f=document.createElement("div");f.style.cssText="display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden";f.appendChild(document.createElement("div"));f.appendChild(document.createElement("div"));document.body.appendChild(f);var ok=f.scrollHeight===1;document.body.removeChild(f);return ok;}catch(e){return true;}}
+  if(gapOK())return;
+  H.className+=" nogap";
+  function px(v){v=parseFloat(v);return isNaN(v)?0:v;}
+  function scan(){try{var all=document.body.getElementsByTagName("*");for(var i=0;i<all.length;i++){var e=all[i];if(e.__gp)continue;e.__gp=1;var cs=getComputedStyle(e);if(cs.display.indexOf("flex")<0)continue;
+    var col=cs.flexDirection.indexOf("column")==0,g=px(col?cs.rowGap:cs.columnGap);if(!g)continue;var rtl=cs.direction=="rtl",first=true;
+    for(var c=e.firstElementChild;c;c=c.nextElementSibling){var cc=getComputedStyle(c);if(cc.display=="none"||cc.position=="absolute"||cc.position=="fixed")continue;if(first){first=false;continue;}
+      var side=col?"marginTop":(rtl?"marginRight":"marginLeft");if(!px(cc[side]))c.style[side]=g+"px";}}}catch(x){}}
+  scan();setInterval(scan,4000);
+})();
+</script>
+
+<script>
+/* التحديث التلقائي (النسخة المثبتة من خارج المتجر):
+   أندرويد 12 فأحدث: يُنزَّل التحديث ويُثبَّت وحده بعيداً عن أوقات الصلوات (أول مرة قد تطلب ضغطة «تثبيت»، ثم بصمت).
+   الأقدم: تنبيه عند اتصال الجهاز بالشبكة، وفي أعلى الإعدادات عند فتحها. */
+(function(){
+  function ok(){try{return typeof hasUpd=="function"&&hasUpd()&&!window.RCP&&!window.IOS}catch(e){return false}}
+  function sdk(){try{return +(JSON.parse(MwqStore.devInfo()||"{}").sdk)||0}catch(e){return 0}}
+  function codes(){try{return [+MwqStore.verCode()||0,+MwqStore.latestCode()||0,String(MwqStore.latestName?MwqStore.latestName()||"":"")]}catch(e){return [0,0,""]}}
+  function st(){try{return (JSON.parse(MwqStore.updState()||"{}")||{}).st||""}catch(e){return ""}}
+  function online(){try{return MwqStore.netOk?!!MwqStore.netOk():navigator.onLine!==false}catch(e){return navigator.onLine!==false}}
+  /* وقت آمن: ليس من 35 دقيقة قبل أي أذان إلى 45 دقيقة بعده، ولا أثناء شاشات الأذان والإقامة، ولا والإعدادات مفتوحة */
+  function safe(){try{
+    var ov=document.getElementById("ov"),stp=document.getElementById("st");
+    if(ov&&ov.classList.contains("on")||stp&&stp.classList.contains("on"))return false;
+    var j=JSON.parse(syncWidget.last||"null");if(!j||!j.days)return false;
+    var n=Date.now();for(var d=0;d<j.days.length;d++){var t=j.days[d].t||[];for(var i=0;i<t.length;i++){if(i==1)continue;if(n>t[i]-21e5&&n<t[i]+27e5)return false;}}
+    return true;}catch(e){return false}}
+  var lastChk=0;
+  function check(){try{if(ok()&&online()&&Date.now()-lastChk>36e5){lastChk=Date.now();MwqStore.checkLatest();}}catch(e){}}
+  function newer(){var c=codes();return c[1]>c[0]?c:null}
+  /* أندرويد 12 فأحدث: تثبيت تلقائي */
+  setInterval(function(){try{
+    if(!ok())return;check();var c=newer();if(!c||sdk()<31)return;
+    var s=st();if(s=="down"||s=="check"||s=="inst")return;
+    var k="mwq_autoUp",lt=+(localStorage.getItem(k)||0);if(Date.now()-lt<3*36e5)return;
+    if(!safe())return;
+    localStorage.setItem(k,String(Date.now()));
+    try{MwqStore.diagLog&&MwqStore.diagLog("auto update -> "+c[1])}catch(e){}
+    MwqStore.startUpdate();
+  }catch(e){}},6e5);
+  setTimeout(check,6e4);
+  /* الأجهزة الأقدم: تنبيه */
+  function txt(c){var en=typeof LANG!="undefined"&&LANG=="en";return en?"⬆ A new app version is available"+(c[2]?" ("+c[2]+")":"")+". Press to update":"⬆ يتوفر إصدار جديد للتطبيق"+(c[2]?" ("+c[2]+")":"")+"، اضغط للتحديث";}
+  function banner(){try{
+    if(!ok()||sdk()>=31)return;var c=newer();if(!c||document.getElementById("upAv"))return;
+    var b=document.createElement("button");b.type="button";b.id="upAv";b.textContent=txt(c);
+    b.style.cssText="position:fixed;left:50%;top:3vmin;transform:translateX(-50%);z-index:99990;font:800 max(16px,2.6vmin) inherit;font-family:inherit;padding:.7em 1.4em;border-radius:.8em;border:3px solid var(--ac);background:var(--bg);color:var(--fg);box-shadow:0 6px 24px rgba(0,0,0,.35)";
+    b.onclick=function(){b.remove();try{MwqStore.startUpdate()}catch(e){}};
+    document.body.appendChild(b);setTimeout(function(){try{b.focus()}catch(e){}},50);
+    setTimeout(function(){if(b.isConnected)b.remove()},9e4);
+  }catch(e){}}
+  addEventListener("online",function(){lastChk=0;check();setTimeout(banner,15e3);});
+  /* عند فتح الإعدادات: سطر واضح في أعلاها */
+  try{var S0=document.getElementById("st");if(S0&&window.MutationObserver)new MutationObserver(function(){try{
+    if(!S0.classList.contains("on")||!ok()||sdk()>=31)return;check();var c=newer();if(!c||document.getElementById("upAvS"))return;
+    var h=S0.querySelector("h3");if(!h)return;
+    var b=document.createElement("button");b.type="button";b.id="upAvS";b.className="uprow";b.textContent=txt(c);
+    b.style.cssText="display:block;width:100%;margin:0 0 .8em;padding:.7em;border:2px solid var(--ac);border-radius:.6em;font-weight:800";
+    b.onclick=function(){b.remove();try{MwqStore.startUpdate()}catch(e){}};
+    h.parentNode.insertBefore(b,h);
+  }catch(e){}}).observe(S0,{attributes:true,attributeFilter:["class"],childList:true});}catch(e){}
+})();
+</script>
+</body></html>
