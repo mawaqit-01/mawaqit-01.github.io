@@ -553,7 +553,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
   version: "2.0.4",
   updated: "ديسمبر 2026",
   apkSize: "5 ميجابايت",
-  apkUrl: "downloads/manara.apk?v=721",
+  apkUrl: "downloads/manara.apk?v=722",
   whatsapp: "96897172836",
   phone: "96897172836",
   name: "",
@@ -691,7 +691,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.8v18.4c0 .5.5.8.9.6L20.6 12.6c.5-.3.5-.9 0-1.2L4.9 2.2c-.4-.2-.9.1-.9.6z"/></svg>
             تحميل من Google Play
           </a>
-          <a class="btn btn-line" id="apkLink" href="downloads/manara.apk?v=721" download="manara.apk">
+          <a class="btn btn-line" id="apkLink" href="downloads/manara.apk?v=722" download="manara.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             تحميل التطبيق (APK)
           </a>
@@ -732,7 +732,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
           <li>يعمل على: <b>ويندوز 10 و 11</b></li>
         </ul>
         <div class="btns">
-          <a class="btn btn-gold" rel="nofollow" href="downloads/Manara-PC.zip?v=721" download>
+          <a class="btn btn-gold" rel="nofollow" href="downloads/Manara-PC.zip?v=722" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             تحميل حزمة الكمبيوتر
           </a>
@@ -1235,99 +1235,114 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   var g = document.querySelector('.gal'),
     t = g && g.querySelector('.galt');
   if (!g || !t) return;
-  var pos = 0,
+  var pos = g.scrollLeft || 0,
     last = 0,
-    hold = 0,
-    until = 0,
+    vel = 0,
     drag = null,
     sp = function sp() {
       return innerWidth < 860 ? 38 : 48;
     };
+  try {
+    g.style.touchAction = 'pan-y';
+  } catch (e) {}
   function half() {
     return t.scrollWidth / 2;
   }
   function wrap() {
     var h = half();
     if (h < 10) return;
-    if (pos >= h) pos -= h;
-    if (pos < 0) pos += h;
+    while (pos >= h) pos -= h;
+    while (pos < 0) pos += h;
   }
-  function pause(ms) {
-    until = Date.now() + (ms || 2500);
+  function down(x) {
+    drag = {
+      x: x,
+      lx: x,
+      lt: Date.now(),
+      p0: pos
+    };
+    vel = 0;
+  }
+  function move(x) {
+    if (!drag) return;
+    var n = Date.now(),
+      d = x - drag.lx;
+    pos -= d;
+    drag.p0 -= d;
+    if (n > drag.lt) vel = -d / ((n - drag.lt) / 1000) * .6;
+    drag.lx = x;
+    drag.lt = n;
+  }
+  function up() {
+    if (!drag) return;
+    if (Date.now() - drag.lt > 120) vel = 0;
+    drag = null;
+    g.classList.remove('drag');
   }
   function step(ts) {
     var dt = last ? Math.min(64, ts - last) : 16;
     last = ts;
-    if (!hold && Date.now() > until && !document.hidden) {
+    if (!document.hidden) {
       pos += sp() * dt / 1000;
+      if (!drag && vel) {
+        pos += vel * dt / 1000;
+        vel *= Math.pow(.05, dt / 1000);
+        if (Math.abs(vel) < 5) vel = 0;
+      }
       wrap();
       g.scrollLeft = Math.round(pos);
     }
     requestAnimationFrame(step);
   }
-  g.addEventListener('scroll', function () {
-    if (hold || Date.now() < until) {
-      pos = g.scrollLeft;
-      var h = half();
-      if (h > 10 && (pos >= h || pos <= 1)) {
-        wrap();
-        if (pos <= 1) pos += h;
-        g.scrollLeft = Math.round(pos);
+  g.addEventListener('touchstart', function (e) {
+    var a = e.touches[0];
+    down(a.clientX);
+    drag.y = a.clientY;
+    drag.h = 0;
+  }, {
+    passive: true
+  });
+  g.addEventListener('touchmove', function (e) {
+    if (!drag) return;
+    var a = e.touches[0];
+    if (!drag.h) {
+      var dx = Math.abs(a.clientX - drag.x),
+        dy = Math.abs(a.clientY - drag.y);
+      if (dx < 6 && dy < 6) return;
+      if (dy > dx) {
+        drag = null;
+        return;
       }
+      drag.h = 1;
     }
+    if (e.cancelable) e.preventDefault();
+    move(a.clientX);
   }, {
+    passive: false
+  });
+  g.addEventListener('touchend', up, {
     passive: true
   });
-  g.addEventListener('touchstart', function () {
-    hold = 1;
-    pos = g.scrollLeft;
-  }, {
+  g.addEventListener('touchcancel', up, {
     passive: true
   });
-  g.addEventListener('touchend', function () {
-    hold = 0;
-    pos = g.scrollLeft;
-    pause(2500);
+  g.addEventListener('wheel', function (e) {
+    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+    if (!d) return;
+    if (e.cancelable) e.preventDefault();
+    pos += d;
   }, {
-    passive: true
-  });
-  g.addEventListener('wheel', function () {
-    pos = g.scrollLeft;
-    pause(2500);
-  }, {
-    passive: true
-  });
-  g.addEventListener('mouseenter', function () {
-    hold = 1;
-  });
-  g.addEventListener('mouseleave', function () {
-    hold = 0;
-    drag = null;
-    g.classList.remove('drag');
-    pos = g.scrollLeft;
-    pause(1200);
+    passive: false
   });
   g.addEventListener('mousedown', function (e) {
-    drag = {
-      x: e.clientX,
-      s: g.scrollLeft
-    };
+    down(e.clientX);
     g.classList.add('drag');
     e.preventDefault();
   });
   addEventListener('mousemove', function (e) {
-    if (!drag) return;
-    g.scrollLeft = drag.s - (e.clientX - drag.x);
-    pos = g.scrollLeft;
+    if (drag) move(e.clientX);
   });
-  addEventListener('mouseup', function () {
-    if (drag) {
-      drag = null;
-      g.classList.remove('drag');
-      pos = g.scrollLeft;
-      pause(1500);
-    }
-  });
+  addEventListener('mouseup', up);
   document.addEventListener('visibilitychange', function () {
     last = 0;
   });
