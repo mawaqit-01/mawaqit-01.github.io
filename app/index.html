@@ -10268,7 +10268,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 716;
+var BUILD_N = 717;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -20623,13 +20623,15 @@ setTimeout(() => {
   function mosq(){try{return !(typeof isPh=="function"&&isPh())}catch(e){return true}}
   function silent(){try{return sdk()>=31&&!!(MwqStore.selfInst&&MwqStore.selfInst())}catch(e){return false}}
   function autoOK(){return sdk()>=31&&(!mosq()||silent())}
+  /* إن جُرِّب التحديث التلقائي لهذا الإصدار ولم يكتمل (أُغلقت نافذة التثبيت مثلاً) يظهر سطر التحديث في الإعدادات */
+  function tried(){try{var c=newer(),pv=String(localStorage.getItem("mwq_autoUp")||"").split("|");return !!c&&+pv[1]===c[1]}catch(e){return false}}
   function auto(){try{
     if(!ok())return;check();var c=newer();if(!c||!autoOK())return;
     /* حالة «جارٍ» قديمة (من تحديث سابق اكتمل) لا تمنع التحديث التالي */
     var u={};try{u=JSON.parse(MwqStore.updState()||"{}")||{}}catch(e){}
     if((u.st=="down"||u.st=="check"||u.st=="inst")&&u.at&&Date.now()-u.at<15*6e4)return;
     /* مهلة 3 ساعات بين محاولات نفس الإصدار فقط؛ الإصدار الأحدث يُجرَّب فوراً */
-    var k="mwq_autoUp",pv=String(localStorage.getItem(k)||"").split("|"),lt=+pv[0]||0;if(+pv[1]===c[1]&&Date.now()-lt<3*36e5)return;
+    var k="mwq_autoUp",pv=String(localStorage.getItem(k)||"").split("|"),lt=+pv[0]||0;if(+pv[1]===c[1]&&Date.now()-lt<(mosq()?3*36e5:6e5))return;
     if(!safe())return;
     localStorage.setItem(k,Date.now()+"|"+c[1]);
     try{MwqStore.diagLog&&MwqStore.diagLog("auto update -> "+c[1])}catch(e){}
@@ -20653,7 +20655,7 @@ setTimeout(() => {
   addEventListener("online",function(){lastChk=0;check();setTimeout(banner,15e3);});
   /* عند فتح الإعدادات: سطر واضح في أعلاها */
   try{var S0=document.getElementById("st");if(S0&&window.MutationObserver)new MutationObserver(function(){try{
-    if(!S0.classList.contains("on")||!ok()||autoOK())return;
+    if(!S0.classList.contains("on")||!ok()||autoOK()&&!tried())return;
     if(Date.now()-lastChk>12e4){check(12e4);setTimeout(function(){try{S0.classList.contains("on")&&S0.appendChild(document.createComment("u"))}catch(e){}},8e3);}
     var c=newer();if(!c||document.getElementById("upAvS"))return;
     var h=S0.querySelector("h3");if(!h)return;
