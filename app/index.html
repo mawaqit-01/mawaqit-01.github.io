@@ -137,6 +137,50 @@ try {
   window.Desk={kind:win?"win":"pi",call:call};
   document.documentElement.classList.add("desk","desk-"+window.Desk.kind);
   setInterval(function(){call("hb")},2e4);call("hb");
+  /* ضبط الوقت من الإنترنت وتعلّم تأخر ساعة الجهاز (نفس واجهة MwqStore.timeInfo/syncNow في أندرويد).
+     داخل نفس التشغيل يُحسب الوقت من عداد الجهاز منذ الإقلاع (لا يتأثر بتغيير ساعة النظام)،
+     وبعد إعادة التشغيل من ساعة الجهاز مع آخر فرق محفوظ. المعدل يُتعلَّم من قياسين بينهما 24 ساعة على الأقل دون إعادة تشغيل */
+  var D0=Date,P=window.performance,K="mwq_dtime",DY=864e5,st=null,M=null,busy=false;
+  try{st=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+  if(!st||typeof st!="object")st={};
+  function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  function pn(){try{return P.now()}catch(e){return 0}}
+  function same(a,b){if(!a||!b)return false;if(a.boot&&b.boot)return a.boot===b.boot;if(b.mono<a.mono)return false;return Math.abs((b.sys-b.mono)-(a.sys-a.mono))<6e5}
+  function cur(){return M?{sys:D0.now(),mono:M.mono+(pn()-M.p),boot:M.boot}:null}
+  function J(t){try{var o=JSON.parse(t);return o&&typeof o=="object"?o:null}catch(e){return null}}
+  function setM(o){if(o&&+o.mono>=0&&+o.sys>0)M={mono:+o.mono,p:pn()-(D0.now()-+o.sys),boot:o.boot||""}}
+  function add(s){
+    var F=st.f,L=st.l;
+    if(!F||!L||!same(L,s)||s.mono<L.mono){st.f=s;F=s}
+    st.l=s;st.cnt=(+st.cnt||0)+1;
+    var span=s.mono-F.mono;
+    if(span>=DY&&span>=Math.min(+st.rw||0,2*DY)){var r=((s.t-F.t)-span)/span;if(Math.abs(r)<5e-4){st.rate=r;st.rw=span;st.learned=true}}
+  }
+  function info(){
+    var L=st.l,F=st.f,o={ok:!!L,cnt:+st.cnt||0,learned:!!st.learned,rate:+st.rate||0,rw:+st.rw||0,need:DY,aAge:-1,"try":+st.tr||0,tryOk:!!st.tok};
+    if(!L)return o;
+    var c=cur(),now=D0.now(),r=st.learned?+st.rate||0:0,want;
+    if(c&&same(L,c))want=L.t+(c.mono-L.mono)*(1+r)-now;
+    else want=(L.t-L.sys)+r*(now-L.sys);
+    o.at=L.sys;o.off=Math.round(want-r*(now-L.sys));
+    if(c&&F&&same(F,c))o.aAge=Math.round(c.mono-F.mono);
+    return o;
+  }
+  function refresh(){try{window.__clk&&__clk.refresh()}catch(e){}}
+  function sync(){
+    if(busy)return;busy=true;
+    call("time").then(function(t){
+      busy=false;var o=J(t);setM(o);
+      var ok=!!(o&&o.ok==1&&+o.t>0&&+o.mono>=0);
+      if(ok)add({t:+o.t,sys:+o.sys,mono:+o.mono,boot:o.boot||""});
+      st.tr=D0.now();st.tok=ok;save();if(ok)refresh();
+    });
+  }
+  function auto(){try{var S0=window.S||JSON.parse(localStorage.getItem("mwq")||"{}");if(S0.autoClk===false)return}catch(e){}if(navigator.onLine!==false)sync()}
+  window.MwqTime={timeInfo:function(){return JSON.stringify(info())},syncNow:sync,netOk:function(){return navigator.onLine!==false},openNet:function(){}};
+  call("mono").then(function(t){setM(J(t));refresh()});
+  setTimeout(auto,1e4);setInterval(auto,36e5);
+  addEventListener("online",function(){setTimeout(auto,5e3)});
 }catch(e){}})();</script><script>/* نسخة آيفون: الجسر الأصلي يعرّف MwqStore.platform = "ios" قبل تحميل الصفحة */var IOS=!!(window.MwqStore&&MwqStore.platform==="ios");if(IOS)document.documentElement.classList.add("ios");</script><script>/* وضع التوفير التلقائي للأجهزة الضعيفة: يُفعَّل حسب الذاكرة والمعالج أو عند ملاحظة بطء متكرر، ويُتذكَّر 30 يوماً */(function(){var H=document.documentElement,K="mwq_lowp";function on(){if(window.LOWP)return;window.LOWP=1;H.className+=" lowp";try{localStorage.setItem(K,String(Date.now()))}catch(e){}}try{var t=+localStorage.getItem(K);if(t&&Date.now()-t<2592e6)on()}catch(e){}var n=navigator;if(n.deviceMemory&&n.deviceMemory<=1||n.hardwareConcurrency&&n.hardwareConcurrency<=2)on();try{var di=JSON.parse(window.MwqStore&&MwqStore.devInfo&&MwqStore.devInfo()||"{}"),r=+di.ram||0,c=+di.cores||0;if(r>1e6)r/=1048576;if(r&&r<=1100||c&&c<=2)on()}catch(e){}var ex=Date.now()+1e3,c=0,b=0;setInterval(function(){var w=Date.now(),l=w-ex;ex=w+1e3;if(document.hidden||l>5e3)return;c++;if(l>150)b++;if(c>=120){if(b>=30)on();c=0;b=0}},1e3)})();</script><style>html.lowp *{transition:none!important}</style><script>
 /* سجل الأخطاء: يُحفظ في الجهاز ويُرسل بلا بيانات شخصية إلى قاعدة البيانات (err/اليوم) لمتابعة الأعطال وإصلاحها */
 (function(){
@@ -850,7 +894,8 @@ html[dir=ltr].fxiq.fxiq #fxc.v-g .cd.iq .fbar{left:40px!important;right:40px!imp
     var clkCalc = function() {
       var ni = null, st = {};
       try {
-        if (window.MwqStore) ni = JSON.parse(MwqStore.timeInfo());
+        var TN = window.MwqStore || window.MwqTime;
+        if (TN) ni = JSON.parse(TN.timeInfo());
       } catch (e) {
       }
       try {
@@ -877,7 +922,7 @@ html[dir=ltr].fxiq.fxiq #fxc.v-g .cd.iq .fbar{left:40px!important;right:40px!imp
     var mono = function() { try { return P && P.now ? P.now() : 0; } catch (e) { return 0; } };
     var sig = function() {
       var a = "", b = "";
-      try { var ni = window.MwqStore ? JSON.parse(MwqStore.timeInfo()) : null; if (ni && ni.ok) a = String(ni.at); } catch (e) {}
+      try { var TN = window.MwqStore || window.MwqTime, ni = TN ? JSON.parse(TN.timeInfo()) : null; if (ni && ni.ok) a = String(ni.at); } catch (e) {}
       try { var st = window.S || JSON.parse(localStorage.getItem("mwq") || "{}"); b = String(st.mAt || ""); } catch (e) {}
       return a + "|" + b;
     };
@@ -900,7 +945,7 @@ html[dir=ltr].fxiq.fxiq #fxc.v-g .cd.iq .fbar{left:40px!important;right:40px!imp
           var lk = null;
           try { lk = JSON.parse(localStorage.getItem(LK) || "null"); } catch (e) {}
           /* لا تقدير إذا تغيّر الضبط منذ آخر حفظ (ضبط جديد من الإنترنت أو يدوي قد يُرجع الوقت فعلاً) */
-          if (lk && +lk.t && lk.s === sig() && dn + nOff < +lk.t - 12e4 && window.MwqStore) estStart(+lk.t);
+          if (lk && +lk.t && lk.s === sig() && dn + nOff < +lk.t - 12e4 && (window.MwqStore || window.MwqTime)) estStart(+lk.t);
         }
         off = est ? est.b + (mono() - est.m0) - dn : nOff;
         if (est && !est.m0) off = est.b - est.d0;
@@ -3802,10 +3847,10 @@ function clkInfo() {
   try {
     const C = window.__clk;
     if (!C) return "";
-    const hasN = !!window.MwqStore;
+    const TN = window.MwqStore || window.MwqTime, hasN = !!TN;
     let ni = { ok: false };
     try {
-      if (hasN) ni = JSON.parse(MwqStore.timeInfo());
+      if (hasN) ni = JSON.parse((window.MwqStore || window.MwqTime).timeInfo());
     } catch (e) {
     }
     const o = Math.round(C.off() / 1e3), late = o > 0, sec = Math.abs(o), dev = C.devNow();
@@ -3886,27 +3931,28 @@ document.addEventListener("click", (e) => {
   };
   let net = true;
   try {
-    if (MwqStore.netOk) net = !!MwqStore.netOk();
+    const TN = window.MwqStore || window.MwqTime;
+    if (TN.netOk) net = !!TN.netOk();
   } catch (x) {
   }
   if (!net) {
     try {
-      toast("لا يوجد اتصال بالشبكة — جارٍ فتح إعدادات الشبكة");
+      toast(window.MwqStore ? "لا يوجد اتصال بالشبكة — جارٍ فتح إعدادات الشبكة" : "تعذر الاتصال، تأكد من اتصال الجهاز بالإنترنت");
     } catch (x) {
     }
     try {
-      MwqStore.openNet();
+      (window.MwqStore || window.MwqTime).openNet();
     } catch (x) {
     }
     return;
   }
   let t0 = 0;
   try {
-    t0 = +JSON.parse(MwqStore.timeInfo()).try || 0;
+    t0 = +JSON.parse((window.MwqStore || window.MwqTime).timeInfo()).try || 0;
   } catch (x) {
   }
   try {
-    MwqStore.syncNow();
+    (window.MwqStore || window.MwqTime).syncNow();
   } catch (x) {
   }
   b.textContent = "جارٍ ضبط الوقت...";
@@ -3915,7 +3961,7 @@ document.addEventListener("click", (e) => {
   const chkT = () => {
     let ni = null;
     try {
-      ni = JSON.parse(MwqStore.timeInfo());
+      ni = JSON.parse((window.MwqStore || window.MwqTime).timeInfo());
     } catch (x) {
     }
     if (ni && +ni.try > t0) {
@@ -3935,25 +3981,25 @@ document.addEventListener("click", (e) => {
         }
       } else {
         try {
-          toast("تعذر الاتصال بالإنترنت — جارٍ فتح إعدادات الشبكة");
+          toast(window.MwqStore ? "تعذر الاتصال بالإنترنت — جارٍ فتح إعدادات الشبكة" : "تعذر الاتصال، تأكد من اتصال الجهاز بالإنترنت");
         } catch (x) {
         }
         try {
-          MwqStore.openNet();
+          (window.MwqStore || window.MwqTime).openNet();
         } catch (x) {
         }
       }
       return;
     }
-    if (++n < 30) setTimeout(chkT, 500);
+    if (++n < (window.MwqStore ? 30 : 80)) setTimeout(chkT, 500);
     else {
       fin();
       try {
-        toast("تعذر الاتصال بالإنترنت — جارٍ فتح إعدادات الشبكة");
+        toast(window.MwqStore ? "تعذر الاتصال بالإنترنت — جارٍ فتح إعدادات الشبكة" : "تعذر الاتصال، تأكد من اتصال الجهاز بالإنترنت");
       } catch (x) {
       }
       try {
-        MwqStore.openNet();
+        (window.MwqStore || window.MwqTime).openNet();
       } catch (x) {
       }
     }
@@ -3998,7 +4044,7 @@ document.addEventListener("click", (e) => {
     if (b.id == "ckx") {
       if (S.mDT) {
         delete S.mDT;
-        if (window.MwqStore) S.autoClk = true;
+        if (window.MwqStore || window.MwqTime) S.autoClk = true;
       }
       delete S.mBase;
       delete S.mAt;
@@ -4032,7 +4078,7 @@ document.addEventListener("click", (e) => {
       S.mAt = C().devNow();
       S.mRate = 0;
       S.mDT = 1;
-      if (window.MwqStore) S.autoClk = false;
+      if (window.MwqStore || window.MwqTime) S.autoClk = false;
       reb();
       rf();
       try {
@@ -10281,7 +10327,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 726;
+var BUILD_N = 727;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -12834,7 +12880,7 @@ document.addEventListener("click", (e) => {
   e.stopPropagation();
   e.preventDefault();
   try {
-    MwqStore.openNet();
+    (window.MwqStore || window.MwqTime).openNet();
   } catch (x) {
   }
 }, true);
@@ -16528,7 +16574,7 @@ function openSt0() {
     }
     if (d.k == "autoClk") {
       try {
-        if (S.autoClk !== false && window.MwqStore && MwqStore.syncNow) MwqStore.syncNow();
+        if (S.autoClk !== false && (window.MwqStore || window.MwqTime) && (window.MwqStore || window.MwqTime).syncNow) (window.MwqStore || window.MwqTime).syncNow();
       } catch (x) {
       }
       try {
