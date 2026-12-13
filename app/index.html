@@ -10281,7 +10281,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 725;
+var BUILD_N = 726;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -20732,8 +20732,8 @@ setTimeout(() => {
   /* أندرويد 12 فأحدث: تثبيت تلقائي */
   /* شاشة المسجد: تحديث صامت فقط إذا كان التطبيق نفسه مثبِّت النسخة (لا تظهر نافذة «تثبيت»)، وإلا تنبيه فقط */
   function mosq(){try{return !(typeof isPh=="function"&&isPh())}catch(e){return true}}
-  function silent(){try{return sdk()>=31&&!!(MwqStore.selfInst&&MwqStore.selfInst())}catch(e){return false}}
-  function autoOK(){return sdk()>=31&&(!mosq()||silent())}
+  /* أُزيل التثبيت الصامت (تحذير Play Protect): شاشة المسجد تنبيه فقط، والهاتف تظهر له نافذة التثبيت ليوافق */
+  function autoOK(){return sdk()>=31&&!mosq()}
   /* إن جُرِّب التحديث التلقائي لهذا الإصدار ولم يكتمل (أُغلقت نافذة التثبيت مثلاً) يظهر سطر التحديث في الإعدادات */
   function tried(){try{var c=newer(),pv=String(localStorage.getItem("mwq_autoUp")||"").split("|");return !!c&&+pv[1]===c[1]}catch(e){return false}}
   function auto(){try{
