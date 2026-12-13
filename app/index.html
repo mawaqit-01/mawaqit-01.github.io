@@ -10268,7 +10268,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 722;
+var BUILD_N = 724;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -14764,6 +14764,7 @@ function tick() {
   const _t0 = performance.now();
   try {
     tick0();
+    window.__tkOK = performance.now();
   } finally {
     const d = performance.now() - _t0;
     PF.tn++;
@@ -19868,6 +19869,53 @@ tick();
   }
 })();
 setInterval(tick, 1e3);
+/* حارس التجمّد: إذا توقف تحديث الشاشة (خطأ يتكرر كل ثانية، أو توقف الرسم) والشاشة ظاهرة، تُعاد تهيئة الصفحة تلقائياً */
+(function() {
+  /* الوقت الأحادي (لا يتأثر بتغيير ساعة الجهاز)، ويشترط تكرار الاكتشاف مرتين متتاليتين */
+  const P = () => performance.now();
+  let raf = P(), t0 = P(), hit = 0;
+  const R = window.requestAnimationFrame;
+  if (R) (function f() {
+    raf = P();
+    R(f);
+  })();
+  setInterval(() => {
+    try {
+      if (document.hidden || window.__noFrz || P() - t0 < 9e4) {
+        hit = 0;
+        return;
+      }
+      const n = P(), tk = n - (window.__tkOK || t0), rf = R ? n - raf : 0;
+      if (tk < 45e3 && rf < 45e3) {
+        hit = 0;
+        return;
+      }
+      if (++hit < 2) return;
+      const lt0 = Date.now();
+      let lt = 0;
+      try {
+        lt = +localStorage.getItem("mwq_frz") || 0;
+      } catch (e) {
+      }
+      if (Math.abs(lt0 - lt) < 5 * 6e4) return;
+      try {
+        localStorage.setItem("mwq_frz", String(lt0));
+      } catch (e) {
+      }
+      const why = "screen frozen (" + (tk >= 45e3 ? "tick " + Math.round(tk / 1e3) + "s" : "draw " + Math.round(rf / 1e3) + "s") + ") -> reload";
+      try {
+        window.MwqStore && MwqStore.diagLog && MwqStore.diagLog(why);
+      } catch (e) {
+      }
+      try {
+        typeof window.__mwqErr == "function" && __mwqErr("Frozen: " + why, "guard");
+      } catch (e) {
+      }
+      setTimeout(() => location.reload(), 300);
+    } catch (e) {
+    }
+  }, 5e3);
+})();
 setTimeout(() => {
   try {
     if (!isPh() && !window.RCP && S.rcId && S.rcOn !== false) qrSVG(rcQrTxt());
