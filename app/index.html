@@ -10268,7 +10268,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 717;
+var BUILD_N = 718;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -20638,10 +20638,12 @@ setTimeout(() => {
     MwqStore.startUpdate();
   }catch(e){}}
   setInterval(auto,6e5);
-  setTimeout(check,1e4);
+  setTimeout(check,3e3);
   /* الهواتف تُفتح لفترة قصيرة: محاولة بعد التحقق الأول، وعند كل رجوع إلى التطبيق */
-  setTimeout(auto,25e3);
-  document.addEventListener("visibilitychange",function(){if(document.hidden)return;check(6e5);setTimeout(auto,15e3);});
+  /* يبدأ فور وصول نتيجة التحقق (كل ثانية حتى 20 ثانية) بدل الانتظار */
+  function soon(){var n=0,t=setInterval(function(){n++;if(newer()||n>=20){clearInterval(t);auto();}},1e3);}
+  setTimeout(soon,4e3);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)return;check(6e5);setTimeout(soon,1e3);});
   /* الأجهزة الأقدم: تنبيه */
   function txt(c){return "⬆ يتوفر إصدار جديد للتطبيق، اضغط للتحديث";}
   function banner(){try{
