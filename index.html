@@ -181,6 +181,7 @@ var EN = {
     "تحميل التطبيق (APK)": "Download the app (APK)",
     "طريقة التثبيت": "How to install",
     "ملف HTML": "HTML file",
+    "مواقيت الصلاة في المدن": "Prayer times by city",
     "للشاشات والهواتف": "Screens and phones",
     "يعمل في أي متصفح": "Works in any browser",
     "لويندوز 10 و 11": "For Windows 10 and 11",
@@ -774,7 +775,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
   version: "2.0.4",
   updated: "ديسمبر 2026",
   apkSize: "5 ميجابايت",
-  apkUrl: "downloads/manara.apk?v=729",
+  apkUrl: "downloads/manara.apk?v=731",
   whatsapp: "96897172836",
   phone: "96897172836",
   name: "",
@@ -912,7 +913,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.8v18.4c0 .5.5.8.9.6L20.6 12.6c.5-.3.5-.9 0-1.2L4.9 2.2c-.4-.2-.9.1-.9.6z"/></svg>
             تحميل من Google Play
           </a>
-          <a class="btn btn-line" id="apkLink" href="downloads/manara.apk?v=729" download="manara.apk">
+          <a class="btn btn-line" id="apkLink" href="downloads/manara.apk?v=731" download="manara.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             تحميل التطبيق (APK)
           </a>
@@ -953,7 +954,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
           <li>يعمل على: <b>ويندوز 10 و 11</b></li>
         </ul>
         <div class="btns">
-          <a class="btn btn-gold" rel="nofollow" href="downloads/Manara-Windows.exe?v=729" download>
+          <a class="btn btn-gold" rel="nofollow" href="downloads/Manara-Windows.exe?v=731" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             تحميل برنامج ويندوز
           </a>
@@ -973,7 +974,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
           <li>يعمل على: <b>Raspberry Pi OS</b></li>
         </ul>
         <div class="btns">
-          <a class="btn btn-gold" rel="nofollow" href="downloads/manara-pi.tar.gz?v=729" download>
+          <a class="btn btn-gold" rel="nofollow" href="downloads/manara-pi.tar.gz?v=731" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             تحميل ملفات Raspberry Pi
           </a>
@@ -1251,12 +1252,17 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
     <a class="brand" href="#home"><img src="assets/icon-96.png" alt="" width="38" height="38"><span>منارة</span></a>
     <nav aria-label="روابط سريعة"><ul>
       <li><a href="#features">المزايا</a></li><li><a href="#download">التحميل</a></li>
-      <li><a href="#install">دليل التثبيت</a></li><li><a href="#live">التطبيق المباشر</a></li><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#contact">التواصل</a></li><li><a href="privacy/">سياسة الخصوصية</a></li>
+      <li><a href="#install">دليل التثبيت</a></li><li><a href="#live">التطبيق المباشر</a></li><li><a href="/times/" id="tmLink">مواقيت الصلاة في المدن</a></li><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#contact">التواصل</a></li><li><a href="privacy/">سياسة الخصوصية</a></li>
     </ul></nav>
     <p class="credit">إعداد عبدالله بن محمد النعماني</p>
     <p>© <span id="yr">2026</span> منارة — التطبيق مجاني للاستخدام في أي مجال</p>
   </div>
 </footer>
+<script>try {
+  if (LANG == 'en') {
+    document.getElementById('tmLink').href = '/en/times/';
+  }
+} catch (e) {}</script>
 
 <button class="top-btn" id="topBtn" aria-label="العودة للأعلى">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
