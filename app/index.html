@@ -858,9 +858,40 @@ html[dir=ltr].fxiq.fxiq #fxc.v-g .cd.iq .fbar{left:40px!important;right:40px!imp
       var rate = ni && ni.ok && ni.learned ? +ni.rate : (+st.mRate || 0) * 1e3 / (30 * 864e5);
       return Math.round(base + rate * (now - at));
     };
+    /* الأجهزة بلا بطارية لحفظ الوقت: يُحفظ الوقت كل دقيقة، وإذا رجعت ساعة الجهاز إلى الوراء بعد انقطاع الكهرباء
+       يُستأنف من آخر وقت محفوظ (وقت تقديري) حتى يُضبط من الإنترنت أو يدوياً أو تُصلح ساعة الجهاز نفسها */
+    var LK = "mwq_lkt", est = null, P = window.performance;
+    var mono = function() { try { return P && P.now ? P.now() : 0; } catch (e) { return 0; } };
+    var sig = function() {
+      var a = "", b = "";
+      try { var ni = window.MwqStore ? JSON.parse(MwqStore.timeInfo()) : null; if (ni && ni.ok) a = String(ni.at); } catch (e) {}
+      try { var st = window.S || JSON.parse(localStorage.getItem("mwq") || "{}"); b = String(st.mAt || ""); } catch (e) {}
+      return a + "|" + b;
+    };
+    var estStart = function(base) {
+      est = { b: base, d0: D.now(), m0: mono(), s: sig() };
+      try { window.MwqStore && MwqStore.diagLog && MwqStore.diagLog("clock estimated from last saved time"); } catch (e) {}
+    };
+    var estEnd = function(why) {
+      est = null;
+      try { window.MwqStore && MwqStore.diagLog && MwqStore.diagLog("estimated clock cleared: " + why); } catch (e) {}
+    };
     var rd = function() {
       try {
-        off = clkCalc();
+        var nOff = clkCalc(), dn = D.now();
+        if (est) {
+          if (sig() !== est.s) estEnd("synced");
+          else if (est.m0 && Math.abs((dn - est.d0) - (mono() - est.m0)) > 6e4 && dn + nOff >= est.b + (mono() - est.m0) - 3e5) estEnd("device clock fixed");
+        }
+        if (!est) {
+          var lk = null;
+          try { lk = JSON.parse(localStorage.getItem(LK) || "null"); } catch (e) {}
+          /* لا تقدير إذا تغيّر الضبط منذ آخر حفظ (ضبط جديد من الإنترنت أو يدوي قد يُرجع الوقت فعلاً) */
+          if (lk && +lk.t && lk.s === sig() && dn + nOff < +lk.t - 12e4 && window.MwqStore) estStart(+lk.t);
+        }
+        off = est ? est.b + (mono() - est.m0) - dn : nOff;
+        if (est && !est.m0) off = est.b - est.d0;
+        try { localStorage.setItem(LK, JSON.stringify({ t: Math.round(D.now() + off), s: est ? est.s : sig() })); } catch (e) {}
       } catch (e) {
       }
     };
@@ -870,6 +901,8 @@ html[dir=ltr].fxiq.fxiq #fxc.v-g .cd.iq .fbar{left:40px!important;right:40px!imp
       return D.now();
     }, off: function() {
       return off;
+    }, est: function() {
+      return !!est;
     } };
     var MD = function() {
       var a = arguments;
@@ -10235,7 +10268,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 705;
+var BUILD_N = 707;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -14964,7 +14997,16 @@ function tick0() {
     }
   }
   if (S.auto && !ov) {
-    const sr = TT[1].a + 1800, dh = TT[2].a - 1800, is = TT[5].a + 3600, fj = TT[0].a - 1800;
+    /* ترجع الشاشة قبل أذان الفجر والظهر بساعة، وفي رمضان بساعة ونصف */
+    let bf = 3600;
+    try {
+      const hd = new Date();
+      hd.setHours(12, 0, 0, 0);
+      hd.setDate(hd.getDate() + (+S.hAdj || 0));
+      if (hij(hd).m === 9) bf = 5400;
+    } catch (e) {
+    }
+    const sr = TT[1].a + 1800, dh = TT[2].a - bf, is = TT[5].a + 3600, fj = TT[0].a - bf;
     if (ns >= sr && ns < dh || ns >= is || ns < fj) ov = "blank";
   }
   if (!S.blank && S.adh) for (const i of [0, 2, 3, 4, 5]) {
@@ -20529,6 +20571,21 @@ setTimeout(() => {
 })();
 </script>
 
+<script>
+/* تنبيه الوقت التقديري بعد انقطاع الكهرباء (الأجهزة بلا بطارية لحفظ الوقت) */
+(function(){
+  function upd(){try{
+    var on=!!(window.__clk&&__clk.est&&__clk.est()),e=document.getElementById("estT");
+    if(!on){if(e)e.remove();return;}
+    var en=typeof LANG!="undefined"&&LANG!="ar",t=en?"⚠ Estimated time after a power cut":"⚠ الوقت تقديري بسبب انقطاع الكهرباء";
+    if(!e){e=document.createElement("div");e.id="estT";e.setAttribute("role","status");
+      e.style.cssText="position:fixed;left:50%;bottom:1.2vmin;transform:translateX(-50%);z-index:99980;pointer-events:none;font:800 max(13px,2.2vmin) inherit;font-family:inherit;padding:.35em 1em;border-radius:.6em;background:rgba(150,20,20,.88);color:#fff;white-space:nowrap";
+      document.body.appendChild(e);}
+    if(e.textContent!==t)e.textContent=t;
+  }catch(x){}}
+  setTimeout(upd,1500);setInterval(upd,5e3);
+})();
+</script>
 <script>
 /* التحديث التلقائي (النسخة المثبتة من خارج المتجر):
    أندرويد 12 فأحدث: يُنزَّل التحديث ويُثبَّت وحده بعيداً عن أوقات الصلوات (أول مرة قد تطلب ضغطة «تثبيت»، ثم بصمت).
