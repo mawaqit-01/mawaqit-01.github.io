@@ -10268,7 +10268,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 714;
+var BUILD_N = 715;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -20625,10 +20625,13 @@ setTimeout(() => {
   function autoOK(){return sdk()>=31&&(!mosq()||silent())}
   function auto(){try{
     if(!ok())return;check();var c=newer();if(!c||!autoOK())return;
-    var s=st();if(s=="down"||s=="check"||s=="inst")return;
-    var k="mwq_autoUp",lt=+(localStorage.getItem(k)||0);if(Date.now()-lt<3*36e5)return;
+    /* حالة «جارٍ» قديمة (من تحديث سابق اكتمل) لا تمنع التحديث التالي */
+    var u={};try{u=JSON.parse(MwqStore.updState()||"{}")||{}}catch(e){}
+    if((u.st=="down"||u.st=="check"||u.st=="inst")&&u.at&&Date.now()-u.at<15*6e4)return;
+    /* مهلة 3 ساعات بين محاولات نفس الإصدار فقط؛ الإصدار الأحدث يُجرَّب فوراً */
+    var k="mwq_autoUp",pv=String(localStorage.getItem(k)||"").split("|"),lt=+pv[0]||0;if(+pv[1]===c[1]&&Date.now()-lt<3*36e5)return;
     if(!safe())return;
-    localStorage.setItem(k,String(Date.now()));
+    localStorage.setItem(k,Date.now()+"|"+c[1]);
     try{MwqStore.diagLog&&MwqStore.diagLog("auto update -> "+c[1])}catch(e){}
     MwqStore.startUpdate();
   }catch(e){}}
