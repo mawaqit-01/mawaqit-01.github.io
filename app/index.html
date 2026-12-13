@@ -131,7 +131,7 @@ try {
   function today(){var d=new Date();return d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);}
   function info(){var o={};try{o.v=window.BUILD_N||0;var X=typeof S!="undefined"?S:{};o.m=X.appMode||"";o.l=X.lay;o.lg=X.lang||"ar";o.w=innerWidth+"x"+innerHeight;o.ua=(navigator.userAgent.match(/(Chrome|Version)\/[\d.]+/)||[""])[0];o.an=(navigator.userAgent.match(/Android [\d.]+/)||[""])[0];o.lp=window.LOWP?1:0;o.ios=window.IOS?1:0;}catch(e){}return o;}
   function rec(msg,where){try{
-    msg=String(msg||"").slice(0,300);if(!msg||/Script error\.?$/.test(msg)&&!where)return;
+    msg=String(msg||"").slice(0,300);if(!msg||/Script error\.?$/.test(msg)&&(!where||/^:0:0$/.test(where))||/^(Uncaught )?Error: hosted$/.test(msg))return;
     var key=msg+"|"+where;if(seen[key])return;seen[key]=1;
     var L=[];try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
     L.push({t:Date.now(),e:msg,at:where});if(L.length>50)L=L.slice(-50);try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}
@@ -145,7 +145,7 @@ try {
   window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;rec("promise: "+(r&&(r.message||r)||""),r&&r.stack?String(r.stack).split("\n")[1]:"");});
   window.__mwqErr=rec;
   /* مرة يومياً: إن سجّل الجزء الأصلي من التطبيق تعطّلاً أو تجمّداً يُرسل ملخصه */
-  setTimeout(function(){try{if(!window.MwqStore||!MwqStore.diag)return;var g=String(MwqStore.diag()||"").split("\n").filter(function(l){return /crash|frozen|app error|display stopped|memory/.test(l)});if(!g.length)return;var d=today(),k=K+"_dg_"+d;if(localStorage.getItem(k))return;localStorage.setItem(k,"1");rec("native: "+g.slice(-3).join(" || "),"diag");}catch(e){}},9e4);
+  setTimeout(function(){try{if(!window.MwqStore||!MwqStore.diag)return;var g=String(MwqStore.diag()||"").split("\n").filter(function(l){return /crash|frozen|app error|display stopped/.test(l)||/low memory (5|10|15|60|80)\b/.test(l)});if(!g.length)return;var d=today(),k=K+"_dg_"+d;if(localStorage.getItem(k))return;localStorage.setItem(k,"1");rec("native: "+g.slice(-3).join(" || "),"diag");}catch(e){}},9e4);
 })();
 </script><style>html.ios #modeSw,html.ios label:has(input[data-k=lnOn]),html.ios label:has(#paf),html.ios #pad{display:none!important}</style>
 <title>منارة | مواقيت الصلاة</title>
@@ -10268,7 +10268,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 713;
+var BUILD_N = 714;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
