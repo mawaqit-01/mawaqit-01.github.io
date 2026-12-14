@@ -10327,7 +10327,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 734;
+var BUILD_N = 736;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -19116,7 +19116,7 @@ function doShare() {
   const bI = o.querySelector("#dshI");
   bI.disabled = true;
   (() => __async(this, null, function* () {
-    try { yield document.fonts.ready; } catch (e) {}
+    try { yield document.fonts.load("700 40px 'M Amiri'"); yield document.fonts.ready; } catch (e) {}
     const tpl = yield dayTpl();
     const cv = dayCanvas(tpl);
     o.querySelector("#dshImg").src = cv.toDataURL("image/jpeg", 0.9);
@@ -19152,32 +19152,70 @@ function dayCanvas(tpl) {
   const gr = EN2 ? vd.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : vd.toLocaleDateString(LGR, { day: "numeric", month: "long", year: "numeric" }).replace(/\s*م$/, "") + " م";
   txt(wd, 876, 796, 640, 50, "900", INK);
   txt(gr + "   |   " + hj, 876, 862, 700, 38, "700", INK);
-  /* شريط رمضان: المتبقي قبل 100 يوم، أو أيام رمضان، أو الصلاة القادمة */
+  /* تنسيق الوقت */
   const f12 = (sec, suf) => {
     let m = Math.floor(sec / 60) % 1440, hh = Math.floor(m / 60), mi = m % 60;
     if (S.h24) return [nd(p2(hh) + ":" + p2(mi)), ""];
     return [nd(p2(hh % 12 || 12) + ":" + p2(mi)), EN2 ? (hh < 12 ? "AM" : "PM") : (hh < 12 ? "ص" : "م")];
   };
-  let l1 = "", l2 = "";
+  /* الشريط الأوسط حسب المواسم (الأولوية من الأعلى) */
+  let l1 = "", l2 = "", big = false;
   try {
     const adj = (+S.hAdj || 0) * 864e5, d = new Date(vd); d.setHours(12, 0, 0, 0);
-    const h0 = hij(new Date(d.getTime() + adj));
-    if (h0.m == 9) { l1 = EN2 ? "Ramadan Kareem" : "رمضان كريم"; l2 = EN2 ? "Day " + h0.d + " of Ramadan" : "اليوم " + nd(h0.d) + " من رمضان"; }
-    else for (let i = 1; i <= 100; i++) if (hij(new Date(d.getTime() + i * 864e5 + adj)).m == 9) {
-      l1 = EN2 ? "Days left until Ramadan" : "المتبقي على شهر رمضان المبارك";
-      l2 = EN2 ? i + (i == 1 ? " day" : " days") : i == 1 ? "يوم واحد" : i == 2 ? "يومان" : nd(i) + (i <= 10 ? " أيام" : " يوماً");
-      break;
-    }
+    const h0 = hij(new Date(d.getTime() + adj)), hm = h0.m, hd = h0.d, A = (ar, en) => EN2 ? en : ar;
+    let rd = 0;
+    if (hm != 9) for (let i = 1; i <= 30; i++) if (hij(new Date(d.getTime() + i * 864e5 + adj)).m == 9) { rd = i; break; }
+    if (hm == 12 && hd == 9) { l1 = A("يوم عرفة", "Day of Arafah"); l2 = A("خير يوم طلعت عليه الشمس", "The best day the sun has risen upon"); }
+    else if (hm == 12 && hd == 10) { l1 = A("أضحى مبارك", "Eid al-Adha Mubarak"); l2 = A("عيد أضحى مبارك • تقبل الله منكم", "Blessed Eid • May Allah accept from you"); }
+    else if (hm == 12 && hd <= 8) { l1 = A("خير أيام الدنيا", "The best days of the year"); l2 = EN2 ? "Day " + hd + " of Dhul-Hijjah • Say Allahu Akbar often" : "اليوم " + nd(hd) + " من ذي الحجة • أكثروا من التكبير"; }
+    else if (hm == 10 && hd <= 3) { l1 = A("كل عام وأنتم بخير", "Eid Mubarak to you all"); l2 = A("عيد فطر مبارك • تقبل الله طاعاتكم", "Blessed Eid al-Fitr • May Allah accept your worship"); }
+    else if (hm == 1 && hd == 1) { l1 = A("بداية عام هجري جديد", "A new Hijri year begins"); l2 = EN2 ? "Blessed Hijri year " + h0.y + " AH" : "عام هجري مبارك " + nd(h0.y) + " هـ"; }
+    else if (hm == 1 && (hd == 9 || hd == 10)) { l1 = A("صيام تاسوعاء وعاشوراء", "Fasting Tasu'a and Ashura"); l2 = A("يوم عاشوراء • صيامه يكفّر سنة ماضية", "Ashura • Its fast expiates the past year"); }
+    else if (hm == 3 && hd == 12) { l1 = A("ذكرى المولد النبوي الشريف", "The Prophet's birth anniversary"); l2 = A("اللهم صلِّ وسلم على نبينا محمد", "O Allah, send blessings and peace upon our Prophet Muhammad"); }
+    else if (hm == 7 && hd == 27) { l1 = A("ذكرى الإسراء والمعراج", "Al-Isra' wal-Mi'raj"); l2 = A("سبحان الذي أسرى بعبده ليلاً", "Glory be to Him who took His servant by night"); }
+    else if (hm == 9 && hd >= 21) { l1 = A("العشر الأواخر من رمضان", "The last ten nights of Ramadan"); l2 = A("تحرّوا ليلة القدر", "Seek Laylat al-Qadr"); }
+    else if (hm == 9) { l1 = A("شهر رمضان المبارك", "The blessed month of Ramadan"); l2 = A("شهر الصيام والقيام وتلاوة القرآن", "The month of fasting, night prayer and Quran"); }
+    else if (hm == 10) { l1 = A("صيام النوافل", "Voluntary fasting"); l2 = A("صيام الست من شوال كصيام الدهر", "Six days of Shawwal: like fasting a lifetime"); }
+    else if (rd) { l1 = A("المتبقي على شهر رمضان المبارك", "Days left until Ramadan"); l2 = EN2 ? rd + (rd == 1 ? " day" : " days") : rd == 1 ? "يوم واحد" : rd == 2 ? "يومان" : nd(rd) + (rd <= 10 ? " أيام" : " يوماً"); big = true; }
+    else if (hd >= 13 && hd <= 15 && !(hm == 12 && hd == 13)) { l1 = A("تذكير بصيام الأيام البيض", "Reminder: fasting the White Days"); l2 = A("«إلا الصوم فإنه لي وأنا أجزي به»", "“Except fasting: it is for Me and I reward it”"); }
+    else if (vd.getDay() == 5) { l1 = A("جمعة مباركة", "Jumu'ah Mubarak"); l2 = A("لا تنسَ سنن الجمعة وسورة الكهف", "Remember the Sunnahs of Friday and Surat al-Kahf"); }
   } catch (e) {}
-  if (!l1) {
-    const now = (vd.getHours() * 60 + vd.getMinutes()) * 60;
-    let ni = [0, 2, 3, 4, 5].find((i) => T[i].a > now);
-    if (ni == null) ni = 0;
-    const tt = f12(T[ni].a);
-    l1 = EN2 ? "Next prayer" : "الصلاة القادمة"; l2 = tr(ni == 2 && vd.getDay() == 5 ? "الجمعة" : P[ni]) + "  " + tt[0] + (tt[1] ? " " + tt[1] : "");
+  if (l1) {
+    txt(l1, 952, big ? 1010 : 1006, 500, 40, "800", INK);
+    if (big) txt(l2, 952, 1088, 500, 78, "900", INK);
+    else {
+      let fs = 56; x.font = "900 " + Math.round(fs * k) + "px " + ff;
+      while (x.measureText(l2).width > 520 * k && fs > 40) { fs -= 2; x.font = "900 " + Math.round(fs * k) + "px " + ff; }
+      x.fillStyle = INK;
+      if (x.measureText(l2).width <= 520 * k && l2.indexOf(" • ") < 0 || x.measureText(l2).width <= 520 * k && fs >= 50) x.fillText(l2, 952 * k, 1078 * k);
+      else {
+        /* سطران: عند النقطة إن وجدت، وإلا بتوازن الطول */
+        const ws = l2.split(" "); let best = null;
+        x.font = "900 " + Math.round(46 * k) + "px " + ff;
+        if (l2.indexOf(" • ") > 0) { const pr = l2.split(" • "); best = [Math.max(x.measureText(pr[0]).width, x.measureText(pr[1]).width), pr[0], pr[1]]; }
+        else for (let i = 1; i < ws.length; i++) { const a = ws.slice(0, i).join(" "), b = ws.slice(i).join(" "); const m = Math.max(x.measureText(a).width, x.measureText(b).width); if (!best || m < best[0]) best = [m, a, b]; }
+        fs = 44; x.font = "900 " + Math.round(fs * k) + "px " + ff;
+        while (best[0] * fs / 46 > 500 * k && fs > 30) { fs -= 2; x.font = "900 " + Math.round(fs * k) + "px " + ff; }
+        x.fillText(best[1].replace(/\s*•$/, ""), 952 * k, 1058 * k); x.fillText(best[2].replace(/^•\s*/, ""), 952 * k, 1110 * k);
+      }
+    }
+  } else {
+    /* بقية الأيام: آية المواقيت */
+    if (EN2) {
+      const EL = ["“Indeed, prayer has been decreed", "upon the believers at specified times.”"];
+      let es = 36; x.font = "800 " + Math.round(es * k) + "px " + ff;
+      while (Math.max(x.measureText(EL[0]).width, x.measureText(EL[1]).width) > 500 * k && es > 22) { es -= 2; x.font = "800 " + Math.round(es * k) + "px " + ff; }
+      x.fillStyle = INK; EL.forEach((t, i) => x.fillText(t, 952 * k, (1022 + i * 50) * k));
+      txt("(An-Nisa 4:103)", 952, 1122, 480, 28, "700", BR);
+    } else {
+      const AF = "'M Amiri', 'Amiri', serif", L1 = "﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ", L2 = "كِتَابًا مَوْقُوتًا﴾";
+      let s2 = 58;
+      x.font = "700 " + Math.round(s2 * k) + "px " + AF;
+      while (x.measureText(L1).width > 520 * k && s2 > 30) { s2 -= 2; x.font = "700 " + Math.round(s2 * k) + "px " + AF; }
+      x.fillStyle = INK; x.fillText(L1, 952 * k, 1020 * k); x.fillText(L2, 952 * k, 1082 * k);
+      x.fillStyle = BR; x.font = "700 " + Math.round(26 * k) + "px " + AF; x.fillText("[النساء: 103]", 952 * k, 1132 * k);
+    }
   }
-  txt(l1, 952, 1010, 500, 40, "800", INK);
-  txt(l2, 952, 1088, 500, 78, "900", INK);
   /* المواقيت: العمود الأيمن الفجر/الظهر/المغرب، والأيسر الشروق/العصر/العشاء */
   const rows = [1218, 1423, 1628], fri = vd.getDay() == 5;
   [[0, 1], [2, 3], [4, 5]].forEach(([a, b], r) => {
