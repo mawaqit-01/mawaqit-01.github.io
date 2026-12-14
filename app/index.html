@@ -866,7 +866,7 @@ html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm{background-size:100% 100%!imp
 html.skmh body,html.skmh #bgd{background:#f8f2e2!important}
 html.skmh #frame,html.skmh #mhr,html.skmh #mhg,html.skmh #mhp{display:none!important}
 html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm>.arw,html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm .fr>svg,html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm .cd>svg,html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm .cd .fbar,html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm .blk>svg{display:none!important}
-html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm .mqn{left:290px!important;right:auto!important;top:calc(268px * var(--skr,1) + 45.0px * (var(--skr,1) - 1))!important;width:500px!important;height:90px!important;line-height:90px!important;color:var(--skg2,#a8802f)!important;text-shadow:none!important;transform:none!important}
+html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm .mqn{display:flex!important;justify-content:center!important;align-items:center!important;white-space:nowrap!important;overflow:visible!important;text-align:center!important;padding:0!important;left:290px!important;right:auto!important;top:calc(268px * var(--skr,1) + 45.0px * (var(--skr,1) - 1))!important;width:500px!important;height:90px!important;line-height:90px!important;color:var(--skg2,#a8802f)!important;text-shadow:none!important;transform:none!important}
 html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm .blk{position:absolute!important;right:auto!important;bottom:auto!important;left:0!important;top:0!important;width:1080px!important;height:calc(1920px * var(--skr,1))!important;display:block!important;transform:none!important}
 html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm .blk>*{position:absolute!important;right:auto!important;bottom:auto!important;transform:none!important;translate:none!important;margin:0!important;grid-area:auto!important}
 html.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm .dy{left:450px!important;right:auto!important;top:calc(382px * var(--skr,1) + 31.0px * (var(--skr,1) - 1))!important;width:180px!important;height:62px!important;display:flex!important;align-items:center;justify-content:center;font-size:46px!important;color:#1b1b1b!important}
@@ -1437,7 +1437,7 @@ if (LANG == "en") {
       })();
       /* «المحراب المزخرف»: الاسم في المربع الأيمن بجوار شريط الأذكار، ويصغر الخط ليتسع */
       if (typeof skOn == "function" && skOn()) {
-        const kk = "sk|" + n + "|" + innerWidth + "x" + innerHeight;
+        const skv = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sks")) || 0, kk = "sk|" + n + "|" + innerWidth + "x" + innerHeight + "|" + skv.toFixed(4) + "|" + (e.offsetHeight > 0 ? 1 : 0) + "|" + (document.fonts ? document.fonts.status : "");
         e.style.display = "";
         if (kk === K && e.classList.contains("rgsk")) return;
         K = kk;
@@ -1445,7 +1445,8 @@ if (LANG == "en") {
         e.style.cssText = "";
         e.classList.add("rgsk");
         e.textContent = n;
-        const sk = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sks")) || 0.5;
+        const sk = skv || 0.5;
+        if (!skv || !e.offsetHeight) K = "";
         let f = 34 * sk;
         e.style.setProperty("font-size", f.toFixed(1) + "px", "important");
         for (let i = 0; i < 16 && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && f > 12 * sk; i++) {
@@ -9826,6 +9827,25 @@ function fxcEl() {
   return c;
 }
 const FXSH = [["nb", "بدون مربع"], ["pl", "مربع بدون تصميم"], ["og", "أطراف مقوسة"], ["ar", "قوس"], ["pt", "أطراف مدببة"], ["mh", "قوس محراب من الأعلى"], ["oc", "زوايا مشطوفة (مثمّن)"], ["sc", "أطراف مفصّصة"]];
+/* اسم المسجد في «المحراب المزخرف»: القياس بالرسم لا بـ scrollWidth (غير دقيق مع العربية في الشاشات القديمة)، ويُعاد بعد تحميل الخطوط */
+function skNameFit(e) {
+  try {
+    const cs = getComputedStyle(e), cv = skNameFit.c || (skNameFit.c = document.createElement("canvas")), x = cv.getContext("2d"), t = e.textContent || "", W = 480;
+    let f = 84;
+    const w = (z) => {
+      x.font = (cs.fontWeight || "800") + " " + z + "px " + cs.fontFamily;
+      return x.measureText(t).width;
+    };
+    while (f > 22 && w(f) > W) f -= 2;
+    e.style.fontSize = f + "px";
+    if (!skNameFit.r && document.fonts && document.fonts.ready) {
+      skNameFit.r = 1;
+      document.fonts.ready.then(() => { try { skNameFit(e); setTimeout(() => skNameFit(document.querySelector("#fxc .mqn") || e), 1500); } catch (x) {} });
+    }
+  } catch (x) {
+    fxcFit(e, 84, 24);
+  }
+}
 function fxcFit(el, mx, mn) {
   el.style.fontSize = mx + "px";
   let f2 = mx;
@@ -10036,7 +10056,7 @@ function fxcSync() {
     e.classList.remove("sk2");
     if (Lq === 8 && !ls) {
       /* المحراب المزخرف: سطر واحد بين سلسلتي القنديلين، ويصغر الخط تلقائياً للاسم الطويل */
-      fxcFit(e, 84, 24);
+      skNameFit(e);
     } else fxcFit(e, Lq === 6 ? ls ? 60 : 58 : Lq === 7 ? ls ? 66 : 64 : ls ? 86 : 70, 34);
   }
   const dy = tx($("dy"));
@@ -10563,7 +10583,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 746;
+var BUILD_N = 748;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
