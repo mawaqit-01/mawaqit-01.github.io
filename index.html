@@ -6,7 +6,12 @@
 setTimeout(function () {
   if (!window.__siteOK) document.documentElement.className = document.documentElement.className.replace(/\bio\b/g, "");
 }, 3000);</script>
-<script>var LANG = function () {
+<script>var _EN;
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperty(r, t, o) { return (t = _toPropertyKey(t)) in r ? Object.defineProperty(r, t, { value: o, enumerable: !0, configurable: !0, writable: !0 }) : r[t] = o, r; }
+function _toPropertyKey(r) { var o = _toPrimitive(r, "string"); return "symbol" == _typeof(o) ? o : o + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
+var LANG = function () {
   var l = '';
   try {
     l = localStorage.getItem('site_lang') || '';
@@ -25,7 +30,7 @@ try {
     localStorage.setItem('mwq', JSON.stringify(_m));
   }
 } catch (e) {}
-var EN = {
+var EN = (_EN = {
     "اعرف المزيد عن المزايا": "Learn more about the features",
     "إخفاء التفاصيل": "Hide details",
     "اعرف المزيد": "Learn more",
@@ -262,48 +267,8 @@ var EN = {
     "برنامج مستقل يعمل بملء الشاشة دون متصفح، ويفتح تلقائياً عند تشغيل الجهاز، ويمنع إطفاء الشاشة، ويتحدث تلقائياً، ويدير اتجاه الشاشة من الإعدادات.": "A standalone program that runs full-screen without a browser, opens automatically at power-on, keeps the screen on, updates itself, and rotates the screen from the settings.",
     "نحو 10 ميجابايت": "About 10 MB",
     "تحميل برنامج ويندوز": "Download the Windows program",
-    "لأجهزة Raspberry Pi 3 و 4 و 5": "For Raspberry Pi 3, 4 and 5",
-    "يعمل بملء الشاشة على نظام Raspberry Pi OS، ويفتح تلقائياً عند تشغيل الجهاز، ويمنع إطفاء الشاشة، ويتحدث تلقائياً. خيار اقتصادي لشاشات المساجد.": "Runs full-screen on Raspberry Pi OS, opens automatically at power-on, keeps the screen on and updates itself. A low-cost option for mosque screens.",
-    "نحو 4 ميجابايت": "About 4 MB",
-    "تحميل ملفات Raspberry Pi": "Download the Raspberry Pi files",
-    "برنامج ويندوز / Mini PC": "Windows program / Mini PC",
-    "برنامج مستقل لويندوز 10 و 11 يعرض منارة بملء الشاشة دون متصفح.": "A standalone program for Windows 10 and 11 that shows Manara full-screen without a browser.",
-    "حمّل البرنامج وشغّله": "Download and run the program",
-    "حمّل": "Download",
-    "من قسم التحميل وانقر عليه مرتين. إذا ظهرت رسالة حماية من ويندوز فاضغط": "from the Download section and double-click it. If a Windows protection message appears, click",
-    "يُثبَّت تلقائياً": "It installs itself",
-    "يثبّت البرنامج نفسه ويضيف اختصار": "The program installs itself and adds a",
-    "على سطح المكتب، ثم يفتح بملء الشاشة. إذا ظهرت رسالة": "shortcut to the desktop, then opens full-screen. If the message",
-    "يرجى توصيل الإنترنت لإكمال تنصيب البرنامج": "Please connect to the internet to finish installing",
-    "فوصّل الجهاز بالإنترنت فيكمل التنصيب وحده، ووافق بـ": "appears, connect the device to the internet and it finishes on its own; click",
-    "نعم": "Yes",
-    "إن طلب ويندوز ذلك.": "if Windows asks.",
-    "اضغط رمز الترس واكتب اسم المسجد واختر الموقع. للشاشة العمودية اختر من الإعدادات": "Press the gear icon, enter the mosque name and choose the location. For a portrait screen, choose in the settings",
-    "تدوير شاشة الجهاز كاملة": "Rotate the whole device screen",
-    "، فيبقى الاتجاه ثابتاً داخل البرنامج وخارجه.": ", and the orientation stays the same inside and outside the program.",
-    "يفتح البرنامج بعد كل تشغيل للجهاز، ولا تنطفئ الشاشة، ويتحدث تلقائياً من الموقع. للخروج حرّك الماوس واضغط": "The program opens every time the device starts, the screen stays on, and it updates itself from the site. To exit, move the mouse and click",
-    "في أعلى الشاشة، وللتشغيل يدوياً استخدم اختصار": "at the top of the screen; to start it manually, use the",
-    "للإزالة: أوقف تشغيل منارة من": "To remove it: disable Manara in",
-    "إدارة المهام": "Task Manager",
-    "تطبيقات بدء التشغيل": "Startup apps",
-    "، واحذف المجلد": ", and delete the folder",
-    "واختصار منارة من سطح المكتب.": "and the Manara desktop shortcut.",
-    "يعمل على أجهزة Raspberry Pi 3 و 4 و 5 بنظام Raspberry Pi OS الذي فيه سطح مكتب. يُفضّل Raspberry Pi 4، ويعمل Raspberry Pi 3 بوضع التوفير.": "Works on Raspberry Pi 3, 4 and 5 with Raspberry Pi OS (with desktop). Raspberry Pi 4 is recommended; Raspberry Pi 3 runs in power-saving mode.",
-    "جهّز النظام": "Prepare the system",
-    "ثبّت Raspberry Pi OS على كرت الذاكرة باستخدام برنامج": "Install Raspberry Pi OS on the memory card using",
-    "واختر النسخة التي فيها سطح مكتب، ثم شغّل الجهاز وأكمل الإعداد الأول واتصل بالإنترنت.": "and choose the version with a desktop; then start the device, finish the first setup and connect to the internet.",
-    "ثبّت منارة بأمر واحد": "Install Manara with one command",
-    "افتح": "Open",
-    "من قائمة الجهاز، واكتب الأمر التالي ثم اضغط": "from the menu, type the following command, then press",
-    "نسخ": "Copy",
-    "أو دون إنترنت": "Or without internet",
-    "من قسم التحميل إلى فلاشة وانسخه إلى الجهاز، ثم انقر عليه بزر الفأرة الأيمن واختر استخراج الملفات، وافتح": "from the Download section to a USB stick and copy it to the device; right-click it and extract it, then open",
-    "داخل المجلد واكتب": "inside the folder and type",
-    "تفتح منارة بملء الشاشة، فاضغط رمز الترس واكتب اسم المسجد واختر الموقع. للشاشة العمودية اختر من الإعدادات": "Manara opens full-screen; press the gear icon, enter the mosque name and choose the location. For a portrait screen, choose in the settings",
-    "تفتح منارة بعد كل تشغيل للجهاز، ولا تنطفئ الشاشة، وتتحدث تلقائياً من الموقع. للخروج حرّك الماوس واضغط": "Manara opens every time the device starts, the screen stays on, and it updates itself from the site. To exit, move the mouse and click",
-    "في أعلى الشاشة، وللتشغيل يدوياً استخدم أيقونة": "at the top of the screen; to start it manually, use the",
-    "لا يحتوي Raspberry Pi 3 و 4 على ساعة داخلية، فيُضبط الوقت من الإنترنت تلقائياً بعد كل تشغيل، وإلى أن يتصل الجهاز تعرض منارة وقتاً تقديرياً مع تنبيه. أما Raspberry Pi 5 ففيه منفذ لبطارية ساعة اختيارية تحفظ الوقت.": "Raspberry Pi 3 and 4 have no built-in clock, so the time is set from the internet after each start; until it connects, Manara shows an estimated time with a notice. Raspberry Pi 5 has a connector for an optional clock battery that keeps the time."
-  },
+    "تحميل نسخة ZIP": "Download as ZIP"
+  }, _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_EN, "\u062B\u0645", "then"), ". إذا غيّر المتصفح اسم الملف أو منع تحميله، حمّل نسخة ZIP وفك الضغط عنها ثم شغّل", ". If the browser renames or blocks the file, download the ZIP version, unzip it and run"), "لأجهزة Raspberry Pi 3 و 4 و 5", "For Raspberry Pi 3, 4 and 5"), "يعمل بملء الشاشة على نظام Raspberry Pi OS، ويفتح تلقائياً عند تشغيل الجهاز، ويمنع إطفاء الشاشة، ويتحدث تلقائياً. خيار اقتصادي لشاشات المساجد.", "Runs full-screen on Raspberry Pi OS, opens automatically at power-on, keeps the screen on and updates itself. A low-cost option for mosque screens."), "نحو 4 ميجابايت", "About 4 MB"), "تحميل ملفات Raspberry Pi", "Download the Raspberry Pi files"), "برنامج ويندوز / Mini PC", "Windows program / Mini PC"), "برنامج مستقل لويندوز 10 و 11 يعرض منارة بملء الشاشة دون متصفح.", "A standalone program for Windows 10 and 11 that shows Manara full-screen without a browser."), "حمّل البرنامج وشغّله", "Download and run the program"), "حمّل", "Download"), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_EN, "من قسم التحميل وانقر عليه مرتين. إذا ظهرت رسالة حماية من ويندوز فاضغط", "from the Download section and double-click it. If a Windows protection message appears, click"), "يُثبَّت تلقائياً", "It installs itself"), "يثبّت البرنامج نفسه ويضيف اختصار", "The program installs itself and adds a"), "على سطح المكتب، ثم يفتح بملء الشاشة. إذا ظهرت رسالة", "shortcut to the desktop, then opens full-screen. If the message"), "يرجى توصيل الإنترنت لإكمال تنصيب البرنامج", "Please connect to the internet to finish installing"), "فوصّل الجهاز بالإنترنت فيكمل التنصيب وحده، ووافق بـ", "appears, connect the device to the internet and it finishes on its own; click"), "نعم", "Yes"), "إن طلب ويندوز ذلك.", "if Windows asks."), "اضغط رمز الترس واكتب اسم المسجد واختر الموقع. للشاشة العمودية اختر من الإعدادات", "Press the gear icon, enter the mosque name and choose the location. For a portrait screen, choose in the settings"), "تدوير شاشة الجهاز كاملة", "Rotate the whole device screen"), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_EN, "، فيبقى الاتجاه ثابتاً داخل البرنامج وخارجه.", ", and the orientation stays the same inside and outside the program."), "يفتح البرنامج بعد كل تشغيل للجهاز، ولا تنطفئ الشاشة، ويتحدث تلقائياً من الموقع. للخروج حرّك الماوس واضغط", "The program opens every time the device starts, the screen stays on, and it updates itself from the site. To exit, move the mouse and click"), "في أعلى الشاشة، وللتشغيل يدوياً استخدم اختصار", "at the top of the screen; to start it manually, use the"), "للإزالة: أوقف تشغيل منارة من", "To remove it: disable Manara in"), "إدارة المهام", "Task Manager"), "تطبيقات بدء التشغيل", "Startup apps"), "، واحذف المجلد", ", and delete the folder"), "واختصار منارة من سطح المكتب.", "and the Manara desktop shortcut."), "يعمل على أجهزة Raspberry Pi 3 و 4 و 5 بنظام Raspberry Pi OS الذي فيه سطح مكتب. يُفضّل Raspberry Pi 4، ويعمل Raspberry Pi 3 بوضع التوفير.", "Works on Raspberry Pi 3, 4 and 5 with Raspberry Pi OS (with desktop). Raspberry Pi 4 is recommended; Raspberry Pi 3 runs in power-saving mode."), "جهّز النظام", "Prepare the system"), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_EN, "ثبّت Raspberry Pi OS على كرت الذاكرة باستخدام برنامج", "Install Raspberry Pi OS on the memory card using"), "واختر النسخة التي فيها سطح مكتب، ثم شغّل الجهاز وأكمل الإعداد الأول واتصل بالإنترنت.", "and choose the version with a desktop; then start the device, finish the first setup and connect to the internet."), "ثبّت منارة بأمر واحد", "Install Manara with one command"), "افتح", "Open"), "من قائمة الجهاز، واكتب الأمر التالي ثم اضغط", "from the menu, type the following command, then press"), "نسخ", "Copy"), "أو دون إنترنت", "Or without internet"), "من قسم التحميل إلى فلاشة وانسخه إلى الجهاز، ثم انقر عليه بزر الفأرة الأيمن واختر استخراج الملفات، وافتح", "from the Download section to a USB stick and copy it to the device; right-click it and extract it, then open"), "داخل المجلد واكتب", "inside the folder and type"), "تفتح منارة بملء الشاشة، فاضغط رمز الترس واكتب اسم المسجد واختر الموقع. للشاشة العمودية اختر من الإعدادات", "Manara opens full-screen; press the gear icon, enter the mosque name and choose the location. For a portrait screen, choose in the settings"), _defineProperty(_defineProperty(_defineProperty(_EN, "تفتح منارة بعد كل تشغيل للجهاز، ولا تنطفئ الشاشة، وتتحدث تلقائياً من الموقع. للخروج حرّك الماوس واضغط", "Manara opens every time the device starts, the screen stays on, and it updates itself from the site. To exit, move the mouse and click"), "في أعلى الشاشة، وللتشغيل يدوياً استخدم أيقونة", "at the top of the screen; to start it manually, use the"), "لا يحتوي Raspberry Pi 3 و 4 على ساعة داخلية، فيُضبط الوقت من الإنترنت تلقائياً بعد كل تشغيل، وإلى أن يتصل الجهاز تعرض منارة وقتاً تقديرياً مع تنبيه. أما Raspberry Pi 5 ففيه منفذ لبطارية ساعة اختيارية تحفظ الوقت.", "Raspberry Pi 3 and 4 have no built-in clock, so the time is set from the internet after each start; until it connects, Manara shows an estimated time with a notice. Raspberry Pi 5 has a connector for an optional clock battery that keeps the time.")),
   ENP = [],
   ARX = /[\u0600-\u06FF]/;
 function UT(a) {
@@ -451,7 +416,7 @@ function setLang(l) {
   "inLanguage": "ar",
   "description": "تطبيق مجاني لشاشة مواقيت الصلاة في المساجد على Android TV وأجهزة TV Box والمتصفح، ولهاتفك أيضاً: الأذان والإقامة، العد التنازلي، التاريخ الهجري، الأذكار واتجاه القبلة.",
   "downloadUrl": "https://manara1.net/downloads/manara.apk",
-  "softwareVersion": "2.0.5",
+  "softwareVersion": "2.0.6",
   "screenshot": "https://manara1.net/assets/screen-landscape.webp",
   "image": "https://manara1.net/assets/og-image.png",
   "url": "https://manara1.net/",
@@ -773,10 +738,10 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
      إعدادات الموقع — عدّل القيم هنا فقط
      ===================================================================== -->
 <script>var SITE = {
-  version: "2.0.5",
+  version: "2.0.6",
   updated: "ديسمبر 2026",
   apkSize: "5 ميجابايت",
-  apkUrl: "downloads/manara.apk?v=755",
+  apkUrl: "downloads/manara.apk?v=787",
   whatsapp: "96897172836",
   phone: "96897172836",
   name: "",
@@ -904,7 +869,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
         </div>
         <p>ثبّته على جهاز TV Box متصل بشاشة المسجد فيعمل بملء الشاشة ويفتح تلقائياً عند تشغيل الجهاز، أو على هاتفك ليعمل بوضع الهاتف. يتعرّف التطبيق على نوع الجهاز ويختار الوضع المناسب، ويمكنك التبديل بين الوضعين من الإعدادات.</p>
         <ul class="meta">
-          <li>الإصدار: <b data-site="version">2.0.5</b></li>
+          <li>الإصدار: <b data-site="version">2.0.6</b></li>
           <li data-hide-empty="apkSize">الحجم: <b data-site="apkSize"></b></li>
           <li>الصيغة: <b>APK</b></li>
           <li>آخر تحديث: <b data-site="updated"></b></li>
@@ -914,7 +879,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.8v18.4c0 .5.5.8.9.6L20.6 12.6c.5-.3.5-.9 0-1.2L4.9 2.2c-.4-.2-.9.1-.9.6z"/></svg>
             تحميل من Google Play
           </a>
-          <a class="btn btn-line" id="apkLink" href="downloads/manara.apk?v=755" download="manara.apk">
+          <a class="btn btn-line" id="apkLink" href="downloads/manara.apk?v=787" download="manara.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             تحميل التطبيق (APK)
           </a>
@@ -929,7 +894,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
         </div>
         <p>ملف واحد يعمل على الكمبيوتر أو الشاشة الذكية أو أي جهاز فيه متصفح، دون تثبيت.</p>
         <ul class="meta">
-          <li>الإصدار: <b data-site="version">2.0.5</b></li>
+          <li>الإصدار: <b data-site="version">2.0.6</b></li>
           <li>الحجم: <b>أقل من 5 ميجابايت</b></li>
           <li>الصيغة: <b>HTML</b></li>
           <li>يعمل على: <b>Chrome و Edge وغيرهما</b></li>
@@ -949,16 +914,17 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
         </div>
         <p>برنامج مستقل يعمل بملء الشاشة دون متصفح، ويفتح تلقائياً عند تشغيل الجهاز، ويمنع إطفاء الشاشة، ويتحدث تلقائياً، ويدير اتجاه الشاشة من الإعدادات.</p>
         <ul class="meta">
-          <li>الإصدار: <b data-site="version">2.0.5</b></li>
+          <li>الإصدار: <b data-site="version">2.0.6</b></li>
           <li>الحجم: <b>نحو 10 ميجابايت</b></li>
           <li>الصيغة: <b>EXE</b></li>
           <li>يعمل على: <b>ويندوز 10 و 11</b></li>
         </ul>
         <div class="btns">
-          <a class="btn btn-gold" rel="nofollow" href="downloads/Manara-Windows.exe?v=755" download>
+          <a class="btn btn-gold" rel="nofollow" href="downloads/Manara-Windows.exe?v=787" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             تحميل برنامج ويندوز
           </a>
+          <a class="btn btn-line" rel="nofollow" href="downloads/Manara-Windows.zip?v=787" download>تحميل نسخة ZIP</a>
           <a class="btn btn-line" href="#install" data-tab="pc">طريقة التثبيت</a>
         </div>
       </article>
@@ -969,13 +935,13 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
         </div>
         <p>يعمل بملء الشاشة على نظام Raspberry Pi OS، ويفتح تلقائياً عند تشغيل الجهاز، ويمنع إطفاء الشاشة، ويتحدث تلقائياً. خيار اقتصادي لشاشات المساجد.</p>
         <ul class="meta">
-          <li>الإصدار: <b data-site="version">2.0.5</b></li>
+          <li>الإصدار: <b data-site="version">2.0.6</b></li>
           <li>الحجم: <b>نحو 4 ميجابايت</b></li>
           <li>الصيغة: <b>TAR.GZ</b></li>
           <li>يعمل على: <b>Raspberry Pi OS</b></li>
         </ul>
         <div class="btns">
-          <a class="btn btn-gold" rel="nofollow" href="downloads/manara-pi.tar.gz?v=755" download>
+          <a class="btn btn-gold" rel="nofollow" href="downloads/manara-pi.tar.gz?v=787" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             تحميل ملفات Raspberry Pi
           </a>
@@ -1048,7 +1014,7 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
     <div class="panel" id="panel-pc" role="tabpanel" aria-labelledby="tab-pc" hidden>
       <p class="sub-p">برنامج مستقل لويندوز 10 و 11 يعرض منارة بملء الشاشة دون متصفح.</p>
       <ol class="steps">
-        <li><div><h3>حمّل البرنامج وشغّله</h3><p>حمّل <code>Manara-Windows.exe</code> من قسم التحميل وانقر عليه مرتين. إذا ظهرت رسالة حماية من ويندوز فاضغط <code>مزيد من المعلومات</code> ثم <code>التشغيل على أي حال</code>.</p></div></li>
+        <li><div><h3>حمّل البرنامج وشغّله</h3><p>حمّل <code>Manara-Windows.exe</code> من قسم التحميل وانقر عليه مرتين. إذا ظهرت رسالة حماية من ويندوز فاضغط <code>مزيد من المعلومات</code> ثم <code>التشغيل على أي حال</code>. إذا غيّر المتصفح اسم الملف أو منع تحميله، حمّل نسخة ZIP وفك الضغط عنها ثم شغّل <code>Manara-Windows.exe</code>.</p></div></li>
         <li><div><h3>يُثبَّت تلقائياً</h3><p>يثبّت البرنامج نفسه ويضيف اختصار <code>Manara</code> على سطح المكتب، ثم يفتح بملء الشاشة. إذا ظهرت رسالة <code>يرجى توصيل الإنترنت لإكمال تنصيب البرنامج</code> فوصّل الجهاز بالإنترنت فيكمل التنصيب وحده، ووافق بـ <code>نعم</code> إن طلب ويندوز ذلك.</p></div></li>
         <li><div><h3>اضبط إعدادات مسجدك</h3><p>اضغط رمز الترس واكتب اسم المسجد واختر الموقع. للشاشة العمودية اختر من الإعدادات <code>تدوير شاشة الجهاز كاملة</code>، فيبقى الاتجاه ثابتاً داخل البرنامج وخارجه.</p></div></li>
         <li><div><h3>يعمل تلقائياً</h3><p>يفتح البرنامج بعد كل تشغيل للجهاز، ولا تنطفئ الشاشة، ويتحدث تلقائياً من الموقع. للخروج حرّك الماوس واضغط <code>✕</code> في أعلى الشاشة، وللتشغيل يدوياً استخدم اختصار <code>Manara</code>.</p></div></li>
