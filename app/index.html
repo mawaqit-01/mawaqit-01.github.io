@@ -443,8 +443,8 @@ html.fxbq #fxc .ft,html.fxbq #fxc.o-p .cd{display:none}
 #fxc .bqg s,#fxc .bqg u{position:relative;z-index:1;text-decoration:none;white-space:nowrap;line-height:1.1}
 #fxc .bqg s{font-weight:800;color:var(--nm)}#fxc .bqg u{font-family:var(--fn);font-weight:900}
 #fxc .bqg .nx s,#fxc .bqg .nx u{color:var(--ac)}
-#fxc.o-l .bqg s{font-size:52px}#fxc.o-l .bqg u{font-size:52px}#fxc.o-l .bqg>div{gap:0}
-#fxc.o-p .bqg s{font-size:52px}#fxc.o-p .bqg u{font-size:56px}
+#fxc.o-l .bqg s{font-size:60px}#fxc.o-l .bqg u{font-size:68px}#fxc.o-l .bqg>div{gap:0}
+#fxc.o-p .bqg s{font-size:64px}#fxc.o-p .bqg u{font-size:76px}
 #fxc.nob .bq svg.sh{display:none}
 
 /* العد الكبير: مربعات بتصميم عادي */
@@ -10365,7 +10365,8 @@ function skDraw(c, cw, ch, ls) {
   } catch (e) {
   }
   const need = Math.ceil((tw + 70) * (T.w / (ls ? 1920 : 1080)) / 20) * 20 + 140;
-  const tsb = document.documentElement.classList.contains("tsbon");
+  /* المسبحة أو العد الكبير للإقامة (يحل محل الجدول): تُخفى إطارات صفوف الصلوات المرسومة في الخلفية */
+  const tsb = document.documentElement.classList.contains("tsbon") || document.documentElement.classList.contains("fxbq");
   const key = [cw, ch, o, P.k, need, !ls && document.documentElement.classList.contains("tknt") ? 1 : 0, tsb ? 1 : 0].join("|");
   let e = document.getElementById("skbg");
   if (e && e.parentNode !== c) {
@@ -10663,7 +10664,7 @@ function fxcSync() {
     }
     const dv = (r) => [...r.children].filter((x) => x.tagName === "DIV").map((x) => x.textContent.trim()), g = [...tb.querySelectorAll(".r:not(.h)")].map((r) => {
       const d2 = dv(r);
-      return '<div class="' + (r.classList.contains("nx") ? "nx" : "") + '"><s>' + (d2[1] || "") + "</s><u>" + (d2[0] || "") + "</u>" + (d2[2] ? "<u>" + d2[2] + "</u>" : "") + "</div>";
+      return '<div class="' + (r.classList.contains("nx") ? "nx" : "") + '"><s>' + (d2[1] || "") + "</s><u>" + (d2[0] || "") + "</u></div>";
     }).join("");
     if (K.bg !== g) {
       K.bg = g;
@@ -11066,7 +11067,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 813;
+var BUILD_N = 816;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -19680,7 +19681,7 @@ setInterval(() => {
 function fxcMove() {
   const f = document.getElementById("fxc");
   if (!f) return;
-  const q = (x) => f.querySelector(":scope>" + x), all = [".mqn", ".blk", ".cd", ".ft", ".tk", ".arw"].map(q).concat([...f.querySelectorAll(":scope>.blk>*,:scope>.pg>*")]).filter(Boolean);
+  const q = (x) => f.querySelector(":scope>" + x), all = [".mqn", ".blk", ".cd", ".ft", ".tk", ".arw", ".bq"].map(q).concat([...f.querySelectorAll(":scope>.blk>*,:scope>.pg>*")]).filter(Boolean);
   all.forEach((e) => {
     if (e.dataset.mv) {
       e.style.transform = "";
@@ -19722,7 +19723,7 @@ function fxcMove() {
       return t < b ? { top: t, bottom: b } : R(e);
     };
     /* في بعض التخطيطات (مثل «الشريط الجانبي» العرضي) الساعة والتاريخ داخل .pg وليست في .blk */
-    const S2 = [q(".blk"), cd, ft, ...f.querySelectorAll(":scope>.pg>*")].filter((e) => vis(e) && (R(e).top >= r.bottom - 4 || R(e).top + R(e).height / 2 > r.bottom) && Math.min(R(e).right, r.right) - Math.max(R(e).left, r.left) > r.width * 0.3);
+    const S2 = [q(".blk"), cd, ft, q(".bq"), ...f.querySelectorAll(":scope>.pg>*")].filter((e) => vis(e) && (R(e).top >= r.bottom - 4 || R(e).top + R(e).height / 2 > r.bottom) && Math.min(R(e).right, r.right) - Math.max(R(e).left, r.left) > r.width * 0.3);
     if (S2.length) {
       /* الإطار ثابت: يصعد المحتوى (اليوم مكان الاسم) وينزل الاسم أسفله، والفراغ يوزَّع بالتساوي */
       const top = Math.min(...S2.map((e) => bx(e).top + (sh.get(e) || 0))), bot = Math.max(...S2.map((e) => bx(e).bottom + (sh.get(e) || 0)));
