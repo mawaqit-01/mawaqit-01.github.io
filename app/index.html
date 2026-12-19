@@ -223,7 +223,7 @@ try {
 .mshbar button:focus,.mshnv button:focus,.mshls button:focus,.mshtb button:focus,.mshgo button:focus{outline:3px solid var(--mshac);outline-offset:2px}
 .mshpg{direction:rtl;flex:1;min-height:0;width:100%;overflow:hidden;display:flex;justify-content:center;align-items:stretch;gap:1vmin;padding:0 .4vmin;box-sizing:border-box;perspective:1800px}
 .mshp{position:relative;flex:1;max-width:100%;background:var(--mshpb);border:2px solid var(--mshfr);box-shadow:inset 0 0 0 5px var(--mshpb),inset 0 0 0 6.5px var(--mshfr);border-radius:1vmin;padding:1.6vmin 1.8vmin;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.mshpg.sp2 .mshp{max-width:50%}
+.mshpg.sp2 .mshp{max-width:50%}.mshpg.lsc{overflow-x:hidden;overflow-y:auto;display:block;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.mshpg.lsc .mshp{width:88%;flex:none;margin:0 auto}
 .mshtx{font-family:MshHafs,'M Hafs',var(--ft);font-size:4.6vmin;line-height:2.05;text-align:justify;text-align-last:center;direction:rtl;word-spacing:.05em;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
 .mshay{border-radius:.6vmin;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -11067,7 +11067,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 816;
+var BUILD_N = 819;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -20916,8 +20916,19 @@ function openMushaf(pg) {
     mshView(MSH.st.p || 1);
   });
 }
+/* الهاتف أفقياً: صفحة واحدة بخط أكبر حسب عرض الشاشة، ويُمرَّر للأسفل لبقية الصفحة. التلفاز: صفحتان متقابلتان */
+function mshPh() {
+  try {
+    return isPh();
+  } catch (e) {
+    return false;
+  }
+}
 function mshSpread() {
-  return innerWidth > innerHeight * 1.15;
+  return innerWidth > innerHeight * 1.15 && !mshPh();
+}
+function mshLsc() {
+  return innerWidth > innerHeight * 1.15 && mshPh();
 }
 function mshView(p, hl) {
   const d = MSH.d;
@@ -21043,6 +21054,13 @@ function mshView(p, hl) {
   }
   g.classList.toggle("sp2", pages.length == 2);
   g.innerHTML = pages.map((q) => mshPage(q)).join("");
+  const lsc = mshLsc();
+  g.classList.toggle("lsc", lsc);
+  if (lsc) {
+    const ph = Math.round(g.clientWidth * 0.88 * 1.52);
+    g.querySelectorAll(".mshp").forEach((x) => x.style.height = ph + "px");
+  }
+  g.scrollTop = 0;
   mshFit(g);
   try {
     if (document.fonts && document.fonts.status != "loaded") document.fonts.ready.then(() => {
