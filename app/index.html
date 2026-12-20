@@ -615,7 +615,7 @@ html[dir=ltr].fxiqL.fxiq #fxc .cd.iq .fbar{left:44px!important;right:34px!import
 #dzo .dzt{margin:0 0 .6em;text-align:center;font-size:1.25em;color:var(--ac)}
 #dzo .dzad p{margin:0 0 .7em;line-height:1.9}
 #dzo .dzad p b{color:var(--ac)}
-#dzo .dzng{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}
+#dzo .dzng{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}#dzo .dzng span.dznl{grid-column:1/-1}
 #dzo .dzng span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:2.6em;padding:.3em;border-radius:.6em;background:var(--cma9);background:color-mix(in srgb,var(--ac) 9%,transparent);border:1px solid var(--cma30);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);font-family:"Amiri",serif;font-size:1.02em;font-weight:700}
 #dzo .dzne{margin:1em 0 0;text-align:center;font-family:"Amiri",serif;font-size:1.2em;font-weight:700;color:var(--ac)}
 #dzo .dzend{text-align:center;opacity:.6;font-family:"Amiri",serif}
@@ -10689,7 +10689,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 847;
+var BUILD_N = 848;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -19032,9 +19032,14 @@ function dzAdab() {
 function dzNames() {
   const o = dzO();
   o.innerHTML = "";
-  dzHead(o, "أسماء الله الحسنى", dzHome);
+  const h = dzHead(o, "أسماء الله الحسنى", dzHome), sh = dzEl("button", "dzshh", "⤴");
+  sh.type = "button";
+  sh.title = "مشاركة";
+  sh.onclick = dzNamesShare;
+  h.appendChild(sh);
   const w = dzEl("div", "dzw"), c = dzEl("div", "dzc dznm"), g = dzEl("div", "dzng");
-  DZ_NAMES.forEach((n) => g.appendChild(dzEl("span", "", n)));
+  /* آخر اسم («يا أرحم الراحمين») بعرض السطر كاملاً حين يبقى وحده في السطر */
+  DZ_NAMES.forEach((n, i) => g.appendChild(dzEl("span", i == DZ_NAMES.length - 1 && DZ_NAMES.length % 3 == 1 ? "dznl" : "", n)));
   c.appendChild(g);
   c.appendChild(dzEl("p", "dzne", DZ_NAMES_END));
   w.appendChild(c);
@@ -19070,6 +19075,76 @@ function appChoose(msg, opts) {
     ev.stopPropagation();
     if (ev.target === o) close();
   };
+}
+/* مشاركة أسماء الله الحسنى: كنص أو كصورة بشبكة ثلاثية مثل الصفحة */
+function dzNamesShare() {
+  const ttl = "أسماء الله الحسنى";
+  const txt = () => ttl + "\n\n" + DZ_NAMES.join("\n") + "\n\n" + DZ_NAMES_END + "\n\nتطبيق منارة\nmanara1.net";
+  appChoose("مشاركة «" + ttl + "»", [["📝 كنص", () => dzShareTxt(txt())], ["🖼 كصورة", dzNamesImg]]);
+}
+function dzNamesImg() {
+  const cs = getComputedStyle(document.documentElement), v = (k, d) => (cs.getPropertyValue(k) || "").trim() || d;
+  const bg = v("--bg", "#f3ecdc"), fg = v("--fg", "#222"), ac = v("--ac", "#8a6a1f"), sb = v("--sb", "#666");
+  const ff = "Amiri, serif", W = 1080, PAD = 80, COLS = 3, GAP = 14, CH = 78, TOP = 210, N = DZ_NAMES.length;
+  const cw = (W - PAD * 2 - GAP * (COLS - 1)) / COLS, rows = Math.ceil(N / COLS), last = N % COLS == 1;
+  const gh = rows * CH + (rows - 1) * GAP, H = TOP + gh + 260;
+  const c = document.createElement("canvas"), x = c.getContext("2d");
+  c.width = W;
+  c.height = H;
+  x.fillStyle = bg;
+  x.fillRect(0, 0, W, H);
+  x.strokeStyle = ac;
+  x.lineWidth = 6;
+  x.strokeRect(28, 28, W - 56, H - 56);
+  x.lineWidth = 2;
+  x.strokeRect(44, 44, W - 88, H - 88);
+  x.textAlign = "center";
+  x.textBaseline = "middle";
+  x.direction = "rtl";
+  x.fillStyle = ac;
+  x.font = "800 56px " + ff;
+  x.fillText("أسماء الله الحسنى", W / 2, 130);
+  const rr = (x0, y0, w, h, r) => {
+    x.beginPath();
+    x.moveTo(x0 + r, y0);
+    x.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
+    x.arcTo(x0 + w, y0 + h, x0, y0 + h, r);
+    x.arcTo(x0, y0 + h, x0, y0, r);
+    x.arcTo(x0, y0, x0 + w, y0, r);
+    x.closePath();
+  };
+  DZ_NAMES.forEach((n, i) => {
+    const r = Math.floor(i / COLS), col = i % COLS, full = last && i == N - 1;
+    const w = full ? W - PAD * 2 : cw, x0 = full ? PAD : W - PAD - (col + 1) * cw - col * GAP, y0 = TOP + r * (CH + GAP);
+    rr(x0, y0, w, CH, 14);
+    x.globalAlpha = 0.1;
+    x.fillStyle = ac;
+    x.fill();
+    x.globalAlpha = 0.45;
+    x.strokeStyle = ac;
+    x.lineWidth = 2;
+    x.stroke();
+    x.globalAlpha = 1;
+    x.fillStyle = fg;
+    let fs = 36;
+    x.font = "700 " + fs + "px " + ff;
+    while (x.measureText(n).width > w - 16 && fs > 20) x.font = "700 " + (fs -= 2) + "px " + ff;
+    x.fillText(n, x0 + w / 2, y0 + CH / 2 + 3);
+  });
+  let y = TOP + gh + 70;
+  x.fillStyle = fg;
+  let fs = 38;
+  x.font = "700 " + fs + "px " + ff;
+  while (x.measureText(DZ_NAMES_END).width > W - PAD * 2 && fs > 22) x.font = "700 " + (fs -= 2) + "px " + ff;
+  x.fillText(DZ_NAMES_END, W / 2, y);
+  x.fillStyle = ac;
+  x.font = "800 38px " + ff;
+  x.fillText("تطبيق منارة", W / 2, H - 110);
+  x.fillStyle = sb;
+  x.font = "700 30px " + ff;
+  x.direction = "ltr";
+  x.fillText("manara1.net", W / 2, H - 66);
+  shareCanvas(c, "manara-asmaa.png", "أسماء الله الحسنى");
 }
 function dzShareTxt(t) {
   try {
