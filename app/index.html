@@ -1298,6 +1298,7 @@ html.gldh.gldh.skl.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.s
 html.gldh.gldh:not(.skl).skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd.iq.o1.o2>b{font-size:164px!important}
 html.gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd.iq .fbar{position:absolute!important;left:10%!important;right:10%!important;top:auto!important;bottom:-22px!important;height:20px!important;border-radius:10px!important;background:color-mix(in srgb,var(--gla) 22%,transparent)!important;overflow:hidden!important;display:block}
 html.gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd.iq .fbar>i{display:block!important;height:100%!important;width:100%!important;border-radius:10px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--gla) 70%,#fff),var(--gla))!important;transform-origin:50% 50%!important}
+/* أجهزة WebView القديمة (قبل Chrome 111) لا تدعم color-mix فيختفي الخط التنازلي: ألوان بديلة */@supports not (color:color-mix(in srgb,red 50%,blue)){html.gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd.iq .fbar{background:rgba(255,255,255,.16)!important}html.gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd.iq .fbar>i{background:var(--gla)!important}}
 html.gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd:not(.o1)>b{margin-top:18px!important}
 html.gldh.gldh:not(.skl).skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd.iq .fbar{bottom:-14px!important}
 html.gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd,html.gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd.iq{overflow:visible!important}
@@ -11075,7 +11076,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 885;
+var BUILD_N = 886;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
