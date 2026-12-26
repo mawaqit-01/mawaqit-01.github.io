@@ -4300,7 +4300,10 @@ function oriCode(d) {
 }
 function setOri(m) {
   if (window.RCP) {
+    if (m === (S.orient || "")) return;
     S.orient = m;
+    /* شاشة المسجد تعيد التحميل لتطبيق الاتجاه: مهلة قبل اعتبار الاتصال مفقوداً */
+    RC.grc = Date.now() + 45e3;
     save();
     try {
       toast("تم تغيير اتجاه شاشة المسجد");
@@ -11329,7 +11332,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 936;
+var BUILD_N = 937;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -13369,8 +13372,16 @@ function rcApply(str, t) {
     }
     save();
     if ((S.lang || "") !== oL || !window.RCP && (S.orient || "") !== oO) {
+      const oN = S.orient || "";
       setTimeout(() => {
         try {
+          /* الشاشة المدوَّرة تعمل داخل إطار: الاتجاه الجديد تطبقه الصفحة الأم، لا الإطار وحده */
+          if (window.name === "mwqchild") {
+            if (oN !== oO) {
+              window.parent.postMessage({ mwqOri: oN }, "*");
+              return;
+            }
+          } else if (!window.RCP) window.name = "mwqo:" + oN;
           location.reload();
         } catch (e) {
         }
@@ -14707,7 +14718,7 @@ function rcPhone() {
     }
   });
   setInterval(() => {
-    if (RC.gone || RC.ending || RC.left || RC.oldBox || document.hidden || RC.stage !== "ok") return;
+    if (RC.gone || RC.ending || RC.left || RC.oldBox || document.hidden || RC.stage !== "ok" || rcNet() && Date.now() < (RC.grc || 0)) return;
     const stale = Date.now() - Math.max(RC.bsAt || 0, RC.okAt || 0) > ((RC.bsN || 0) > 1 ? 16e3 : 35e3), off = !rcNet() || RC.ok === 0 && RC.errAt && Date.now() - RC.errAt > 3e3;
     if (stale || off) rcLost();
   }, 2e3);
