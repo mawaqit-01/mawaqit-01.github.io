@@ -38,8 +38,19 @@
       return Math.round((Date.UTC(o.year, o.month - 1, o.day, o.hour % 24, o.minute) - u) / 6e4);
     } catch (e) { return M.so; }
   }
+  function omd(y, m, d) {
+    var R = Math.PI / 180, D = Date.UTC(y, m - 1, d) / 864e5 - 10957.5, g = 357.528 + 0.9856003 * D, q = (280.461 + 0.9856474 * D) % 360, L = q + 1.915 * Math.sin(g * R) + 0.02 * Math.sin(2 * g * R), e = 23.439 - 4e-7 * D;
+    var ra = (Math.atan2(Math.cos(e * R) * Math.sin(L * R), Math.cos(L * R)) / R / 15 + 24) % 24, dc = Math.asin(Math.sin(e * R) * Math.sin(L * R)), eq = ((q / 15 - ra + 12) % 24 + 24) % 24 - 12, n = 16 - (M.om[1] - 0.00357) / 15 - eq, la = M.om[0] * R;
+    function H(x) { return Math.acos((x - Math.sin(dc) * Math.sin(la)) / (Math.cos(dc) * Math.cos(la))) / R / 15; }
+    var f = H(Math.sin(-18 * R)), s = H(Math.sin(-5 / 6 * R)), a = H(Math.sin(Math.atan(1 / (1 + Math.tan(Math.abs(la - dc)))))), h = [n - f, n - s, n, n + a, n + s, n + f], o = [], i;
+    for (i = 0; i < 6; i++) o.push(Math.floor(h[i] * 60 + (i > 1 && i < 5 ? 5.5 : 0.5)));
+    var x = (M.ox && M.ox[y] || "").split(" "), k = ("0" + m).slice(-2) + ("0" + d).slice(-2);
+    for (i = 0; i < x.length; i++) if (x[i] && x[i].slice(0, 4) === k) o[+x[i].charAt(4)] += x[i].charAt(5) === "+" ? 1 : -1;
+    return o;
+  }
   function day(y, m, d) {
     var dt = new Date(Date.UTC(y, m - 1, d)); y = dt.getUTCFullYear(); m = dt.getUTCMonth() + 1; d = dt.getUTCDate();
+    if (M.om) return omd(y, m, d);
     var i = Math.round((Date.UTC(2024, m - 1, d) - Date.UTC(2024, 0, 1)) / 864e5), ds = offAt(y, m, d) - M.so, r = [];
     for (var j = 0; j < 6; j++) r.push(parseInt(M.t.substr((i * 6 + j) * 3, 3), 36) + ds);
     return r;
