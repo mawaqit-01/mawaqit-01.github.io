@@ -1608,7 +1608,7 @@ if (window.__ROT && window.name !== "mwqchild") {
     b.insertBefore(fr, b.firstChild);
     fr.srcdoc = src;
     /* التطبيق المدوَّر يعمل داخل إطار داخلي، والنظام يرسل ردوده (الاتصال المحلي بالهاتف، الموقع، زر الرجوع، الصور...) إلى الصفحة الخارجية، فنحوّلها إلى الإطار الداخلي */
-    ["__lr", "__back", "__gph", "__gy", "__hd", "__ms", "__rcLink", "__wl", "__gp", "__gpn", "__gErr", "__phn", "__rcLA"].forEach(function(n) {
+    ["__kd", "__vkOk", "__trim", "__lr", "__back", "__gph", "__gy", "__hd", "__ms", "__rcLink", "__wl", "__gp", "__gpn", "__gErr", "__phn", "__rcLA"].forEach(function(n) {
       window[n] = function() {
         try {
           var w = fr.contentWindow;
@@ -11319,7 +11319,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 933;
+var BUILD_N = 934;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -23151,6 +23151,7 @@ function mwzStart() {
       best.focus();
       try {
         best.scrollIntoView({ block: "nearest" });
+        mark(best);
       } catch (e) {
       }
     }
@@ -23176,6 +23177,72 @@ function mwzStart() {
   document.addEventListener("focusout", (e) => {
     if (e.target === ED) endEdit();
   }, true);
+  /* حفظ مكان المؤشر داخل الإعدادات: بعض الصناديق (ريموت بلوتوث) تُفقد الصفحةَ التركيز أو تنقله إلى الشاشة الرئيسية، فيُعاد إلى مكانه */
+  const stOn = () => {
+    const st = document.getElementById("st");
+    return isTV() && st && st.classList.contains("on") && !document.querySelector("#selp,#tpk,#lgMn,#upPr,#mwz,#vkb.on,.phov.on") ? st : null;
+  };
+  let LF = null, LR = null, LK = 0;
+  const mark = (e) => {
+    LF = e;
+    const q = e.getBoundingClientRect();
+    if (q.width) LR = { x: q.left + q.width / 2, y: q.top + q.height / 2 };
+  };
+  document.addEventListener("focusin", (e) => {
+    const st = document.getElementById("st"), t = e.target;
+    if (!st || !st.classList.contains("on") || !t.closest) return;
+    if (t !== st && st.contains(t)) mark(t);
+    else if (t.closest("#fxc,#app,#gear,#fs,#clk,#hj") && stOn()) setTimeout(back, 0);
+  }, true);
+  /* العنصر السابق نفسه إن بقي، وإلا أقرب عنصر إلى مكانه (الصفحة أُعيد بناؤها) */
+  function back() {
+    const st = stOn(), a = document.activeElement;
+    if (!st || a && a !== document.body && a !== st && st.contains(a)) return null;
+    let b = LF && LF.isConnected && st.contains(LF) && LF.offsetParent !== null && !LF.disabled ? LF : null;
+    if (!b) {
+      const L = foc().filter((x) => st.contains(x) && x.getBoundingClientRect().width > 0), y = LR ? LR.y : 0, x0 = LR ? LR.x : innerWidth / 2;
+      let bs = 1e9;
+      L.forEach((x) => {
+        const q = x.getBoundingClientRect(), d = Math.abs(q.top + q.height / 2 - y) + Math.abs(q.left + q.width / 2 - x0) * 0.1;
+        if (d < bs) {
+          bs = d;
+          b = x;
+        }
+      });
+    }
+    if (b) b.focus();
+    return b;
+  }
+  const AR = { ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r" }, AC = { 38: "u", 40: "d", 37: "l", 39: "r" };
+  window.addEventListener("keydown", (e) => {
+    const d = AR[e.key] || AC[e.keyCode];
+    if (!d) return;
+    LK = Date.now();
+    const st = stOn(), t = document.activeElement;
+    if (!st || t && t !== document.body && t !== st && st.contains(t) || t && t.closest && t.closest(".rcdlg,#shado,#rccdo,#rcnmo,#vmo")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const b = back();
+    if (b) step(b, d);
+  }, true);
+  /* نداء من أندرويد مع كل سهم: إن لم يصل الضغط إلى الصفحة خلال لحظة يُنفَّذ من هنا */
+  let KP = 0;
+  window.__kd = (c) => {
+    const t0 = Date.now();
+    KP = t0;
+    setTimeout(() => {
+      if (KP !== t0 || t0 - LK < 500 || LK > t0 || document.hidden) return;
+      const n = { 19: "ArrowUp", 20: "ArrowDown", 21: "ArrowLeft", 22: "ArrowRight" }[c], k = { 19: 38, 20: 40, 21: 37, 22: 39 }[c];
+      if (!n) return;
+      const ev = new KeyboardEvent("keydown", { key: n, code: n, bubbles: true, cancelable: true });
+      try {
+        Object.defineProperty(ev, "keyCode", { value: k });
+      } catch (x) {
+      }
+      (document.activeElement || document.body).dispatchEvent(ev);
+      LK = 0;
+    }, 160);
+  };
   document.addEventListener("pointerdown", (e) => {
     const t = e.target;
     if (!isTV() || !isTxt(t) || t.disabled) return;
@@ -23949,7 +24016,7 @@ function mwzStart() {
   }catch(e){}}).observe(S0,{attributes:true,attributeFilter:["class"],childList:true});}catch(e){}
 })();
 </script>
-<style id=rgtc>#rgt{position:fixed;transform:translateX(-50%);z-index:6;color:var(--sb);font-family:var(--fn,inherit);font-weight:800;text-align:center;pointer-events:none;box-sizing:border-box}
+<style id=rgtc>/* الشاشة الرئيسية تحت الإعدادات لا تستقبل مؤشر الريموت */body.ston #fxc,body.ston #fxc *{visibility:hidden!important}#rgt{position:fixed;transform:translateX(-50%);z-index:6;color:var(--sb);font-family:var(--fn,inherit);font-weight:800;text-align:center;pointer-events:none;box-sizing:border-box}
 html.gldh #rgt{color:var(--gla)}
 body.ovon #rgt,body.ston #rgt,html.iqb #rgt,html.phm #rgt,html.fxiq:not(.skmh) #rgt{display:none!important}</style><style id=qrbig>html.tkfx.tkfx.tkfx.tkfx body #mqr#mqr{transform-origin:0 0!important;transform:translate(var(--tqx,0),var(--tqy,0)) scale(var(--tqs,1))!important;z-index:6!important}html.tkfx.tkfx.tkfx.tkfx body #rgn#rgn.rgbx{transform-origin:0 0!important;transform:translate(var(--tgx,0),var(--tgy,0)) scale(var(--tgs,1))!important;z-index:6!important}
 /* مربع الباركود بخط واحد (الخارجي) ليكبر، ومربع المدينة بخطين رفيعين */
