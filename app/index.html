@@ -1679,7 +1679,7 @@ if (window.__ROT && window.name !== "mwqchild") {
   throw new Error("hosted");
 }
 const P = ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"], R = Math.PI / 180;
-const TH = [["#0b2a24", "#12403a", "#f5ecd2", "#e0b64a", "#9fc5b8", "#8fe0c8"], ["#101a33", "#1a2a52", "#eef2ff", "#f2c14e", "#9fb4e8", "#8fd0ff"], ["#1c1410", "#33261c", "#f6ead8", "#d9a066", "#c4ab8f", "#f0b4a0"], ["#0f1a17", "#1c2e29", "#ffffff", "#3ddc97", "#9fbfb3", "#ffcf5a"], ["#1a1030", "#2a1d4d", "#f1ebff", "#f0b95b", "#b5a6e0", "#8fe0c8"], ["#06323c", "#0b4856", "#e8f6f8", "#f0c05a", "#8cc7d0", "#ff9f80"], ["#2a0f1a", "#44202d", "#f6e8ec", "#e3b04b", "#c49aa6", "#8fd0c0"], ["#32524c", "#1d3530", "#fffaea", "#ffd86e", "#f3ead2", "#ffc9a8", "#9fe3ff"], ["#384e67", "#203246", "#fffaea", "#ffd76e", "#f3ead2", "#b8f0e0", "#ffc29e"], ["#484f2b", "#2e3319", "#fffaea", "#ffe27a", "#f3ead2", "#ffcfae", "#a8e4ff"], ["#6f3f2e", "#4b271b", "#fffaea", "#ffe08a", "#f3ead2", "#c9f0e4", "#b9d8ff"], ["#544569", "#372b48", "#fffaea", "#ffdb7a", "#f3ead2", "#b9efe0", "#ffc2d6"], ["#4c4c48", "#30312d", "#fffaea", "#ffe07a", "#f3ead2", "#bfe9dc", "#a8e4ff"], ["#d8d2c2", "#c4bba5", "#25231e", "#8a5a12", "#5a584d", "#1d6a63"], ["#dce9f5", "#b9d3ec", "#10263d", "#1b6fc2", "#3f5f7d", "#d0532a"], ["#e3ead3", "#c8d6a8", "#24331a", "#4f7d14", "#56683f", "#c0562a"], ["#e0d3bd", "#cdbb9c", "#33261a", "#a1550f", "#6b5a44", "#1c5f6a"], ["#ead7d0", "#d9bfb5", "#3a1f1a", "#b0452a", "#7a5a50", "#1f6a5a"], ["#f6f1e3", "#e6dcc0", "#1d3b2f", "#9a6b12", "#5c7a6c", "#2a7a9b"], ["#dff3e6", "#b5e2c6", "#0f3a26", "#128a52", "#3f7a5c", "#d9822b"], ["#e2f0fc", "#bcdcf7", "#0c2b4a", "#1468c8", "#44709a", "#e07a1f"], ["#fde8ec", "#f6c6d0", "#4a1626", "#c2185b", "#8a4c5e", "#0f7d6e"], ["#ffffff", "#f3efe4", "#222222", "#a67c00", "#7a7a7a", "#0f5c46"], ["#f8f2e2", "#ece2c6", "#1d1a14", "#b0812a", "#6b5a44", "#2b6a86"], /* المجموعة الهادئة الذهبية: خلفيات باستيلية بلون واحد ولمسة ذهبية، وأرقام داكنة واضحة من بعيد */ ["#e4eff7", "#c9dcec", "#1a2f45", "#9a6a12", "#5a7088", "#2f5f8a"], ["#f5efe1", "#e7dcc2", "#2a2116", "#9a6a12", "#6e6150", "#6b4a1e"], ["#e6eddc", "#cfdcbf", "#22301c", "#8f6512", "#5e6d52", "#3f6a33"], ["#e2f1ea", "#c6e3d6", "#143a2c", "#9a6e1a", "#4e7566", "#1f6b52"], ["#f8e9e0", "#efd2c3", "#3d2219", "#a0602e", "#7a5a4e", "#9a4a3a"], ["#e5ebf6", "#ccd7ec", "#1b2a4a", "#94691a", "#5b6a88", "#34508f"], ["#eee8f5", "#ddd1ec", "#2a1f40", "#93681a", "#6a5d80", "#5a3f8a"], ["#f8e8ec", "#efcfd8", "#3e1a26", "#9a6418", "#7d5763", "#943a5a"]];
+const TH = [["#0b2a24", "#12403a", "#f5ecd2", "#e0b64a", "#9fc5b8", "#8fe0c8"], ["#101a33", "#1a2a52", "#eef2ff", "#f2c14e", "#9fb4e8", "#8fd0ff"], ["#1c1410", "#33261c", "#f6ead8", "#d9a066", "#c4ab8f", "#f0b4a0"], ["#0f1a17", "#1c2e29", "#ffffff", "#3ddc97", "#9fbfb3", "#ffcf5a"], ["#1a1030", "#2a1d4d", "#f1ebff", "#f0b95b", "#b5a6e0", "#8fe0c8"], ["#06323c", "#0b4856", "#e8f6f8", "#f0c05a", "#8cc7d0", "#ff9f80"], ["#2a0f1a", "#44202d", "#f6e8ec", "#e3b04b", "#c49aa6", "#8fd0c0"], ["#32524c", "#1d3530", "#fffaea", "#ffd86e", "#f3ead2", "#ffc9a8", "#9fe3ff"], ["#384e67", "#203246", "#fffaea", "#ffd76e", "#f3ead2", "#b8f0e0", "#ffc29e"], ["#484f2b", "#2e3319", "#fffaea", "#ffe27a", "#f3ead2", "#ffcfae", "#a8e4ff"], ["#6f3f2e", "#4b271b", "#fffaea", "#ffe08a", "#f3ead2", "#c9f0e4", "#b9d8ff"], ["#544569", "#372b48", "#fffaea", "#ffdb7a", "#f3ead2", "#b9efe0", "#ffc2d6"], ["#4c4c48", "#30312d", "#fffaea", "#ffe07a", "#f3ead2", "#bfe9dc", "#a8e4ff"], ["#d8d2c2", "#c4bba5", "#25231e", "#8a5a12", "#5a584d", "#1d6a63"], ["#dce9f5", "#b9d3ec", "#10263d", "#1b6fc2", "#3f5f7d", "#d0532a"], ["#e3ead3", "#c8d6a8", "#24331a", "#4f7d14", "#56683f", "#c0562a"], ["#e0d3bd", "#cdbb9c", "#33261a", "#a1550f", "#6b5a44", "#1c5f6a"], ["#ead7d0", "#d9bfb5", "#3a1f1a", "#b0452a", "#7a5a50", "#1f6a5a"], ["#f6f1e3", "#e6dcc0", "#1d3b2f", "#9a6b12", "#5c7a6c", "#2a7a9b"], ["#dff3e6", "#b5e2c6", "#0f3a26", "#128a52", "#3f7a5c", "#d9822b"], ["#e2f0fc", "#bcdcf7", "#0c2b4a", "#1468c8", "#44709a", "#e07a1f"], ["#fde8ec", "#f6c6d0", "#4a1626", "#c2185b", "#8a4c5e", "#0f7d6e"], ["#ffffff", "#f3efe4", "#222222", "#a67c00", "#7a7a7a", "#0f5c46"], ["#f8f2e2", "#ece2c6", "#1d1a14", "#b0812a", "#6b5a44", "#2b6a86"]];
 const DEF = {
   rvOn: true,
   vkb: true,
@@ -1896,12 +1896,19 @@ if (!S.mig7) {
   if (S.bmP && S.bmP.every((x) => x == 6)) S.bmP = [5, 6, 5, 5, 6, 6];
   save();
 }
+/* حُذفت الثيمات 25–32 (الأرقام الداخلية 24–31): من كان يستعملها ينتقل لأقرب ثيم لوناً */
+function thOld() {
+  const M = { 24: 14, 25: 23, 26: 15, 27: 19, 28: 17, 29: 20, 30: 14, 31: 21 };
+  if (M[S.th] != null) S.th = M[S.th];
+  if (M[S.thI0] != null) S.thI0 = M[S.thI0];
+}
 if (!S.migT1) {
   S.migT1 = 1;
   const M = [0, 1, 2, 3, 18, 19, 20, 18, 21, 22, 20, 18, 19, 4, 5, 13, 14, 15, 16, 17, 1, 0, 6, 3, 2];
   if (M[S.th] != null) S.th = M[S.th];
   save();
 }
+thOld();
 if (!S.mig15) {
   S.mig15 = 1;
   delete S.arcB;
@@ -5409,14 +5416,12 @@ function thOrd() {
   if (thOrd.o && thOrd.o.length === TH.length) return thOrd.o;
   const lum = (h) => { h = String(h).replace("#", ""); return (0.2126 * parseInt(h.slice(0, 2), 16) + 0.7152 * parseInt(h.slice(2, 4), 16) + 0.0722 * parseInt(h.slice(4, 6), 16)) / 255; };
   const L = [], D = [];
-  /* الثيمات الأصلية (24) بالتناوب كما كانت حتى لا تتغير أرقامها، ثم المجموعة الهادئة الذهبية بعدها */
-  TH.forEach((t, i) => i < 24 && (lum(t[0]) > 0.5 ? L : D).push(i));
+  TH.forEach((t, i) => (lum(t[0]) > 0.5 ? L : D).push(i));
   const o = [];
   for (let k = 0; k < Math.max(L.length, D.length); k++) {
     if (k < L.length) o.push(L[k]);
     if (k < D.length) o.push(D[k]);
   }
-  for (let i = 24; i < TH.length; i++) o.push(i);
   return (thOrd.o = o);
 }
 function thPos(i) {
@@ -11369,7 +11374,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 947;
+var BUILD_N = 948;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -11487,6 +11492,7 @@ function sanS() {
       if (+S.lay === 3 || +S.lay === 2) S.lay = 0;
     }
     if (typeof CLKN != "undefined") idx("clkA", CLKN.length);
+    thOld();
     if (typeof TH != "undefined") idx("th", TH.length);
     S.frArch = 0;
     if (!S.mhMig) {
