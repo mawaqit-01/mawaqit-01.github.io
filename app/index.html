@@ -1233,6 +1233,7 @@ if (LANG == "en") {
 </script>
 <span id=wfi aria-hidden=true><svg viewBox="0 3 24 18.6" style="overflow:visible"><path d="M2 8.8a15 15 0 0 1 20 0" /><path d="M5.3 12.3a10.2 10.2 0 0 1 13.4 0" /><path d="M8.6 15.8a5.4 5.4 0 0 1 6.8 0" /><circle cx="12" cy="19.4" r="1.7" /></svg></span><button id="gear" title="الخيارات"><svg class=hbg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="display:block;fill:currentColor"><rect x="3" y="5" width="18" height="2.6" rx="1.3"/><rect x="3" y="10.7" width="18" height="2.6" rx="1.3"/><rect x="3" y="16.4" width="18" height="2.6" rx="1.3"/></svg></button><button id="fs" title="توسيع الشاشة">⛶</button><div id="tmp" class="num"></div>
 <style id=gldcss>/* «الذهبي الفاخر» */
+/* المحراب: الإطار الخارجي ذهبي، وما بداخله (القوس والنقش والصفوف) بلون الثيم */html.gldh.skmh[data-tc="14"]{--ac:#9a6a12!important;--nm:#1b5fa8!important;--tca:#1b5fa8}html.skmh:not(.gldh)[data-tc="14"]{--tcf:#9a6a12;--skgold:#9a6a12}html.gldh.skmh[data-tc="15"]{--ac:#94680f!important;--nm:#43700f!important;--tca:#43700f}html.skmh:not(.gldh)[data-tc="15"]{--tcf:#94680f;--skgold:#94680f}html.gldh.skmh[data-tc="19"]{--ac:#9a6c12!important;--nm:#0d7342!important;--tca:#0d7342}html.skmh:not(.gldh)[data-tc="19"]{--tcf:#9a6c12;--skgold:#9a6c12}html.gldh.skmh[data-tc="20"]{--ac:#9a6a12!important;--nm:#145fb5!important;--tca:#145fb5}html.skmh:not(.gldh)[data-tc="20"]{--tcf:#9a6a12;--skgold:#9a6a12}html.gldh.skmh[data-tc="21"]{--ac:#a0621c!important;--nm:#a8174f!important;--tca:#a8174f}html.skmh:not(.gldh)[data-tc="21"]{--tcf:#a0621c;--skgold:#a0621c}html.gldh.skmh[data-tc="3"]{--ac:#e6bf68!important;--nm:#74dfb0!important;--tca:#74dfb0}html.skmh:not(.gldh)[data-tc="3"]{--tcf:#e6bf68;--skgold:#e6bf68}html[data-tc].gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .fr:not(.nx)>div:nth-of-type(2){color:var(--tca)!important}html[data-tc].gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm .cd>b{color:var(--tca)!important}html[data-tc].skmh:not(.gldh).skl #fxc.skm #skbg .skf>.skg{background:linear-gradient(var(--tcf),var(--tcf)) 0% 100%/6.6% 11.8% no-repeat,linear-gradient(var(--tcf),var(--tcf)) 100% 100%/6.6% 11.8% no-repeat,linear-gradient(var(--kg),var(--kg)) 8.475% 45.018%/45.031% 81.297% no-repeat,linear-gradient(var(--kg),var(--kg)) 91.521% 58.028%/44.604% 75.500% no-repeat,linear-gradient(var(--tcf),var(--tcf))}html[data-tc].skmh:not(.gldh):not(.skl) #fxc.skm #skbg .skf>.skg{background:linear-gradient(var(--kg),var(--kg)) 50.000% 59.829%/86.059% 86.374% no-repeat,linear-gradient(var(--tcf),var(--tcf))}
 html.gldh.skmh{--gla:#E5BF6F;--skt:var(--glt,#fff);--skn:var(--gla);--ska:var(--gla);--skm:var(--gla);--skh:var(--gla);--skk:var(--glt,#fff);--skc:var(--gla);--skx2:var(--glx,#0b1a2c);--skic:var(--gla);--skib:var(--glb,#0a1e34);--skgold:var(--gla);--skcart:var(--glb,#0a1e34)}
 html.gldh.skmh:not(.skl){--gla:#EBB946;--skib:var(--glb,#06222a);--skcart:var(--glb,#06222a)}
 html.gldh.gldh.skmh.skmh.skmh.skmh.skmh.skmh.skmh #fxc.skm.skm.skm.skm.skm.skm{--fg:var(--glt,#fff);--ac:var(--gla);--nm:var(--gla);--pn:var(--skib);--bg:var(--glb,#061425);--sb:var(--gls,#cdbb8c);color:var(--glt,#fff)}
@@ -2419,6 +2420,7 @@ function theme() {
   document.documentElement.classList.toggle("phm", isPh());
   document.documentElement.style.setProperty("--hd", t[6] || t[4]);
   ["bg", "pn", "fg", "ac", "sb", "nm"].forEach((k, i) => r.setProperty("--" + k, t[i]));
+  if (TCH[S.th]) document.documentElement.setAttribute("data-tc", S.th); else document.documentElement.removeAttribute("data-tc");
   try {
     const rgb = (c) => {
       c = String(c).trim();
@@ -2461,7 +2463,15 @@ function theme() {
   if (fitOn()) fitSoon(performance.now() < 8e3 ? 0 : 120);
 }
 /* قراءة متغير ألوان من <html> مباشرة دون إجبار المتصفح على إعادة حساب أنماط الصفحة كلها (سبب بطء تبديل الثيم والشكل) */
+/* لمسة ذهبية للثيمات أحادية اللون في الشكل الذهبي (وفي المحراب الإطار الخارجي وحده من CSS): [الزخارف والإطارات، أسماء الصلوات والعد، الصف القادم] */
+const TCH = {14: ["#9a6a12", "#1b5fa8", "#1b62ad"], 15: ["#94680f", "#43700f", "#4c7a16"], 19: ["#9a6c12", "#0d7342", "#128050"], 20: ["#9a6a12", "#145fb5", "#1766c0"], 21: ["#a0621c", "#a8174f", "#b01c58"], 3: ["#e6bf68", "#74dfb0", "#14805a"]};
+function tchV(i) {
+  const q = TCH[S.th];
+  return q && document.documentElement.classList.contains("gldh") ? q[i] : "";
+}
 function cvar(k) {
+  const q = k === "--ac" ? tchV(0) : k === "--nm" ? tchV(1) : "";
+  if (q) return q;
   const H = document.documentElement;
   return (H.style.getPropertyValue(k) || getComputedStyle(H).getPropertyValue(k) || "").trim();
 }
@@ -2471,6 +2481,7 @@ function themeQuick() {
   H.classList.toggle("midt", S.th >= 7 && S.th <= 12);
   r.setProperty("--hd", t[6] || t[4]);
   ["bg", "pn", "fg", "ac", "sb", "nm"].forEach((k, i) => r.setProperty("--" + k, t[i]));
+  if (TCH[S.th]) document.documentElement.setAttribute("data-tc", S.th); else document.documentElement.removeAttribute("data-tc");
   try {
     const rgb = (c) => {
       c = String(c).trim();
@@ -10355,6 +10366,9 @@ function skNx(P) {
   H0.style.setProperty("--sknx", "url(\"data:image/svg+xml," + encodeURIComponent(nv) + "\")");
 }
 /* ألوان «الذهبي الفاخر» من الثيم: درجات الكحلي تأخذ لون خلفية الثيم، ودرجات الذهبي تأخذ لونه المميز، مع حفظ فروق الإضاءة فيبقى التصميم كما هو */
+function cvarDk(h) {
+  return "#" + [1, 3, 5].map((i) => ("0" + Math.round(parseInt(h.slice(i, i + 2), 16) * 0.78).toString(16)).slice(-2)).join("");
+}
 function glPal(ls) {
   const gv = (k, d) => cvar(k) || d;
   const rgb = (c) => {
@@ -10370,7 +10384,7 @@ function glPal(ls) {
   const hsl = (a) => { const r = a[0] / 255, g = a[1] / 255, b = a[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let h = 0, s = 0; if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx == r ? ((g - b) / d) % 6 : mx == g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return [h, s, l]; };
   const hex = (h, s, l) => { s = Math.max(0, Math.min(1, s)); l = Math.max(0.02, Math.min(0.98, l)); const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2; const q = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]; return "#" + q.map((v) => ("0" + Math.round((v + m) * 255).toString(16)).slice(-2)).join(""); };
   const bg = rgb(gv("--bg", "#0b2a24")), ac = rgb(gv("--ac", "#e0b64a")), fg = rgb(gv("--fg", "#ffffff")), sb = gv("--sb", "#cdbb8c");
-  const mk = [bg, ac, fg, sb, ls ? 1 : 0].join("|");
+  const mk = [bg, ac, fg, sb, ls ? 1 : 0, tchV(2)].join("|");
   if (glPal.k === mk) return glPal.v;
   const B = hsl(bg), A = hsl(ac), lt = B[2] > 0.5;
   /* مرجع التصميم الأصلي: الكحلي/الأخضر الداكن والذهبي */
@@ -10389,9 +10403,9 @@ function glPal(ls) {
   const con = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const fgH = "#" + fg.map((v) => ("0" + Math.round(v).toString(16)).slice(-2)).join(""), bgH = mp(ls ? "#0a1e34" : "#06222a");
   /* نص الصف المميز: الأوضح بين لون الخلفية ولون النص فوق اللون المميز */
-  const glx = con(rgb(bgH), ac) >= con(fg, ac) ? (lt ? hex(B[0], B[1], Math.max(B[2], 0.94)) : hex(B[0], B[1], Math.min(B[2], 0.14))) : fgH;
+  const rw = tchV(2), glx = rw ? "#fffaf0" : con(rgb(bgH), ac) >= con(fg, ac) ? (lt ? hex(B[0], B[1], Math.max(B[2], 0.94)) : hex(B[0], B[1], Math.min(B[2], 0.14))) : fgH;
   glPal.k = mk;
-  return glPal.v = { k: [bg, ac, fg, ls ? 1 : 0].join("|"), map: (sv) => sv.replace(/#[0-9a-fA-F]{6}\b/g, mp), mp, gla: mp(ls ? "#E5BF6F" : "#EBB946"), glt: fgH, glb: bgH, glx, gls: sb, lt };
+  return glPal.v = { rw, k: [bg, ac, fg, ls ? 1 : 0, rw].join("|"), map: (sv) => sv.replace(/#[0-9a-fA-F]{6}\b/g, mp), mp, gla: mp(ls ? "#E5BF6F" : "#EBB946"), glt: fgH, glb: bgH, glx, gls: sb, lt };
 }
 /* تاج الاسم في الخلفية بعرض متغير: نفس المنحنيين عند الطرفين ويمتد الجزء المستقيم */
 function glCrest(sv, ls, hw) {
@@ -10447,7 +10461,11 @@ function glDraw(c, cw, ch, ls, e, mq) {
   if (glDraw.pk !== P.k) {
     glDraw.pk = P.k;
     H.style.setProperty("--glrd", U(P.map(GLD.p.rd)));
-    H.style.setProperty("--glrg", U(P.map(GLD.p.rg)));
+    let rg = GLD.p.rg;
+    /* الصف القادم بلون الثيم وإطاره ذهبي */
+    if (P.rw) rg = P.map(rg.replace(/(<linearGradient id="prgFill"[^>]*>)[\s\S]*?(<\/linearGradient>)/, '$1<stop offset="0" stop-color="@A"/><stop offset="1" stop-color="@B"/>$2').replace(/(<linearGradient id="prgHoriz"[^>]*>)[\s\S]*?(<\/linearGradient>)/, '$1<stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".12"/>$2')).split("@A").join(P.rw).split("@B").join(cvarDk(P.rw));
+    else rg = P.map(rg);
+    H.style.setProperty("--glrg", U(rg));
     H.style.setProperty("--glst", U(P.map(GLD.st)));
     H.style.setProperty("--glsd", U(GLD.st.split("#EAC376").join(P.glx)));
     H.style.setProperty("--gla", P.gla);
@@ -11335,7 +11353,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 943;
+var BUILD_N = 945;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
