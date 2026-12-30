@@ -12032,7 +12032,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 997;
+var BUILD_N = 999;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -23811,7 +23811,7 @@ function tkBand() {
     var ac = getComputedStyle(H).getPropertyValue("--skgold").trim() || getComputedStyle(H).getPropertyValue("--ac").trim() || "#8a5a12";
     if (!H.classList.contains("skmh")) ac = (H.hasAttribute("data-tc") && getComputedStyle(H).getPropertyValue("--tcb").trim()) || getComputedStyle(H).getPropertyValue("--ac").trim() || ac;
     /* الافتراضي والشعار مع المربعين الثابتين: الشريط يملأ المسافة بين المربعين تماماً، وخطه العلوي متصل من حافة الشاشة إلى حافتها فوق المربعين */
-    var ubOn = H.classList.contains("ubx") && (S.lay === 0 || S.lay === 4) && parseFloat(H.style.getPropertyValue("--ubs")) > 0;
+    var ubOn = H.classList.contains("ubx") && !H.classList.contains("tknt") && (S.lay === 0 || S.lay === 4) && parseFloat(H.style.getPropertyValue("--ubs")) > 0;
     if (!ubOn) [].forEach.call(document.querySelectorAll("#fxc .tkub"), function(x) { x.classList.remove("tkub"); });
     if (ubOn) {
       /* الشريط من مربع الباركود إلى مربع المدينة، وإن لم يظهر أحدهما (الاسم تحت الحرارة أو الباركود مخفي) يمتد إلى حافة الشاشة */
@@ -25102,7 +25102,7 @@ html.skmh.skmh.skmh.skmh:not(.gldh) #rgn#rgn.rgsk{box-shadow:none!important}
 html.fxcv.fxcv:not(.skmh):not(.phm) #mqr#mqr.qbx{box-shadow:none!important}html.fxcv.fxcv:not(.skmh):not(.phm) #rgn#rgn.rgbx{box-shadow:none!important}
 html.fxcv.fxcv:not(.skmh):not(.phm) #mqr#mqr.qbx{padding:3px!important}
 html.gldh.gldh.gldh #rgn#rgn{box-shadow:none!important}
-</style><style id=ubxs>html.ubx.ubx.ubx.ubx body #fxc:not(.skm) .tkub.tkub{left:var(--tbl)!important;right:var(--tbr)!important;top:var(--tbt)!important;height:var(--tbh)!important;bottom:auto!important;width:auto!important;margin:0!important}
+</style><style id=ubxs>html.ubx.ubx.ubx.ubx:not(.tknt) body #fxc:not(.skm) .tkub.tkub{left:var(--tbl)!important;right:var(--tbr)!important;top:var(--tbt)!important;height:var(--tbh)!important;bottom:auto!important;width:auto!important;margin:0!important}
 /* مربعا الباركود والمدينة بنمط «الذهبي» وموقعه في كل الأشكال، لا يتغيران بتغيير الشكل */
 html.ubx.ubx.ubx.ubx.ubx body #mqr#mqr{position:fixed!important;left:var(--uqx)!important;top:var(--uby)!important;right:auto!important;bottom:auto!important;width:var(--ubs)!important;height:var(--ubs)!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;box-sizing:border-box!important;background:#fff!important;border:var(--ubb) solid var(--skgold,var(--ac))!important;border-radius:var(--ubr)!important;padding:var(--ubb)!important;box-shadow:0 0 0 1px rgba(0,0,0,.25)!important;outline:none!important;z-index:6!important}
 html.ubx.ubx.ubx.ubx.ubx body #mqr#mqr svg,html.ubx.ubx.ubx.ubx.ubx body #mqr#mqr img,html.ubx.ubx.ubx.ubx.ubx body #mqr#mqr canvas{width:100%!important;height:100%!important;display:block!important}
