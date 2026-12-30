@@ -12007,7 +12007,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 995;
+var BUILD_N = 996;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -17145,8 +17145,20 @@ if (S.rcWx && typeof S.rcWx.v == "number" && (!wxLast || S.rcWx.t > wxLast.t)) w
 /* آخر قراءة تبقى ظاهرة عند انقطاع الشبكة أو إعادة التشغيل (حتى 10 أيام) */
 const WXK = 10 * 864e5;
 /* القراءة المحفوظة تخص هذا المكان (بفارق لا يتجاوز نحو 10 كم) */
+/* الحرارة الآن: القراءة الحديثة كما هي، وبعدها (بلا إنترنت) من التوقعات الساعية المحفوظة عند آخر اتصال (16 يوماً) */
+function wxCur() {
+  const w = wxLast, n = Date.now(), a = n - w.t;
+  if (a >= 0 && a < 27e5) return w.v;
+  const h = w.h;
+  if (h && h.length) {
+    const x = (n - w.h0) / 36e5, i = Math.floor(x), p = h[i], q = h[i + 1];
+    if (typeof p == "number") return typeof q == "number" ? p + (q - p) * (x - i) : p;
+    return null;
+  }
+  return a < WXK ? w.v : null;
+}
 function wxOk(la, lo) {
-  if (!wxLast || typeof wxLast.v != "number" || Date.now() - wxLast.t >= WXK) return false;
+  if (!wxLast || typeof wxLast.v != "number" || wxCur() === null) return false;
   const k = String(wxLast.k || "").split(",");
   return k.length == 2 && Math.abs(k[0] - la) < 0.1 && Math.abs(k[1] - lo) < 0.1;
 }
@@ -17184,29 +17196,36 @@ function wx() {
     const get = (u) => get1(u).catch(() => get1(u.replace(/^https:/, "http:")));
     /* الإحداثيات مقربة لمنزلتين (نحو 1 كم): أجهزة المكان الواحد تأخذ نفس النقطة فتعطي نفس الحرارة، ولا تتغير القراءة مع تذبذب GPS */
     const la = (+S.lat).toFixed(2), lo = (+S.lon).toFixed(2), wk = la + "," + lo;
-    if (wxOk(la, lo)) show(wxLast.v);
+    if (wxOk(la, lo)) show(wxCur());
     else $("tmp").textContent = "";
-    if (wxLast && wxLast.k === wk && Math.abs(Date.now() - wxLast.t) < 9e5) {
+    if (wxLast && wxLast.h && wxLast.k === wk && Math.abs(Date.now() - wxLast.t) < 9e5) {
       show(wxLast.v);
       wx.t = setTimeout(wx, 9e5 - (Date.now() - wxLast.t) + 1e3);
       return;
     }
     try {
-      let v;
+      let v, h = [], h0 = 0;
       try {
-        const j = yield get("https://api.open-meteo.com/v1/forecast?latitude=".concat(la, "&longitude=").concat(lo, "&current=temperature_2m"));
+        const j = yield get("https://api.open-meteo.com/v1/forecast?latitude=".concat(la, "&longitude=").concat(lo, "&current=temperature_2m&hourly=temperature_2m&forecast_days=16&timeformat=unixtime"));
         v = j.current.temperature_2m;
+        const y = j.hourly;
+        if (y && y.time && y.time.length && y.temperature_2m) {
+          h0 = y.time[0] * 1e3;
+          h = y.temperature_2m.map((z) => typeof z == "number" ? Math.round(z * 10) / 10 : null);
+        }
       } catch (e) {
         const j = yield get("https://api.open-meteo.com/v1/forecast?latitude=".concat(la, "&longitude=").concat(lo, "&current_weather=true"));
         v = j.current_weather.temperature;
+        /* الطلب المختصر بلا توقعات: تبقى التوقعات المحفوظة لهذا المكان */
+        if (wxLast && wxLast.k === wk && wxLast.h) { h = wxLast.h; h0 = wxLast.h0; }
       }
       if (typeof v != "number") throw 0;
-      wxLast = { v, t: Date.now(), k: wk };
+      wxLast = { v, t: Date.now(), k: wk, h, h0 };
       try {
         localStorage.setItem("mwq_wx", JSON.stringify(wxLast));
       } catch (e) {
       }
-      if (!window.RCP && (!S.rcWx || S.rcWx.k !== wk || Math.abs(wxLast.t - S.rcWx.t) > 3 * 36e5)) {
+      if (!window.RCP && (!S.rcWx || !S.rcWx.h || S.rcWx.k !== wk || Math.abs(wxLast.t - S.rcWx.t) > 3 * 36e5)) {
         S.rcWx = wxLast;
         save();
       }
@@ -17215,7 +17234,7 @@ function wx() {
       wx.t = setTimeout(wx, 6e5);
     } catch (e) {
       wxTry++;
-      if (wxOk(la, lo)) show(wxLast.v);
+      if (wxOk(la, lo)) show(wxCur());
       else $("tmp").textContent = "";
       wx.t = setTimeout(wx, Math.min(15e3 * wxTry, 12e4));
     }
