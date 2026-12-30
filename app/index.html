@@ -6075,6 +6075,7 @@ function sndWav(k, force, m) {
       try {
         const a = new Audio(u);
         a.volume = 1;
+        sndFree(a);
         const pr = a.play();
         if (pr && pr.catch) pr.catch(live);
       } catch (e) {
@@ -6225,6 +6226,25 @@ document.addEventListener("change", (e) => {
   const t = e.target;
   if (t && t.tagName == "SELECT" && (t.dataset.k == "aM" || t.dataset.k == "qM") && voxOf(t.value) && voxOf(t.value)[4]) vxPick(t.value);
 });
+/* مشغل الصوت يُغلق تماماً بعد انتهاء الصوت: كان يبقى محجوزاً في الجهاز */
+function sndRel(a) {
+  if (!a || a.__rel) return;
+  a.__rel = 1;
+  clearTimeout(a.__t);
+  try {
+    a.onerror = a.onended = null;
+    a.pause();
+    a.removeAttribute("src");
+    a.load();
+  } catch (e) {
+  }
+  if (playSnd.fa === a) playSnd.fa = null;
+}
+function sndFree(a) {
+  a.onended = () => sndRel(a);
+  /* احتياط: لا يبقى أي صوت مفتوحاً أكثر من 10 دقائق */
+  a.__t = setTimeout(() => sndRel(a), 6e5);
+}
 function playSnd(k, force, mo) {
   if (window.RCP && !force) return;
   const m = mo || (k == "a" ? S.aM : S.qM) || "tone";
@@ -6232,7 +6252,7 @@ function playSnd(k, force, mo) {
   if (isVx(m)) {
     try {
       if (playSnd.fa) {
-        playSnd.fa.pause();
+        sndRel(playSnd.fa);
       }
       const nm = sndFileOf(m);
       /* الملف المرفق مع التطبيق أولاً، ثم النسخة المحفوظة في المتصفح، ثم من الموقع (وتُحفظ للمرات القادمة بلا إنترنت) */
@@ -6240,11 +6260,13 @@ function playSnd(k, force, mo) {
         const a = new Audio(u);
         a.volume = volF();
         playSnd.fa = a;
+        sndFree(a);
         let dn = 0;
         const fail = () => {
           if (dn) return;
           dn = 1;
           if (playSnd.fa !== a) return;
+          sndRel(a);
           if (nx) nx();
           else if (force) toast("تعذر تشغيل صوت الأذان");
         };
@@ -6275,8 +6297,11 @@ function playSnd(k, force, mo) {
   }
   if (m == "file") {
     if (AUD[k]) {
+      sndRel(playSnd.fa);
       const a = new Audio(AUD[k]);
       a.volume = volF();
+      playSnd.fa = a;
+      sndFree(a);
       a.play().catch(() => {
       });
     } else if (force) toast("لم يتم اختيار ملف صوتي بعد");
@@ -11574,7 +11599,7 @@ function fxcSync() {
   }
   /* اللغات الأخرى: عنوان المتبقي أطول من العربي، فيُصغَّر حتى يتسع داخل المربع في المحراب والذهبي */
   if (LANG == "en" || iq && t.length > 5 || fcd.dataset.iz) {
-    const e = q(".cd span"), on = !iq && !tj && S.lay == 8, W1 = (x) => {
+    const e = q(".cd span"), on = LANG == "en" && !iq && !tj && S.lay == 8, W1 = (x) => {
       const r = document.createRange();
       r.selectNodeContents(x);
       return r.getBoundingClientRect().width;
@@ -12007,7 +12032,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 996;
+var BUILD_N = 997;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -23869,6 +23894,10 @@ setInterval(function() {
     var sc = c.width / (cd.offsetWidth || c.width) || 1;
     var fb = cd.querySelector(".fbar"), pb = fb && fb.getBoundingClientRect().height > 1 ? py * 0.45 : py;
     var k = [u.l - c.left - px, c.right - u.r - px, u.t - c.top - py, c.bottom - u.b - pb].map(function(v) { return Math.round(v / sc); });
+    /* عرض المربع ثابت في كل الحالات: لا يضيق مع النص القصير (ويتسع إن كان النص أطول) */
+    var sh = shCur(), s1 = sc / (+cd.dataset.gf || 1), cx = c.left + c.width / 2, av = (2 * Math.min(cx, innerWidth - cx) - Math.min(innerWidth, innerHeight) * 0.035) / s1;
+    var w0 = Math.floor(Math.min(860, sh === "mz" ? av / 1.15 - 4 : sh === "pt" || sh === "ar" ? av - 44 : av - 4)), dw = w0 - (cd.offsetWidth - k[0] - k[1]);
+    if (dw > 0) { k[0] -= Math.floor(dw / 2); k[1] -= Math.ceil(dw / 2); }
     var key = k.join(",");
     if (cd.dataset.gk !== key || !cd.style.getPropertyValue("--gl")) {
       cd.dataset.gk = key;
