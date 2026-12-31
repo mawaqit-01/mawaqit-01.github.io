@@ -51,8 +51,10 @@
   function day(y, m, d) {
     var dt = new Date(Date.UTC(y, m - 1, d)); y = dt.getUTCFullYear(); m = dt.getUTCMonth() + 1; d = dt.getUTCDate();
     if (M.om) return omd(y, m, d);
+    var rm = M.sa && / (رمضان|Ramadan) /.test(hijri(y, m, d)) ? 30 : 0;
     var i = Math.round((Date.UTC(2024, m - 1, d) - Date.UTC(2024, 0, 1)) / 864e5), ds = offAt(y, m, d) - M.so, r = [];
     for (var j = 0; j < 6; j++) r.push(parseInt(M.t.substr((i * 6 + j) * 3, 3), 36) + ds);
+    r[5] += rm;
     return r;
   }
   function hijri(y, m, d) {

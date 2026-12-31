@@ -192,6 +192,39 @@ var EN = (_EN = {
     "طريقة التثبيت": "How to install",
     "ملف HTML": "HTML file",
     "مواقيت الصلاة في المدن": "Prayer times by city",
+    "مسقط": "Muscat",
+    "صلالة": "Salalah",
+    "صحار": "Sohar",
+    "نزوى": "Nizwa",
+    "عبري": "Ibri",
+    "صور": "Sur",
+    "مكة المكرمة": "Makkah",
+    "المدينة المنورة": "Madinah",
+    "الرياض": "Riyadh",
+    "جدة": "Jeddah",
+    "الدمام": "Dammam",
+    "دبي": "Dubai",
+    "أبوظبي": "Abu Dhabi",
+    "الشارقة": "Sharjah",
+    "الدوحة": "Doha",
+    "الكويت": "Kuwait City",
+    "المنامة": "Manama",
+    "صنعاء": "Sanaa",
+    "عدن": "Aden",
+    "القاهرة": "Cairo",
+    "الإسكندرية": "Alexandria",
+    "عمّان": "Amman",
+    "بغداد": "Baghdad",
+    "الجزائر": "Algiers",
+    "الرباط": "Rabat",
+    "تونس": "Tunis",
+    "لندن": "London",
+    "باريس": "Paris",
+    "برلين": "Berlin",
+    "مواقيت المدن": "City prayer times",
+    "مواقيت الصلاة وإمساكية رمضان في مدينتك": "Prayer times and the Ramadan timetable for your city",
+    "مواقيت اليوم وجدول الشهر واتجاه القبلة، بالحساب نفسه المستخدم في التطبيق.": "Today's times, the monthly timetable and the Qibla direction, with the same calculation as the app.",
+    "كل الدول والمدن": "All countries and cities",
     "للشاشات والهواتف": "Screens and phones",
     "يعمل في أي متصفح": "Works in any browser",
     "لويندوز 10 و 11": "For Windows 10 and 11",
@@ -599,6 +632,10 @@ nav a.active{background:rgba(224,182,74,.15);color:var(--gold)}
 .fcard[open] .more .mc{display:inline}
 .fcard p{padding:0 22px 22px;margin-top:-6px}
 .fcard summary:focus-visible,.qa summary:focus-visible{box-shadow:0 0 0 3px rgba(224,182,74,.55);border-radius:var(--r)}
+.cty{display:flex;flex-wrap:wrap;justify-content:center;max-width:920px;margin:0 auto}
+.cty a{background:#fffdf7;border:1.5px solid rgba(23,89,75,.16);border-radius:999px;padding:8px 18px;margin:5px;font-weight:800;color:var(--green);text-decoration:none}
+.cty a:hover{border-color:var(--gold);background:#fff8e4}
+.cty-all{text-align:center;margin-top:20px}
 .faq{max-width:860px;margin-left:auto;margin-right:auto;display:flex;flex-direction:column;gap:12px}
 .qa{background:#fff;border:1px solid var(--cream2);border-radius:var(--r);transition:box-shadow .2s}
 .qa[open]{box-shadow:0 12px 28px rgba(23,89,75,.1)}
@@ -1077,6 +1114,48 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
     <p class="live-hint">يمكنك أيضاً فتح هذه الصفحة مباشرة على شاشة المسجد واستخدامها بدل تحميل الملف.</p>
   </div>
 </section>
+<!-- ============ مواقيت المدن ============ -->
+<section id="cities">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">مواقيت المدن</span>
+      <h2>مواقيت الصلاة وإمساكية رمضان في مدينتك</h2>
+      <p class="lead">مواقيت اليوم وجدول الشهر واتجاه القبلة، بالحساب نفسه المستخدم في التطبيق.</p>
+    </div>
+    <div class="cty">
+      <a href="/times/om/muscat/">مسقط</a>
+      <a href="/times/om/salalah/">صلالة</a>
+      <a href="/times/om/sohar/">صحار</a>
+      <a href="/times/om/nizwa/">نزوى</a>
+      <a href="/times/om/ibri/">عبري</a>
+      <a href="/times/om/sur/">صور</a>
+      <a href="/times/sa/makkah/">مكة المكرمة</a>
+      <a href="/times/sa/madinah/">المدينة المنورة</a>
+      <a href="/times/sa/riyadh/">الرياض</a>
+      <a href="/times/sa/jeddah/">جدة</a>
+      <a href="/times/sa/dammam/">الدمام</a>
+      <a href="/times/ae/dubai/">دبي</a>
+      <a href="/times/ae/abu-dhabi/">أبوظبي</a>
+      <a href="/times/ae/sharjah/">الشارقة</a>
+      <a href="/times/qa/doha/">الدوحة</a>
+      <a href="/times/kw/kuwait/">الكويت</a>
+      <a href="/times/bh/manama/">المنامة</a>
+      <a href="/times/ye/sanaa/">صنعاء</a>
+      <a href="/times/ye/aden/">عدن</a>
+      <a href="/times/eg/cairo/">القاهرة</a>
+      <a href="/times/eg/alexandria/">الإسكندرية</a>
+      <a href="/times/jo/amman/">عمّان</a>
+      <a href="/times/iq/baghdad/">بغداد</a>
+      <a href="/times/dz/algiers/">الجزائر</a>
+      <a href="/times/ma/rabat/">الرباط</a>
+      <a href="/times/tn/al-omran/">تونس</a>
+      <a href="/times/gb/london/">لندن</a>
+      <a href="/times/fr/paris/">باريس</a>
+      <a href="/times/de/berlin/">برلين</a>
+    </div>
+    <p class="cty-all"><a class="btn btn-green" href="/times/">كل الدول والمدن</a></p>
+  </div>
+</section>
 <!-- ============ الأسئلة الشائعة ============ -->
 <section id="faq">
   <div class="wrap">
@@ -1231,6 +1310,8 @@ footer nav ul{justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 <script>try {
   if (LANG == 'en') {
     document.getElementById('tmLink').href = '/en/times/';
+    var cl = document.querySelectorAll('#cities a');
+    for (var i = 0; i < cl.length; i++) cl[i].setAttribute('href', '/en' + cl[i].getAttribute('href'));
   }
 } catch (e) {}</script>
 
