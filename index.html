@@ -452,10 +452,13 @@ function setLang(l) {
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": "https://manara1.net/#app",
   "name": "منارة",
-  "alternateName": "تطبيق مواقيت الصلاة للمساجد",
+  "alternateName": ["منارة: مواقيت الصلاة للمساجد", "تطبيق مواقيت الصلاة للمساجد", "Manara"],
+  "sameAs": ["https://play.google.com/store/apps/details?id=app.mawaqit.mosque", "https://apps.microsoft.com/detail/9P44MRK3QW2Z"],
+  "installUrl": "https://play.google.com/store/apps/details?id=app.mawaqit.mosque",
   "applicationCategory": "LifestyleApplication",
-  "operatingSystem": "Android TV, Android, Web",
+  "operatingSystem": "Android TV, Android, Windows 10, Windows 11, Web",
   "inLanguage": "ar",
   "description": "تطبيق مجاني لشاشة مواقيت الصلاة في المساجد على Android TV وأجهزة TV Box والمتصفح، ولهاتفك أيضاً: الأذان والإقامة، العد التنازلي، التاريخ الهجري، الأذكار واتجاه القبلة.",
   "downloadUrl": "https://manara1.net/downloads/manara.apk",
@@ -474,6 +477,7 @@ function setLang(l) {
   "name": "منارة",
   "alternateName": ["Manara", "مواقيت المسجد", "manara1.net"],
   "url": "https://manara1.net/",
+  "about": { "@id": "https://manara1.net/#app" },
   "inLanguage": "ar"
 }
 </script>
@@ -673,7 +677,11 @@ nav a.active{background:rgba(224,182,74,.15);color:var(--gold)}
 .meta{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-bottom:24px}
 .meta li{background:rgba(0,0,0,.18);border-radius:10px;padding:4px 12px;font-size:.88rem;color:var(--mint)}
 .meta li b{color:#F5ECD2;font-weight:700}
-.dl-card .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.dl-card .btns{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl-card .btns .btn{justify-content:center;text-align:center;padding:12px 14px;line-height:1.5;min-width:0}
+.dl-card .btns .btn:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:1100px){.dl-card .btns .btn{font-size:.9rem;padding:11px 10px;gap:7px}}
+@media (max-width:640px){.dl-card{padding:26px 18px}.dl-card .btns .btn{font-size:clamp(.74rem,3.5vw,.92rem);padding:10px 8px;gap:6px}.dl-card .btns .btn svg{width:17px;height:17px}}
 
 /* install */
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 auto 34px;max-width:980px}
