@@ -468,7 +468,7 @@ html.fxiqL #fxc .cd.iq .fbar{left:34px}
 #fxc .cd.tj span{display:flex;flex-direction:column;gap:8px}
 #fxc .cd.tj span i{font-style:normal;white-space:nowrap}
 #fxc .cd.tj span em{font-style:normal;font-family:var(--fn);font-weight:900;color:var(--ac);margin-inline-start:16px}
-#fxc .cd.tj b{display:none}
+#fxc .cd.tj b{display:none}html body #fxc#fxc#fxc#fxc .cd.tj>span{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;width:auto!important;max-width:none!important}html body #fxc#fxc#fxc#fxc .cd.tj>span>i{display:block!important;white-space:nowrap!important;line-height:1.2!important}
 /* نص المناسبة */
 #fxc .tk .tn{color:var(--ac);display:none;text-align:center;white-space:nowrap;overflow:hidden;line-height:74px;font-weight:900}
 #fxc .tk.nt span{display:none!important}#fxc .tk.nt .tn{display:block}
@@ -11665,7 +11665,18 @@ function fxcSync() {
       K.cl = h;
       const e = q(".cd span");
       e.innerHTML = h;
-      e.style.fontSize = (ls ? 58 : 54) + "px";
+      const fz = ls ? 58 : 54, fit2 = () => {
+        try {
+          delete e.dataset.fk;
+          e.style.setProperty("font-size", fz + "px", "important");
+          const cs = getComputedStyle(fcd), av = fcd.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = Math.max.apply(null, [].map.call(e.children, (x) => x.scrollWidth));
+          if (w > 0 && av > 0) e.style.setProperty("font-size", Math.max(22, Math.min(fz, Math.floor(fz * av * 0.97 / w))) + "px", "important");
+        } catch (x) {
+        }
+      };
+      fit2();
+      window.tjFit = fit2;
+      requestAnimationFrame(fit2);
     }
     t = "";
   } else if (K.cl !== lb + ph) {
@@ -12131,7 +12142,7 @@ function pfProbe() {
 function pfOn() {
   return S.perfOn === true;
 }
-var BUILD_N = 1010;
+var BUILD_N = 1011;
 function pfInit() {
   if (pfInit.d) return;
   pfInit.d = 1;
@@ -21344,6 +21355,10 @@ window.cdLbF = () => {
   try {
     const c = document.querySelector("#fxc .cd");
     if (!c || !c.offsetWidth) return;
+    if (c.classList.contains("tj")) {
+      window.tjFit && tjFit();
+      return;
+    }
     const cs = getComputedStyle(c), av = c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 36;
     c.querySelectorAll(":scope>span").forEach((sp) => {
       if (!sp.textContent.trim() || getComputedStyle(sp).whiteSpace != "nowrap") return;
